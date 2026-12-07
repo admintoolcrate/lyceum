@@ -4,7 +4,7 @@ Play Console → Grow → Store presence → Main store listing.
 
 **App name** (30 characters max)
 
-> Lyceum: Daily Journal
+> Lyceum – Daily Journal
 
 **Short description** (80 characters max)
 
@@ -22,7 +22,7 @@ Play Console → Grow → Store presence → Main store listing.
 > CALM BY DESIGN
 > • No streaks, no badges, no scores, no guilt
 > • An optional evening reminder that stays quiet once you've written, and never mentions missed days
-> • A warm paper look, in light and dark
+> • A quiet black-and-white page, in light and dark
 >
 > FIND YOUR WAY BACK
 > • A calendar of the days you wrote
@@ -39,7 +39,7 @@ Play Console → Grow → Store presence → Main store listing.
 >
 > Works alongside Stagira: link a page to one of your Stagira goals.
 >
-> Quotations from Aristotle and Plato in classic translations (Rackham, Freese, Fowler, Lamb, Bury),
+> Quotations from Aristotle and Plato in classic translations (Rackham, Freese, Fowler, Shorey),
 > each checked word for word against its source, via the Perseus Digital Library (CC BY-SA 4.0).
 
 **Category:** Lifestyle (or Productivity, as Stagira uses).

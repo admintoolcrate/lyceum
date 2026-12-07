@@ -49,10 +49,11 @@ class QuoteChooserTest {
     @Test
     fun passagesCarryTheirSourceAndSocratesIsCreditedToPlato() {
         val apology = Quotes.all.first { it.title == "Apology" && it.ref == "38a" }
-        assertEquals("Plato, Apology 38a", apology.citation)
-        assertEquals("Socrates speaking · tr. H. N. Fowler", apology.credit)
+        assertEquals("Socrates, in Plato's Apology 38a", apology.citation)
+        assertEquals("tr. H. N. Fowler", apology.credit)
         assertTrue(Quotes.all.none { it.author == "Socrates" })
-        val ethics = Quotes.all.first { it.title == "Nicomachean Ethics" }
+        val ethics = Quotes.all.first { it.title == "Nicomachean Ethics" && it.ref == "II.1, 1103b" }
+        assertEquals("Aristotle, Nicomachean Ethics II.1, 1103b", ethics.citation)
         assertEquals("tr. H. Rackham", ethics.credit)
     }
 

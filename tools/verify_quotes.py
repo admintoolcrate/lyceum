@@ -8,7 +8,10 @@ For each passage it checks that
     and Bekker page (Aristotle, e.g. "II.1, 1103b") in force where the passage starts;
   * a passage credited to a speaker (e.g. Socrates) is spoken by them in the dialogue;
   * the translation was first published in 1930 or earlier, so it is in the public domain in
-    the US; the digital text is the Perseus Digital Library edition (CC BY-SA 4.0).
+    the US (and, where only part of it is, the passage lies in that part); the digital text is
+    the Perseus Digital Library edition (CC BY-SA 4.0).
+
+Only the works agreed in docs/family-look.md belong in quotes.json; add a work there first.
 
     python3 tools/verify_quotes.py            # check everything
     python3 tools/verify_quotes.py --find WORK "words"   # search a work, to choose passages
@@ -163,6 +166,10 @@ def main():
         if work["refs"] == "stephanus":
             if st["steph"] != q["ref"]:
                 problems.append(f"starts at {st['steph']}, not {q['ref']}")
+            # Only part of some translations is public domain (Shorey's Republic I-V, to 480).
+            limit = work.get("maxStephanus")
+            if limit and int(re.match(r"\d+", q["ref"]).group()) > limit:
+                problems.append(f"beyond Stephanus {limit}, the public-domain part of this translation")
         else:
             book, rest = q["ref"].split(".", 1)
             chapter, page = rest.split(", ")

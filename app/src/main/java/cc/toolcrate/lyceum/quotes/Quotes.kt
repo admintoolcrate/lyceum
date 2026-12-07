@@ -8,8 +8,8 @@ enum class Theme { Reflection, Habit, Endurance, Balance, Practice, Joy, Choice,
 
 /**
  * A passage from Aristotle or Plato, word for word as translated. Socrates wrote nothing; his words
- * come to us through Plato's dialogues, so a passage he speaks is credited to Plato, with Socrates
- * as the [speaker].
+ * come to us through Plato's dialogues, so a passage he speaks is cited as "Socrates, in Plato's
+ * Apology 38a" (the family rule in docs/family-look.md).
  */
 data class Quote(
     val text: String,
@@ -21,17 +21,18 @@ data class Quote(
     val speaker: String?,
     val theme: Theme,
 ) {
-    /** "Plato, Apology 38a" */
-    val citation: String get() = "$author, $title $ref"
+    /** "Aristotle, Nicomachean Ethics II.1, 1103b", or for a speaker in a dialogue "Socrates, in Plato's Apology 38a". */
+    val citation: String get() = if (speaker != null) "$speaker, in $author's $title $ref" else "$author, $title $ref"
 
-    /** "Socrates speaking · tr. H. N. Fowler" */
-    val credit: String get() = listOfNotNull(speaker?.let { "$it speaking" }, "tr. $translator").joinToString(" · ")
+    /** "tr. H. N. Fowler" */
+    val credit: String get() = "tr. $translator"
 }
 
 /**
  * The passages, from `quotes.json` (bundled with the app). Every one is checked word for word against
- * the translation it cites, at the place it cites, by `tools/verify_quotes.py`. Only translations
- * published in 1930 or earlier are used, as published by the Perseus Digital Library (CC BY-SA 4.0).
+ * the translation it cites, at the place it cites, by `tools/verify_quotes.py`. Only the public-domain
+ * translations agreed in docs/family-look.md are used, as published by the Perseus Digital Library
+ * (CC BY-SA 4.0).
  */
 object Quotes {
     @Serializable
