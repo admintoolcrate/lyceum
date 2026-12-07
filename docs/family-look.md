@@ -4,9 +4,10 @@ Stagira, Lyceum, Telos, Kairos and Galene are one family: quiet, private, bookis
 page is the same in all five repositories; change it in all five together. Stagira is the reference
 implementation (`ui/Theme.kt`, `ui/ToneTokens.kt`).
 
-## Colour: Mono
+## Colour: black and white, and one colour of its own
 
-Black on white, white on black. No cream, no sepia, no tinted pages.
+Every app is black on white or white on true black. What tells the five apart is one colour each,
+the accent, taken from the app's cloth on the store graphics and the websites (below).
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
@@ -14,18 +15,47 @@ Black on white, white on black. No cream, no sepia, no tinted pages.
 | card | `#F7F7F6` | `#0E0E0E` | cards, sheets |
 | raised | `#F0F0EE` | `#171717` | pressed, selected containers |
 | high | `#F3F3F2` | `#121212` | surfaceContainerHigh |
-| tint | `#ECECEA` | `#262626` | soft fill for chosen or kept things |
-| ink | `#111111` | `#FFFFFF` | text, primary buttons, marks |
+| ink | `#111111` | `#FFFFFF` | text, marks |
 | muted | `#6E6E6E` | `#9A9A9A` | secondary text |
 | line | `#CFCFCC` | `#3A3A3A` | outlines |
 | hairline | `#EAEAE8` | `#1C1C1C` | dividers |
-| gold | `#A8834E` | `#D6B47A` | the one accent, used sparingly: a milestone, a highlight |
+| accent | per app | per app | the main button, the floating button, a chosen chip or tab, switches that are on, progress, links, a milestone |
+| tint | accent at 12 % on page | accent at 18 % on page | soft fill for a chosen or kept thing |
 
-- Material roles: primary = ink, secondary = ink, secondaryContainer = tint, tertiary = gold,
-  outline = line, outlineVariant = hairline, surfaceContainerLow = card.
-- **No alarm red.** Errors and warnings are said in words, in ink. (Telos's priority colours are
-  the one exception, and always come with a text or shape cue.)
+The accent is each app's own pair from its cover, a cloth and a foil, and nothing else. By day it
+is the cloth, with the foil for text on it; at night it is the foil, with the cloth for text on it.
+The soft tint is a foil wash by day (the foil at 35 % on white) and the cloth itself at night.
+
+| App | Cloth | Foil | Tint by day |
+|---|---|---|---|
+| Stagira | `#2C1418` wine | `#DDB46C` gold | `#F3E5CC` |
+| Lyceum | `#141B30` navy | `#C9D3EA` silver | `#ECF0F8` |
+| Telos | `#1D2414` moss | `#C9D88A` lime | `#ECF1D6` |
+| Kairos | `#0F2628` teal | `#8FD3D3` aqua | `#D8F0F0` |
+| Galene | `#181B21` night | `#E6D3A3` moonlight | `#F6F0DF` |
+
+- Text stays ink. The accent is for things you can press or have chosen, and for a rare
+  highlight; never for whole backgrounds, headings or body text. Text on the accent is page.
+- Material roles: primary = accent, onPrimary = the other half of the pair (foil by day, cloth at night), secondary = ink, secondaryContainer = tint,
+  tertiary = accent, outline = line, outlineVariant = hairline, surfaceContainerLow = card.
+- **No alarm red.** Errors and warnings are said in words, in ink. Stagira's wine is a deep
+  red-brown cloth used only as its accent. (Telos's priority colours are the one other exception, and
+  always come with a text or shape cue.)
 - Dark mode is true black.
+
+## Accent lines
+
+The accent is drawn as lines as well as fills, the same way in light and dark, echoing the short
+rule under each name on the covers:
+
+- **Under a screen's title:** a line across the page, 0.75 dp, the accent at 60 %. Where a screen
+  has no bar (Kairos's and Galene's home, Stagira's name), a short rule instead: 28 × 1.5 dp.
+- **Above a section's name:** a short rule, 20 × 1.5 dp, full accent, 8 dp above the name.
+- **Beside a passage** (a prompt, a quotation, a goal's reason): a 2 dp line down its left side,
+  14 dp from the text.
+- Progress lines, the chosen tab's underline and a focused field's underline are the accent too.
+- Dividers between items stay neutral hairlines. Never more than one accent line per element.
+  The shared `AccentRule` composable in each app draws them.
 
 ## Type
 
@@ -89,18 +119,19 @@ hairlines; numbers in plain figures; one button where one is needed; links as un
 
 ## Settings: the same page in every app
 
-Every app's settings page has the same sections, in this order, with these names. A section an
-app has nothing for is left out; the order of the rest doesn't change. An app's own section
-(Lyceum's Prompts, Telos's Tasks, Kairos's Breathing, Galene's Sound) goes after Appearance.
+Few choices, the same everywhere. Every app's settings page has the same sections, in this
+order, with these names. A section an app has nothing for is left out; the order of the rest
+doesn't change. An app's own section (Lyceum's Journal, Telos's Tasks, Kairos's Breathing,
+Galene's Sound) goes after Appearance.
 
 1. **Appearance**
-   - Theme: `Auto · Light · Dark`. Auto follows the phone. Dark is true black.
-   - Motion: `Auto · Reduced · Full`. Auto follows the phone's animation setting. Only in apps
-     that move (Stagira, Telos, Kairos); a setting must always change something.
-   - Haptics: a switch, "A light tap when you press things", on by default. Only in apps that
-     tap (Stagira, Kairos).
-   - Widget background: `Match app · Black · Glass · Clear` (apps with widgets).
-   - Stagira alone also has Accent (Mono, Gold, Sage, Ocean, Rose, Lavender, Clay).
+   - Theme: `Light · Dark`. Until you choose, the app follows the phone. Dark is true black.
+   - Widget transparency: a slider from 0 % to 100 %, in steps of 10 %, with a small preview
+     (apps with widgets). The widget's background is the theme's page colour at that opacity;
+     text stays ink.
+   - Nothing else: no accent picker and no motion switch. Animations follow the phone's
+     animation setting. Where a feature itself vibrates or moves, its switch lives with the
+     feature: Stagira's Vibration (Personalise), Kairos's Gentle taps and Still circle (Breathing).
 2. **The app's own section(s)**
 3. **Reminders**: each one off by default; when on, its time. No count of days in the text.
 4. **Privacy**
@@ -121,8 +152,8 @@ a switch or the current value on the right, hairlines between groups, section na
 
 ## Widgets and quick ways in
 
-- Every app has at least one home-screen widget, drawn the same way: the page or card colour of
-  the widget background setting, 24 dp corners (or the launcher's own radius on Android 12+),
+- Every app has at least one home-screen widget, drawn the same way: the theme's page colour at the
+  opacity the widget transparency slider leaves, ink text, the accent for its one button, 24 dp corners (or the launcher's own radius on Android 12+),
   the app's name or the widget's subject in the first line, Inter only (widgets can't load EB
   Garamond), no icons standing in for words, tapping it opens the matching screen.
   - Stagira: a goal, your week, your ledger, a passage.

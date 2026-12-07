@@ -19,21 +19,22 @@ Play Console → Grow → Store presence → Main store listing.
 > learned. When you save, Lyceum shows a short passage from Aristotle's Nicomachean Ethics, chosen
 > to suit what you wrote.
 >
-> CALM BY DESIGN
+> Calm by design
 > • No streaks, no badges, no scores, no guilt
 > • An optional evening reminder that stays quiet once you've written, and never mentions missed days
 > • A plain black-on-white page, and true black at night
 >
-> FIND YOUR WAY BACK
+> Find your way back
 > • A calendar of the days you wrote
 > • Search across every page, by word or tag
 > • A weekly review that gathers what you learned and how the days felt
 > • Prompts you can edit, reorder or replace with your own
+> • A home-screen widget with today's prompt; tap it to write
 >
-> YOURS ALONE
+> Yours alone
 > • Free, with no ads, no accounts and no analytics
 > • Everything stays on your phone
-> • App lock with a PIN, fingerprint or face
+> • App lock with a PIN, fingerprint or face, and a choice of how soon it locks again
 > • Export to a plain file at any time
 > • An optional backup to your own Google Drive, encrypted with a passphrase only you know
 >

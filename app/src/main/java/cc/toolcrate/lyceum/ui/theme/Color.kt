@@ -5,9 +5,10 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /**
- * The palette, as Mono: the ToolCrate family look (docs/family-look.md), shared with Stagira,
- * Telos and Kairos. Black on white, true black at night; `accent` is ink, `accentSoft` the soft
- * tint. (The class keeps the name Paper to keep the change small.)
+ * The palette: the ToolCrate family look (docs/family-look.md). Black on white, true black at
+ * night. Lyceum's own colours are its cover's: navy cloth `#141B30` and silver foil `#C9D3EA`. By
+ * day the accent is the cloth with foil on it; at night, the foil with cloth on it. `accentSoft` is
+ * a foil wash by day and the cloth at night. Text stays ink.
  */
 @Immutable
 data class Paper(
@@ -18,6 +19,8 @@ data class Paper(
     val hairline: Color,
     val accent: Color,
     val accentSoft: Color,
+    /** Text and icons on the accent: the foil on the cloth, or the cloth on the foil. */
+    val onAccent: Color,
     val isDark: Boolean,
 )
 
@@ -27,8 +30,9 @@ val PaperLight = Paper(
     ink = Color(0xFF111111),
     muted = Color(0xFF6E6E6E),
     hairline = Color(0xFFEAEAE8),
-    accent = Color(0xFF111111),
-    accentSoft = Color(0xFFECECEA),
+    accent = Color(0xFF141B30),
+    accentSoft = Color(0xFFECF0F8),
+    onAccent = Color(0xFFC9D3EA),
     isDark = false,
 )
 
@@ -38,8 +42,9 @@ val PaperDark = Paper(
     ink = Color(0xFFFFFFFF),
     muted = Color(0xFF9A9A9A),
     hairline = Color(0xFF1C1C1C),
-    accent = Color(0xFFFFFFFF),
-    accentSoft = Color(0xFF262626),
+    accent = Color(0xFFC9D3EA),
+    accentSoft = Color(0xFF141B30),
+    onAccent = Color(0xFF141B30),
     isDark = true,
 )
 

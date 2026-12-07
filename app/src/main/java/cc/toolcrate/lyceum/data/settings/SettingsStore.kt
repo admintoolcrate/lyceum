@@ -18,6 +18,15 @@ import javax.inject.Singleton
 /** How the optional Drive backup runs. */
 enum class BackupMode { Off, Manual, Weekly }
 
+/** How long the journal may sit in the background before the app lock asks again. */
+enum class LockAfter(val label: String, val millis: Long) {
+    Immediately("Immediately", 0),
+    OneMinute("1 minute", 60_000),
+    FiveMinutes("5 minutes", 300_000),
+}
+
+/** How the home-screen widget is drawn (the same four choices in every ToolCrate app). */
+
 data class Settings(
     val theme: ThemeMode = ThemeMode.System,
     val reminderEnabled: Boolean = false,
@@ -29,7 +38,17 @@ data class Settings(
     /** Why the last automatic backup didn't happen, if it didn't. */
     val backupNote: String? = null,
     val stagiraLinkEnabled: Boolean = true,
-)
+    val lockAfter: LockAfter = LockAfter.OneMinute,
+    /** Blank the recent-apps preview and block screenshots; always on while the lock is on. */
+    val hideInRecents: Boolean = false,
+    /** With the lock on, the widget says only "Locked". */
+    val hideWidgetWhenLocked: Boolean = false,
+    /** How see-through the widget's background is, 0 to 100 percent, in steps of 10. */
+    val widgetTransparency: Int = 0,
+) {
+    val secureWindow: Boolean get() = hideInRecents || lockEnabled
+    val widgetHidden: Boolean get() = lockEnabled && hideWidgetWhenLocked
+}
 
 @Singleton
 class SettingsStore @Inject constructor(private val store: DataStore<Preferences>) {
@@ -45,6 +64,10 @@ class SettingsStore @Inject constructor(private val store: DataStore<Preferences
             lastBackupAt = p[LAST_BACKUP] ?: 0,
             backupNote = p[BACKUP_NOTE],
             stagiraLinkEnabled = p[STAGIRA_ON] ?: true,
+            lockAfter = p[LOCK_AFTER]?.let { runCatching { LockAfter.valueOf(it) }.getOrNull() } ?: LockAfter.OneMinute,
+            hideInRecents = p[HIDE_RECENTS] ?: false,
+            hideWidgetWhenLocked = p[HIDE_WIDGET] ?: false,
+            widgetTransparency = (p[WIDGET_TRANSPARENCY] ?: 0).coerceIn(0, 100),
         )
     }
 
@@ -70,6 +93,14 @@ class SettingsStore @Inject constructor(private val store: DataStore<Preferences
 
     suspend fun setStagiraLink(enabled: Boolean) = store.edit { it[STAGIRA_ON] = enabled }
 
+    suspend fun setLockAfter(after: LockAfter) = store.edit { it[LOCK_AFTER] = after.name }
+
+    suspend fun setHideInRecents(hide: Boolean) = store.edit { it[HIDE_RECENTS] = hide }
+
+    suspend fun setHideWidgetWhenLocked(hide: Boolean) = store.edit { it[HIDE_WIDGET] = hide }
+
+    suspend fun setWidgetTransparency(percent: Int) = store.edit { it[WIDGET_TRANSPARENCY] = percent.coerceIn(0, 100) }
+
     // The PIN's salted hash and the lockout state live here too, read only by security/.
     suspend fun pinRecord(): String? = store.data.first()[PIN_RECORD]
     suspend fun setPinRecord(record: String?) = store.edit {
@@ -94,5 +125,9 @@ class SettingsStore @Inject constructor(private val store: DataStore<Preferences
         val PIN_RECORD = stringPreferencesKey("pin_record")
         val PIN_FAILS = intPreferencesKey("pin_fails")
         val PIN_LAST_FAIL = longPreferencesKey("pin_last_fail")
+        val LOCK_AFTER = stringPreferencesKey("lock_after")
+        val HIDE_RECENTS = booleanPreferencesKey("hide_recents")
+        val HIDE_WIDGET = booleanPreferencesKey("hide_widget")
+        val WIDGET_TRANSPARENCY = intPreferencesKey("widget_transparency")
     }
 }

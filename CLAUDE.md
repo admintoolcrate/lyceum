@@ -15,8 +15,9 @@ Lyceum is a quiet daily reflection journal for Android. These rules hold for eve
 ## Look
 - Lyceum follows the ToolCrate family look shared with Stagira, Telos and Kairos:
   **read `docs/family-look.md`** (the same file in all four repos; change it in all four).
-- Mono palette in `ui/theme/Color.kt` (`PaperLight`, `PaperDark`: black on white, true black at night;
-  `accent` is ink). Use `LyceumTheme.paper` tokens (`page`, `card`, `ink`, `muted`, `hairline`, `accent`,
+- Palette in `ui/theme/Color.kt` (`PaperLight`, `PaperDark`: black on white, true black at night;
+  `accent` is the cover's navy cloth #141B30 by day and silver foil #C9D3EA at night, for what you press or have chosen, and for
+  accent lines). Use `LyceumTheme.paper` tokens (`page`, `card`, `ink`, `muted`, `hairline`, `accent`,
   `accentSoft`). Never hard-code colours in screens.
 - EB Garamond (`Garamond`) for display moments only: the name, prompts, quotations and `ScreenTitle`;
   Inter (`Inter`) for everything else, including dates and headlines.

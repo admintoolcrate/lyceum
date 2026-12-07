@@ -24,7 +24,7 @@ sealed interface PinResult {
 }
 
 /**
- * Whether the journal is locked. It locks when the app starts and after [RELOCK_AFTER_MS] in the
+ * Whether the journal is locked. It locks when the app starts and after the chosen time (Settings, Lock after) in the
  * background, unless the app sent the user somewhere on purpose (a file picker, Stagira, Google).
  */
 @Singleton
@@ -56,7 +56,7 @@ class AppLock @Inject constructor(
             expectingReturn = false
             return
         }
-        if (backgroundAt != 0L && SystemClock.elapsedRealtime() - backgroundAt > RELOCK_AFTER_MS) _locked.value = true
+        if (backgroundAt != 0L && SystemClock.elapsedRealtime() - backgroundAt >= settings.current().lockAfter.millis) _locked.value = true
     }
 
     /** The next trip out of the app is one we started (a picker, sign-in); don't lock on the way back. */
@@ -130,7 +130,6 @@ class AppLock @Inject constructor(
     }
 
     companion object {
-        const val RELOCK_AFTER_MS = 30_000L
         private const val AUTHENTICATORS = BIOMETRIC_STRONG or BIOMETRIC_WEAK
 
         fun biometricAvailable(context: Context): Boolean =

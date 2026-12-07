@@ -100,7 +100,7 @@ fun BackupSection(viewModel: BackupViewModel = hiltViewModel()) {
         LinearProgressIndicator(Modifier.fillMaxWidth(), color = paper.accent, trackColor = paper.accentSoft)
     }
     if (settings.backupMode != BackupMode.Off) {
-        settings.backupNote?.let { Gap(8); Text(it, style = MaterialTheme.typography.bodySmall, color = paper.accent) }
+        settings.backupNote?.let { Gap(8); Text(it, style = MaterialTheme.typography.bodySmall, color = paper.muted) }
         SettingRow(
             "Back up now",
             if (settings.lastBackupAt > 0) "Last backup " + DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)

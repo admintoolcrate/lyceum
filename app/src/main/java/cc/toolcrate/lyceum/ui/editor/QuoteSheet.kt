@@ -1,5 +1,6 @@
 package cc.toolcrate.lyceum.ui.editor
 
+import cc.toolcrate.lyceum.ui.components.AccentPassage
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -45,7 +46,7 @@ fun QuoteContent(quote: Quote, onDismiss: () -> Unit) {
     ) {
         Text("Saved.", style = MaterialTheme.typography.labelMedium, color = paper.muted)
         Gap(16)
-        Text("“${quote.text}”", style = QuoteStyle, color = paper.ink)
+        AccentPassage { Text("“${quote.text}”", style = QuoteStyle, color = paper.ink) }
         Gap(12)
         Text(quote.citation, style = MaterialTheme.typography.bodySmall, color = paper.muted)
         Text("tr. H. Rackham", style = MaterialTheme.typography.bodySmall, color = paper.muted)
