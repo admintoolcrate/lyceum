@@ -8,7 +8,7 @@ Play Console → Grow → Store presence → Main store listing.
 
 **Short description** (80 characters max)
 
-> One quiet prompt a day, a few lines, and a line of Aristotle. No ads, no streaks.
+> One quiet prompt a day, a few lines, and a line of Aristotle or Plato. No ads.
 
 **Full description**
 
@@ -16,8 +16,8 @@ Play Console → Grow → Store presence → Main store listing.
 >
 > Each day brings one short prompt, such as "What went well? What slipped? Why?" Write as much or as
 > little as you like. Add a mood if you want to, as a word rather than a score, and one thing you
-> learned. When you save, Lyceum shows a short passage from Aristotle's Nicomachean Ethics, chosen
-> to suit what you wrote.
+> learned. When you save, Lyceum shows a short passage from Aristotle or Plato, chosen to suit what
+> you wrote.
 >
 > CALM BY DESIGN
 > • No streaks, no badges, no scores, no guilt
@@ -39,8 +39,8 @@ Play Console → Grow → Store presence → Main store listing.
 >
 > Works alongside Stagira: link a page to one of your Stagira goals.
 >
-> Quotations: Aristotle, Nicomachean Ethics, translated by H. Rackham (1926), via the Perseus Digital
-> Library (CC BY-SA 4.0).
+> Quotations from Aristotle and Plato in classic translations (Rackham, Freese, Fowler, Lamb, Bury),
+> each checked word for word against its source, via the Perseus Digital Library (CC BY-SA 4.0).
 
 **Category:** Lifestyle (or Productivity, as Stagira uses).
 **Tags:** Journal, Self-improvement.

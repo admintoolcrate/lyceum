@@ -1,98 +1,187 @@
 #!/usr/bin/env python3
-"""Checks that every quotation in Lyceum's Quotes.kt appears word for word in H. Rackham's
-translation of the Nicomachean Ethics, in the book and chapter it cites, and
-that the cited Bekker page is right.
+"""Checks every quotation in app/src/main/resources/quotes.json against the translation it cites.
 
-    python3 tools/verify_quotes.py
+For each passage it checks that
+  * the text appears word for word in the cited work (typographic quotes and runs of
+    whitespace aside; a leading or trailing "…" marks where a sentence is entered or left);
+  * the cited place is right: the Stephanus section (Plato, e.g. "38a") or the book, chapter
+    and Bekker page (Aristotle, e.g. "II.1, 1103b") in force where the passage starts;
+  * a passage credited to a speaker (e.g. Socrates) is spoken by them in the dialogue;
+  * the translation was first published in 1930 or earlier, so it is in the public domain in
+    the US; the digital text is the Perseus Digital Library edition (CC BY-SA 4.0).
 
-Downloads the Perseus Digital Library text (CC BY-SA 4.0) from GitHub.
+    python3 tools/verify_quotes.py            # check everything
+    python3 tools/verify_quotes.py --find WORK "words"   # search a work, to choose passages
+
+Downloads the Perseus texts from GitHub.
 """
+import json
 import re
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-SOURCE = ("https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/"
-          "data/tlg0086/tlg010/tlg0086.tlg010.perseus-eng2.xml")
-QUOTES = Path(__file__).resolve().parent.parent / "app/src/main/java/cc/toolcrate/lyceum/quotes/Quotes.kt"
+QUOTES = Path(__file__).resolve().parent.parent / "app/src/main/resources/quotes.json"
 TEI = "{http://www.tei-c.org/ns/1.0}"
 XML_BASE = "{http://www.w3.org/XML/1998/namespace}base"
 ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10}
+LATEST_YEAR = 1930
 
 
-def sections(root):
-    """Yields (book.chapter.section, [(bekker page, text), ...]) with Rackham's notes removed."""
-    page = None
-    out = []
+def norm(s):
+    s = s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    return re.sub(r"\s+", " ", s)
 
-    def walk(el, pieces):
-        nonlocal page
+
+def flatten(url):
+    """The work as one string, with, for each character run, the place in force:
+    book, chapter, Bekker page, Stephanus section and speaker."""
+    with urllib.request.urlopen(url) as response:
+        root = ET.fromstring(response.read())
+    state = {"book": None, "chapter": None, "page": None, "steph": None, "speaker": None}
+    runs = []  # (start offset, state copy)
+    text = []
+    length = 0
+
+    def emit(s):
+        nonlocal length
+        if not s:
+            return
+        runs.append((length, dict(state)))
+        text.append(s)
+        length += len(s)
+
+    def walk(el):
         tag = el.tag.replace(TEI, "")
-        if tag == "note":
-            pass
-        elif tag == "milestone":
-            if el.get("unit") == "page":
-                page = el.get("n")
-        elif tag == "div" and el.get("subtype") == "subsection":
-            mine = []
-            if el.text:
-                mine.append((page, el.text))
-            for child in el:
-                walk(child, mine)
-            out.append((el.get(XML_BASE).split(":")[-1] + "." + el.get("n"), mine))
-        else:
-            if el.text:
-                pieces.append((page, el.text))
-            for child in el:
-                walk(child, pieces)
-        if el.tail:
-            pieces.append((page, el.tail))
+        saved = None
+        if tag in ("note", "bibl", "head", "teiHeader"):
+            emit_tail(el)
+            return
+        if tag == "milestone":
+            if el.get("resp") == "Bekker" and el.get("unit") == "page":
+                state["page"] = el.get("n")
+            if el.get("resp") == "Stephanus" and el.get("unit") == "section":
+                state["steph"] = el.get("n")
+        if tag == "div" and el.get("subtype") == "book":
+            state["book"] = el.get("n")
+        # Chapters: "chapter" divs in the Rhetoric; in the Ethics, "section" divs directly inside a
+        # book (their base names only the book, e.g. ":8"). Sections inside a chapter (base ":1.11")
+        # are smaller units and leave the chapter alone. Plato is cited by Stephanus section instead.
+        if tag == "div" and el.get("subtype") == "chapter":
+            state["chapter"] = el.get("n")
+        if tag == "div" and el.get("subtype") == "section" and re.search(r":\d+$", el.get(XML_BASE) or ""):
+            state["chapter"] = el.get("n")
+        # Dialogues mark speech as <said who="#Socrates">; the innermost one speaks.
+        if tag == "said" and el.get("who"):
+            saved = state["speaker"]
+            state["speaker"] = el.get("who").lstrip("#")
+        emit(el.text)
+        for child in el:
+            walk(child)
+        if tag == "said" and el.get("who"):
+            state["speaker"] = saved
+        emit_tail(el)
 
-    walk(root, [])
-    return out
+    def emit_tail(el):
+        emit(el.tail)
+
+    body = root.find(f".//{TEI}body")
+    walk(body)
+    raw = "".join(text)
+    # Map raw offsets to normalised offsets.
+    out = []
+    norm_runs = []
+    pos = 0
+    for i, (start, st) in enumerate(runs):
+        end = runs[i + 1][0] if i + 1 < len(runs) else len(raw)
+        piece = raw[start:end]
+        norm_runs.append((pos, st))
+        out.append(piece)
+        pos += len(piece)
+    # Collapse whitespace while keeping the map: do it piecewise.
+    joined = ""
+    mapped = []
+    for (start, st), piece in zip(norm_runs, out):
+        piece_n = norm(piece)
+        if joined.endswith(" ") and piece_n.startswith(" "):
+            piece_n = piece_n[1:]
+        mapped.append((len(joined), st))
+        joined += piece_n
+    return joined, mapped
+
+
+def place_at(mapped, offset):
+    found = mapped[0][1]
+    for start, st in mapped:
+        if start > offset:
+            break
+        found = st
+    return found
 
 
 def main():
-    with urllib.request.urlopen(SOURCE) as response:
-        root = ET.fromstring(response.read())
-    secs = sections(root)
-    src = QUOTES.read_text(encoding="utf-8")
-    quotes = re.findall(r'Quote\(\s*((?:"(?:[^"\\]|\\.)*"\s*\+?\s*)+),\s*"([^"]+)"', src)
+    data = json.loads(QUOTES.read_text(encoding="utf-8"))
+    works = data["works"]
+    cache = {}
+
+    def text_of(key):
+        if key not in cache:
+            cache[key] = flatten(works[key]["source"])
+        return cache[key]
+
+    if len(sys.argv) >= 4 and sys.argv[1] == "--find":
+        joined, mapped = text_of(sys.argv[2])
+        needle = norm(sys.argv[3])
+        for m in re.finditer(re.escape(needle), joined, re.IGNORECASE):
+            st = place_at(mapped, m.start())
+            print(f"[{st['book']}.{st['chapter']} {st['page'] or ''}{st['steph'] or ''} {st['speaker'] or ''}] "
+                  f"{joined[max(0, m.start() - 300):m.end() + 300]}\n")
+        return
+
     failures = 0
-    for parts, ref in quotes:
-        raw = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', parts))
-        # Read the string as Kotlin will: decode \uXXXX escapes.
-        text = re.sub(r"\\u([0-9A-Fa-f]{4})", lambda m: chr(int(m.group(1), 16)), raw).strip("…")
-        book, rest = ref.split(".", 1)
-        chapter, page = rest.split(", ")
-        prefix = f"{ROMAN[book]}.{chapter}."
-        found = None
-        for name, pieces in secs:
-            if not name.startswith(prefix):
-                continue
-            joined = ""
-            starts = []
-            for pg, piece in pieces:
-                starts.append((len(joined), pg))
-                joined += piece
-            joined_norm = re.sub(r"\s+", " ", joined)
-            if text in joined_norm:
-                # Page in force where the quotation starts.
-                at = joined_norm.index(text)
-                norm_starts = [(len(re.sub(r"\s+", " ", joined[:i])), pg) for i, pg in starts]
-                found = (name, [pg for i, pg in norm_starts if i <= at][-1])
-                break
-        if found is None:
+    for key, work in works.items():
+        if work["year"] > LATEST_YEAR:
             failures += 1
-            print(f"FAIL  {ref}: not found word for word: {text[:60]}")
-        elif found[1] != page:
+            print(f"FAIL  {key}: translation published {work['year']}, after {LATEST_YEAR}")
+    for q in data["quotes"]:
+        work = works.get(q["work"])
+        label = f"{q['work']} {q['ref']}"
+        if work is None:
             failures += 1
-            print(f"FAIL  {ref}: found in {found[0]} but on page {found[1]}")
+            print(f"FAIL  {label}: unknown work")
+            continue
+        joined, mapped = text_of(q["work"])
+        text = norm(q["text"]).strip().strip("…").strip()
+        at = joined.find(text)
+        if at < 0:
+            failures += 1
+            print(f"FAIL  {label}: not found word for word: {text[:70]}")
+            continue
+        st = place_at(mapped, at)
+        problems = []
+        if work["refs"] == "stephanus":
+            if st["steph"] != q["ref"]:
+                problems.append(f"starts at {st['steph']}, not {q['ref']}")
         else:
-            print(f"ok    {ref:14} {found[0]:8} {text[:60]}")
-    print(f"{len(quotes) - failures}/{len(quotes)} verified")
-    sys.exit(1 if failures or not quotes else 0)
+            book, rest = q["ref"].split(".", 1)
+            chapter, page = rest.split(", ")
+            if (st["book"], st["chapter"], st["page"]) != (str(ROMAN[book]), chapter, page):
+                problems.append(f"starts at {st['book']}.{st['chapter']}, {st['page']}")
+        speaker = q.get("speaker")
+        # A work given by one voice throughout (the Apology is Socrates' speech) names it.
+        actual = st["speaker"] or work.get("speaker")
+        if speaker and (actual or "") != speaker:
+            problems.append(f"spoken by {st['speaker']!r}, not {speaker!r}")
+        if len(q["text"]) > 260:
+            problems.append(f"too long for the sheet ({len(q['text'])} characters)")
+        if problems:
+            failures += 1
+            print(f"FAIL  {label}: " + "; ".join(problems))
+        else:
+            print(f"ok    {label:22} {(speaker or ''):9} {text[:55]}")
+    print(f"{len(data['quotes']) - failures}/{len(data['quotes'])} verified")
+    sys.exit(1 if failures or not data["quotes"] else 0)
 
 
 if __name__ == "__main__":

@@ -29,7 +29,7 @@ cc.toolcrate.lyceum
   data/repo      repositories (the only thing ViewModels talk to for data)
   data/settings  SettingsStore (DataStore Preferences)
   domain         pure Kotlin logic: no Android imports, always unit-tested
-  quotes         Aristotle quotations and themes
+  quotes         loads the passages (app/src/main/resources/quotes.json) and their themes
   reminder       evening reminder (WorkManager)
   security       app lock: PIN hashing, backoff, biometric
   backup         JSON export/import, encryption envelope, Drive
@@ -54,8 +54,10 @@ cc.toolcrate.lyceum
 - `./gradlew assembleDebug` **must pass before every commit**; run the unit tests too.
 - Data-layer tests use Robolectric with an in-memory Room database (`app/src/test`).
 - `ui/RenderTest` draws real screens in light and dark to `app/build/screens/`; look at them after UI changes.
-- `tools/verify_quotes.py` checks every quotation word for word against Rackham's text (CI runs it);
-  run it after touching `quotes/Quotes.kt`.
+- Quotations live in `app/src/main/resources/quotes.json`. `tools/verify_quotes.py` (CI runs it) checks
+  each one word for word at its cited place (Bekker page or Stephanus section) and speaker, and refuses
+  translations published after 1930. Never add a passage it can't verify. Socrates is credited through
+  Plato's dialogue, as speaker; never as author. Find candidates with `--find WORK "words"`.
 - Play Store graphics: `./gradlew testDebugUnitTest -Pstore=true` draws them to `app/build/store/`.
 - Release: see `docs/play-store/RELEASE.md`. CI versionCode is 1000 + run number.
 - Builds fetch from Google's Maven Central mirror first (see `settings.gradle.kts`); Robolectric uses it too.

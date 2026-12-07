@@ -34,8 +34,11 @@ fun AboutScreen(onBack: () -> Unit) {
             SectionLabel("Quotations")
             Gap(8)
             Text(
-                "Passages from Aristotle's Nicomachean Ethics in H. Rackham's translation (1926), " +
-                    "as published by the Perseus Digital Library under CC BY-SA 4.0.",
+                "Passages from Aristotle (Nicomachean Ethics, tr. H. Rackham, 1926; Rhetoric, tr. J. H. Freese, 1926) " +
+                    "and Plato (Apology, Crito and Phaedrus, tr. H. N. Fowler, 1914; Theaetetus, tr. Fowler, 1921; " +
+                    "Gorgias, tr. W. R. M. Lamb, 1925; Laws, tr. R. G. Bury, 1926), as published by the Perseus Digital " +
+                    "Library under CC BY-SA 4.0. Socrates wrote nothing: his words are Plato's, and are credited so. " +
+                    "Each passage is checked word for word against the translation it cites.",
                 style = MaterialTheme.typography.bodyMedium, color = paper.ink,
             )
             Gap(24)

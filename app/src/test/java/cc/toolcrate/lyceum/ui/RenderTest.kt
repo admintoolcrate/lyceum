@@ -164,7 +164,8 @@ class RenderTest : DbTest() {
 
     @Test
     fun quoteSheetLight() {
-        val quote = QuoteChooser.choose(Entry(today, "", "Said no to the extra shift.", Mood.Even))
+        // A passage Socrates speaks, so the sheet shows Plato as author and Socrates as speaker.
+        val quote = cc.toolcrate.lyceum.quotes.Quotes.all.first { it.title == "Apology" && it.ref == "38a" }
         // The sheet is its own window; its content is drawn here on a card, as the sheet shows it.
         shoot("quote-light", ThemeMode.Light) {
             Box(Modifier.fillMaxSize().background(LyceumTheme.paper.card)) { QuoteContent(quote) {} }

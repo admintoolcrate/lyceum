@@ -1,0 +1,354 @@
+{
+  "works": {
+    "ne": {
+      "author": "Aristotle",
+      "title": "Nicomachean Ethics",
+      "translator": "H. Rackham",
+      "year": 1926,
+      "refs": "bekker",
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0086/tlg010/tlg0086.tlg010.perseus-eng2.xml"
+    },
+    "rhetoric": {
+      "author": "Aristotle",
+      "title": "Rhetoric",
+      "translator": "J. H. Freese",
+      "year": 1926,
+      "refs": "bekker",
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0086/tlg038/tlg0086.tlg038.perseus-eng2.xml"
+    },
+    "apology": {
+      "author": "Plato",
+      "title": "Apology",
+      "translator": "H. N. Fowler",
+      "year": 1914,
+      "refs": "stephanus",
+      "speaker": "Socrates",
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg002/tlg0059.tlg002.perseus-eng2.xml"
+    },
+    "crito": {
+      "author": "Plato",
+      "title": "Crito",
+      "translator": "H. N. Fowler",
+      "year": 1914,
+      "refs": "stephanus",
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg003/tlg0059.tlg003.perseus-eng2.xml"
+    },
+    "phaedo": {
+      "author": "Plato",
+      "title": "Phaedo",
+      "translator": "H. N. Fowler",
+      "year": 1914,
+      "refs": "stephanus",
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg004/tlg0059.tlg004.perseus-eng2.xml"
+    },
+    "theaetetus": {
+      "author": "Plato",
+      "title": "Theaetetus",
+      "translator": "H. N. Fowler",
+      "year": 1921,
+      "refs": "stephanus",
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg006/tlg0059.tlg006.perseus-eng2.xml"
+    },
+    "symposium": {
+      "author": "Plato",
+      "title": "Symposium",
+      "translator": "W. R. M. Lamb",
+      "year": 1925,
+      "refs": "stephanus",
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg011/tlg0059.tlg011.perseus-eng2.xml"
+    },
+    "phaedrus": {
+      "author": "Plato",
+      "title": "Phaedrus",
+      "translator": "H. N. Fowler",
+      "year": 1914,
+      "refs": "stephanus",
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg012/tlg0059.tlg012.perseus-eng2.xml"
+    },
+    "gorgias": {
+      "author": "Plato",
+      "title": "Gorgias",
+      "translator": "W. R. M. Lamb",
+      "year": 1925,
+      "refs": "stephanus",
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg023/tlg0059.tlg023.perseus-eng2.xml"
+    },
+    "laws": {
+      "author": "Plato",
+      "title": "Laws",
+      "translator": "R. G. Bury",
+      "year": 1926,
+      "refs": "stephanus",
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg034/tlg0059.tlg034.perseus-eng2.xml"
+    }
+  },
+  "quotes": [
+    {
+      "text": "In a word, our moral dispositions are formed as a result of the corresponding activities.",
+      "work": "ne",
+      "ref": "II.1, 1103b",
+      "theme": "Habit"
+    },
+    {
+      "text": "They acquire a particular quality by constantly acting in a particular way.",
+      "work": "ne",
+      "ref": "III.5, 1114a",
+      "theme": "Habit"
+    },
+    {
+      "text": "…men become builders by building houses, harpers by playing on the harp.",
+      "work": "ne",
+      "ref": "II.1, 1103a",
+      "theme": "Habit"
+    },
+    {
+      "text": "Similarly we become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts.",
+      "work": "ne",
+      "ref": "II.1, 1103b",
+      "theme": "Habit"
+    },
+    {
+      "text": "Mark me, my friend, ’tis long-continued training, And training in the end becomes men’s nature.",
+      "work": "ne",
+      "ref": "VII.10, 1152a",
+      "theme": "Habit"
+    },
+    {
+      "text": "…virtue results from the repeated performance of just and temperate actions.",
+      "work": "ne",
+      "ref": "II.4, 1105b",
+      "theme": "Habit"
+    },
+    {
+      "text": "Yet nevertheless even in adversity nobility shines through, when a man endures repeated and severe misfortune with patience, not owing to insensibility but from generosity and greatness of soul.",
+      "work": "ne",
+      "ref": "I.10, 1100b",
+      "theme": "Endurance"
+    },
+    {
+      "text": "…the truly good and wise man will bear all kinds of fortune in a seemly way, and will always act in the noblest manner that the circumstances allow…",
+      "work": "ne",
+      "ref": "I.10, 1101a",
+      "theme": "Endurance"
+    },
+    {
+      "text": "…one swallow does not make spring, nor does one fine day…",
+      "work": "ne",
+      "ref": "I.7, 1098a",
+      "theme": "Endurance"
+    },
+    {
+      "text": "It is not surprising that a man should be overcome by violent and excessive pleasures or pains: indeed it is excusable if he succumbs after a struggle…",
+      "work": "ne",
+      "ref": "VII.7, 1150b",
+      "theme": "Endurance"
+    },
+    {
+      "text": "…in this working out of details Time seems to be a good inventor or at all events coadjutor.",
+      "work": "ne",
+      "ref": "I.7, 1098a",
+      "theme": "Endurance"
+    },
+    {
+      "text": "This is why it is a hard task to be good, for it is hard to find the middle point in anything…",
+      "work": "ne",
+      "ref": "II.9, 1109a",
+      "theme": "Balance"
+    },
+    {
+      "text": "…it is easy to fail and difficult to succeed—easy to miss the target and difficult to hit it…",
+      "work": "ne",
+      "ref": "II.6, 1106b",
+      "theme": "Balance"
+    },
+    {
+      "text": "However, we do not blame one who diverges a little from the right course, whether on the side of the too much or of the too little, but one who diverges more widely…",
+      "work": "ne",
+      "ref": "II.9, 1109b",
+      "theme": "Balance"
+    },
+    {
+      "text": "Hence, inasmuch as to hit the mean extremely well is difficult, the second best way to sail, as the saying goes, is to take the least of the evils…",
+      "work": "ne",
+      "ref": "II.9, 1109a",
+      "theme": "Balance"
+    },
+    {
+      "text": "…we must drag ourselves away in the opposite direction, for by steering wide of our besetting error we shall make a middle course.",
+      "work": "ne",
+      "ref": "II.9, 1109b",
+      "theme": "Balance"
+    },
+    {
+      "text": "…for no doubt the proper procedure is to begin by making a rough sketch, and to fill it in afterwards.",
+      "work": "ne",
+      "ref": "I.7, 1098a",
+      "theme": "Practice"
+    },
+    {
+      "text": "The virtues on the other hand we acquire by first having actually practised them, just as we do the arts.",
+      "work": "ne",
+      "ref": "II.1, 1103a",
+      "theme": "Practice"
+    },
+    {
+      "text": "…in the practical sciences the end is not to attain a theoretic knowledge of the various subjects, but rather to carry out our theories in action.",
+      "work": "ne",
+      "ref": "X.9, 1179b",
+      "theme": "Practice"
+    },
+    {
+      "text": "…as you will become a good builder from building well, so you will become a bad one from building badly.",
+      "work": "ne",
+      "ref": "II.1, 1103b",
+      "theme": "Practice"
+    },
+    {
+      "text": "This is shown by the way in which men train themselves for some contest or pursuit: they practice continually.",
+      "work": "ne",
+      "ref": "III.5, 1114a",
+      "theme": "Practice"
+    },
+    {
+      "text": "And further, the life of active virtue is essentially pleasant.",
+      "work": "ne",
+      "ref": "I.8, 1099a",
+      "theme": "Joy"
+    },
+    {
+      "text": "…those who work with pleasure always work with more discernment and with greater accuracy…",
+      "work": "ne",
+      "ref": "X.5, 1175a",
+      "theme": "Joy"
+    },
+    {
+      "text": "…to do noble and virtuous deeds is a thing desirable for its own sake.",
+      "work": "ne",
+      "ref": "X.6, 1176b",
+      "theme": "Joy"
+    },
+    {
+      "text": "The doer’s achievement therefore remains, for nobility or beauty is long-lived…",
+      "work": "ne",
+      "ref": "IX.7, 1168a",
+      "theme": "Joy"
+    },
+    {
+      "text": "Still, even if happiness is not sent us from heaven, but is won by virtue and by some kind of study or practice, it seems to be one of the most divine things that exist.",
+      "work": "ne",
+      "ref": "I.9, 1099b",
+      "theme": "Joy"
+    },
+    {
+      "text": "For where we are free to act we are also free to refrain from acting, and where we are able to say No we are also able to say Yes…",
+      "work": "ne",
+      "ref": "III.5, 1113b",
+      "theme": "Choice"
+    },
+    {
+      "text": "…it consequently depends on us whether we are virtuous or vicious.",
+      "work": "ne",
+      "ref": "III.5, 1113b",
+      "theme": "Choice"
+    },
+    {
+      "text": "Hence it is incumbent on us to control the character of our activities, since on the quality of these depends the quality of our dispositions.",
+      "work": "ne",
+      "ref": "II.1, 1103b",
+      "theme": "Choice"
+    },
+    {
+      "text": "The second rule is to notice what are the errors to which we are ourselves most prone (as different men are inclined by nature to different faults)…",
+      "work": "ne",
+      "ref": "II.9, 1109b",
+      "theme": "Choice"
+    },
+    {
+      "text": "…to talk every day about virtue and the other things about which you hear me talking and examining myself and others is the greatest good to man, and that the unexamined life is not worth living…",
+      "work": "apology",
+      "ref": "38a",
+      "speaker": "Socrates",
+      "theme": "Reflection"
+    },
+    {
+      "text": "…not ashamed to care for the acquisition of wealth and for reputation and honor, when you neither care nor take thought for wisdom and truth and the perfection of your soul?",
+      "work": "apology",
+      "ref": "29d",
+      "speaker": "Socrates",
+      "theme": "Reflection"
+    },
+    {
+      "text": "O beloved Pan and all ye other gods of this place, grant to me that I be made beautiful in my soul within, and that all external possessions be in harmony with my inner man.",
+      "work": "phaedrus",
+      "ref": "279b",
+      "speaker": "Socrates",
+      "theme": "Reflection"
+    },
+    {
+      "text": "…that it is not living, but living well which we ought to consider most important.",
+      "work": "crito",
+      "ref": "48b",
+      "speaker": "Socrates",
+      "theme": "Reflection"
+    },
+    {
+      "text": "…for I am not only now but always a man who follows nothing but the reasoning which on consideration seems to me best.",
+      "work": "crito",
+      "ref": "46b",
+      "speaker": "Socrates",
+      "theme": "Choice"
+    },
+    {
+      "text": "I should wish neither, for my own part; but if it were necessary either to do wrong or to suffer it, I should choose to suffer rather than do it.",
+      "work": "gorgias",
+      "ref": "469c",
+      "speaker": "Socrates",
+      "theme": "Choice"
+    },
+    {
+      "text": "…the victory over self is of all victories the first and best while self-defeat is of all defeats at once the worst and the most shameful.",
+      "work": "laws",
+      "ref": "626e",
+      "speaker": "Clinias",
+      "theme": "Choice"
+    },
+    {
+      "text": "I seem, then, in just this little thing to be wiser than this man at any rate, that what I do not know I do not think I know either.",
+      "work": "apology",
+      "ref": "21d",
+      "speaker": "Socrates",
+      "theme": "Practice"
+    },
+    {
+      "text": "For this feeling of wonder shows that you are a philosopher, since wonder is the only beginning of philosophy…",
+      "work": "theaetetus",
+      "ref": "155d",
+      "speaker": "Socrates",
+      "theme": "Practice"
+    },
+    {
+      "text": "And learning and admiring are as a rule pleasant; for admiring implies the desire to learn…",
+      "work": "rhetoric",
+      "ref": "I.11, 1371a",
+      "theme": "Practice"
+    },
+    {
+      "text": "For no one would choose to live without friends, but possessing all other good things.",
+      "work": "ne",
+      "ref": "VIII.1, 1155a",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Let loving, then, be defined as wishing for anyone the things which we believe to be good, for his sake but not for our own, and procuring them for him as far as lies in our power.",
+      "work": "rhetoric",
+      "ref": "II.4, 1380b",
+      "theme": "Friendship"
+    },
+    {
+      "text": "A friend is one who loves and is loved in return…",
+      "work": "rhetoric",
+      "ref": "II.4, 1381a",
+      "theme": "Friendship"
+    }
+  ]
+}
