@@ -2,8 +2,12 @@
 """Checks every quotation in app/src/main/resources/quotes.json against the translation it cites.
 
 For each passage it checks that
-  * the text appears word for word in the cited work (typographic quotes and runs of
-    whitespace aside; a leading or trailing "…" marks where a sentence is entered or left);
+  * it reads as a whole sentence (docs/family-look.md, "Quotations"): it starts with a capital,
+    ends with a full stop (or the source's own question mark), has no leading connective
+    ("And", "For", "Hence", "This is why"…) and uses "…" only for words left out in the middle;
+  * apart from exactly those changes, the text is the translator's, word for word (typographic
+    quotes and runs of whitespace aside): each piece between cuts is found in order, close
+    together, and the first may differ from the source only in the case of its first letter;
   * the cited place is right: the Stephanus section (Plato, e.g. "38a") or the book, chapter
     and Bekker page (Aristotle, e.g. "II.1, 1103b") in force where the passage starts;
   * a passage credited to a speaker (e.g. Socrates) is spoken by them in the dialogue;
@@ -114,6 +118,70 @@ def flatten(url):
     return joined, mapped
 
 
+# Words that point back to text the reader can't see; a passage must not start with one.
+CONNECTIVES = ("and", "for", "hence", "similarly", "thus", "therefore", "also", "so", "still", "however",
+               "yet", "further", "moreover", "but", "then", "that", "this is why")
+MAX_GAP = 400  # characters a "…" may leave out
+
+
+def sentence_problems(raw):
+    """The family's whole-sentence rules (docs/family-look.md)."""
+    t = norm(raw).strip()
+    problems = []
+    if t.startswith("…") or t.endswith("…"):
+        problems.append('"…" only in the middle, never at the start or end')
+    if not t[:1].isupper():
+        problems.append("should start with a capital")
+    if t[-1:] not in (".", "?", "!"):
+        problems.append("should end with a full stop")
+    first = re.match(r"[A-Za-z']+(?: is why)?", t)
+    if first and first.group().lower() in CONNECTIVES:
+        problems.append(f'starts with the connective "{first.group()}"; leave it off')
+    if t[:1] in "\"'" or t[-1:] in "\"'":
+        problems.append("stored without its inverted commas; the app adds them")
+    return problems
+
+
+def locate(joined, text):
+    """Where the passage starts and ends in the source, allowing only the whole-sentence edits:
+    a capitalised first letter, an early full stop, and "…" for words left out in the middle.
+    Returns (-1, -1) if it isn't there."""
+    body = text
+    question = body.endswith("?")
+    if body[-1:] in (".", "!"):
+        body = body[:-1]
+    pieces = [p.strip() for p in body.split("…")]
+    if any(not p for p in pieces):
+        return -1, -1
+    first = pieces[0]
+    for candidate in (first, first[:1].lower() + first[1:]):
+        start = 0
+        while True:
+            at = joined.find(candidate, start)
+            if at < 0:
+                break
+            start = at + 1
+            # Must begin at a word boundary, not inside a word.
+            if at > 0 and joined[at - 1].isalnum():
+                continue
+            pos = at + len(candidate)
+            ok = True
+            for piece in pieces[1:]:
+                nxt = joined.find(piece, pos)
+                if nxt < 0 or nxt - pos > MAX_GAP:
+                    ok = False
+                    break
+                pos = nxt + len(piece)
+            # An early full stop may only end it where a word ends.
+            if ok and pos < len(joined) and joined[pos].isalnum():
+                ok = False
+            if ok and question and not joined[pos - 1:pos] == "?":
+                ok = False
+            if ok:
+                return at, pos
+    return -1, -1
+
+
 def place_at(mapped, offset):
     found = mapped[0][1]
     for start, st in mapped:
@@ -155,14 +223,17 @@ def main():
             print(f"FAIL  {label}: unknown work")
             continue
         joined, mapped = text_of(q["work"])
-        text = norm(q["text"]).strip().strip("…").strip()
-        at = joined.find(text)
+        problems = sentence_problems(q["text"])
+        at, end = locate(joined, norm(q["text"]).strip())
         if at < 0:
             failures += 1
-            print(f"FAIL  {label}: not found word for word: {text[:70]}")
+            print(f"FAIL  {label}: not found word for word: {norm(q['text'])[:70]}")
             continue
+        speakers = {place_at(mapped, i)["speaker"] or work.get("speaker") for i in (at, max(at, end - 1))}
+        if len(speakers) > 1:
+            problems.append(f"spans more than one speaker: {speakers}")
+        text = norm(q["text"])
         st = place_at(mapped, at)
-        problems = []
         if work["refs"] == "stephanus":
             if st["steph"] != q["ref"]:
                 problems.append(f"starts at {st['steph']}, not {q['ref']}")

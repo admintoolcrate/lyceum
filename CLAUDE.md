@@ -60,11 +60,12 @@ cc.toolcrate.lyceum
 - Data-layer tests use Robolectric with an in-memory Room database (`app/src/test`).
 - `ui/RenderTest` draws real screens in light and dark to `app/build/screens/`; look at them after UI changes.
 - Quotations live in `app/src/main/resources/quotes.json` and follow the family rules in
-  `docs/family-look.md` (only the works listed there). `tools/verify_quotes.py` (CI runs it) checks each
-  one word for word at its cited place (Bekker page or Stephanus section) and speaker, and refuses
-  translations published after 1930. Never add a passage it can't verify. Socrates is quoted only as he
-  speaks in Plato ("Socrates, in Plato's Apology 38a"), never as an author. Find candidates with
-  `--find WORK "words"`.
+  `docs/family-look.md` (only the works listed there). Each is the translator's words as a whole
+  sentence: no leading connective or "…", a capital first, a full stop last, "…" only for a cut in the
+  middle; shown in inverted commas with one attribution line ("Socrates, in Plato's Apology 38a,
+  tr. H. N. Fowler"). `tools/verify_quotes.py` (CI runs it) checks each at its cited place (Bekker page
+  or Stephanus section) and speaker, allows only those edits, and refuses translations published after
+  1930. Never add a passage it can't verify. Find candidates with `--find WORK "words"`.
 - Play Store screenshots: `./gradlew testDebugUnitTest -Pstore=true` draws them to `app/build/store/`.
   The Play icon and feature graphic come from `tools/family_graphics.py` (see docs/family-look.md).
 - Release: see `docs/play-store/RELEASE.md`. CI versionCode is 1000 + run number.

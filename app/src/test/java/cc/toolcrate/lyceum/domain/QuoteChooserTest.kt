@@ -49,12 +49,10 @@ class QuoteChooserTest {
     @Test
     fun passagesCarryTheirSourceAndSocratesIsCreditedToPlato() {
         val apology = Quotes.all.first { it.title == "Apology" && it.ref == "38a" }
-        assertEquals("Socrates, in Plato's Apology 38a", apology.citation)
-        assertEquals("tr. H. N. Fowler", apology.credit)
+        assertEquals("Socrates, in Plato's Apology 38a, tr. H. N. Fowler", apology.attribution)
         assertTrue(Quotes.all.none { it.author == "Socrates" })
         val ethics = Quotes.all.first { it.title == "Nicomachean Ethics" && it.ref == "II.1, 1103b" }
-        assertEquals("Aristotle, Nicomachean Ethics II.1, 1103b", ethics.citation)
-        assertEquals("tr. H. Rackham", ethics.credit)
+        assertEquals("Aristotle, Nicomachean Ethics II.1, 1103b, tr. H. Rackham", ethics.attribution)
     }
 
     @Test
@@ -67,7 +65,12 @@ class QuoteChooserTest {
     @Test
     fun everyThemeHasPassagesAndTheyAreShort() {
         Theme.entries.forEach { assertTrue("$it is empty", Quotes.ofTheme(it).isNotEmpty()) }
-        Quotes.all.forEach { assertTrue(it.citation, it.text.length <= 260) }
+        Quotes.all.forEach { q ->
+            assertTrue(q.citation, q.text.length <= 260)
+            // Whole sentences: a capital first, a full stop (or the source's question mark) last.
+            assertTrue(q.citation, q.text.first().isUpperCase() && q.text.last() in ".?!")
+            assertTrue(q.citation, !q.text.startsWith("…") && !q.text.endsWith("…"))
+        }
         assertEquals(Quotes.all.size, Quotes.all.map { it.text }.toSet().size)
     }
 }

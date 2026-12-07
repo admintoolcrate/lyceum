@@ -7,7 +7,8 @@ import kotlinx.serialization.json.Json
 enum class Theme { Reflection, Habit, Endurance, Balance, Practice, Joy, Choice, Friendship }
 
 /**
- * A passage from Aristotle or Plato, word for word as translated. Socrates wrote nothing; his words
+ * A passage from Aristotle or Plato in the translator's words, as a whole sentence (the family's
+ * quotation rules in docs/family-look.md). The app shows it in inverted commas. Socrates wrote nothing; his words
  * come to us through Plato's dialogues, so a passage he speaks is cited as "Socrates, in Plato's
  * Apology 38a" (the family rule in docs/family-look.md).
  */
@@ -24,8 +25,11 @@ data class Quote(
     /** "Aristotle, Nicomachean Ethics II.1, 1103b", or for a speaker in a dialogue "Socrates, in Plato's Apology 38a". */
     val citation: String get() = if (speaker != null) "$speaker, in $author's $title $ref" else "$author, $title $ref"
 
-    /** "tr. H. N. Fowler" */
-    val credit: String get() = "tr. $translator"
+    /**
+     * The one quiet line beneath a passage (docs/family-look.md): "Aristotle, Nicomachean Ethics
+     * II.1, 1103b, tr. H. Rackham" or "Socrates, in Plato's Apology 38a, tr. H. N. Fowler".
+     */
+    val attribution: String get() = "$citation, tr. $translator"
 }
 
 /**
