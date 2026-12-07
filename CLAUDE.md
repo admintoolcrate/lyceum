@@ -13,8 +13,8 @@ Lyceum is a quiet daily reflection journal for Android. These rules hold for eve
 - Out of scope: social features, AI analysis, cloud accounts.
 
 ## Look
-- Lyceum follows the ToolCrate family look shared with Stagira, Telos and Kairos:
-  **read `docs/family-look.md`** (the same file in all four repos; change it in all four).
+- Lyceum follows the ToolCrate family look shared with Stagira, Telos, Kairos and Galene:
+  **read `docs/family-look.md`** (the same file in all five repos; change it in all five).
 - Mono palette in `ui/theme/Color.kt` (`PaperLight`, `PaperDark`: black on white, true black at night;
   `accent` is ink). Use `LyceumTheme.paper` tokens (`page`, `card`, `ink`, `muted`, `hairline`, `accent`,
   `accentSoft`). Never hard-code colours in screens.
@@ -85,6 +85,6 @@ cc.toolcrate.lyceum
 - Follow the family look and voice (docs/family-look.md; no streaks or guilt copy). Quote only built-in copy or
   verified passages; no claims the app doesn't back up.
 - Aristotle on the site comes only from `quotes/Quotes.kt`, word for word (those are verified).
-- `docs/assets/site.css`, `site.js` and `_layouts/default.html` are the same in Lyceum, Telos and
-  Kairos; change them in all three. Preview: `cd docs && jekyll build` (or `jekyll serve`), then
+- `docs/assets/site.css`, `site.js` and `_layouts/default.html` are the same in Lyceum, Telos,
+  Kairos and Galene; change them in all four. Preview: `cd docs && jekyll build` (or `jekyll serve`), then
   look at the home page in light, dark and at phone width.
