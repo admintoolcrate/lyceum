@@ -42,3 +42,12 @@ Requires JDK 17+ and the Android SDK (platform 36).
 - `docs/stagira-intent.md`: the intent contract with Stagira.
 - `docs/play-store/RELEASE.md`: getting onto Google Play, from upload key to internal testing.
 - `third_party/README.md`: bundled fonts and the source of the quotations.
+
+## The family
+
+Lyceum is one of four quiet, private Android apps from [ToolCrate](https://toolcrate.cc/other-crates.html),
+with the same look and the same promise: free, no ads, no accounts. The others:
+
+- [Stagira](https://stagira.toolcrate.cc), a quiet habit tracker
+- [Telos](https://telos.toolcrate.cc), a task manager and goal tracker
+- [Kairos](https://kairos.toolcrate.cc), calm tools for urges and panic
