@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.Clock
 import java.time.LocalDate
+import cc.toolcrate.lyceum.widget.TodayWidgets
 import javax.inject.Inject
 
 data class EditorState(
@@ -52,6 +53,7 @@ class EditorViewModel @Inject constructor(
     private val entries: EntryRepository,
     private val prompts: PromptRepository,
     private val pendingGoal: PendingGoal,
+    private val widgets: TodayWidgets,
     clock: Clock,
 ) : ViewModel() {
     private val today = LocalDate.now(clock)
@@ -159,6 +161,7 @@ class EditorViewModel @Inject constructor(
                 ),
             )
             _state.update { it.copy(saving = false, existing = true, dirty = false, quote = QuoteChooser.choose(saved)) }
+            widgets.refresh()
         }
     }
 

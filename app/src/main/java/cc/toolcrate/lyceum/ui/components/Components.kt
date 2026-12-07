@@ -2,6 +2,11 @@ package cc.toolcrate.lyceum.ui.components
 
 import cc.toolcrate.lyceum.ui.theme.ScreenTitle
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -35,7 +40,6 @@ import androidx.compose.ui.unit.dp
 import cc.toolcrate.lyceum.ui.theme.LyceumTheme
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 /** Horizontal page padding used everywhere. */
 val PagePadding = 24.dp
@@ -64,22 +68,40 @@ fun LyceumTopBar(
                 actionIconContentColor = paper.muted,
             ),
         )
-        Hairline()
+        AccentRule(Modifier.fillMaxWidth())
+    }
+}
+
+/**
+ * An accent line (docs/family-look.md, "Accent lines"): under the top bar, above a section name,
+ * beside a prompt or quotation. Item dividers stay [Hairline].
+ */
+@Composable
+fun AccentRule(modifier: Modifier = Modifier, strong: Boolean = false) =
+    HorizontalDivider(modifier, thickness = if (strong) 1.5.dp else 0.75.dp, color = LyceumTheme.paper.accent.copy(alpha = if (strong) 1f else 0.6f))
+
+/** A passage (a prompt, a quotation) with Lyceum's accent line down its left side. */
+@Composable
+fun AccentPassage(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Row(modifier.height(IntrinsicSize.Min)) {
+        Box(Modifier.width(2.dp).fillMaxHeight().background(LyceumTheme.paper.accent))
+        Spacer(Modifier.width(14.dp))
+        Box(Modifier.weight(1f)) { content() }
     }
 }
 
 @Composable
 fun Hairline(modifier: Modifier = Modifier) = HorizontalDivider(modifier, thickness = 0.5.dp, color = LyceumTheme.paper.hairline)
 
-/** A small upper-case label above a group. */
+/** A group's name, with a short accent rule above it, as on the family's covers. */
 @Composable
 fun SectionLabel(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text.uppercase(Locale.getDefault()),
-        modifier = modifier,
-        style = MaterialTheme.typography.labelSmall,
-        color = LyceumTheme.paper.muted,
-    )
+    // Said in plain words, as a heading would be: no letter-spaced capitals (docs/family-look.md).
+    Column(modifier) {
+        AccentRule(Modifier.width(20.dp), strong = true)
+        Spacer(Modifier.height(8.dp))
+        Text(text, style = MaterialTheme.typography.titleSmall, color = LyceumTheme.paper.ink)
+    }
 }
 
 /** A scrolling page column with the standard margins. */

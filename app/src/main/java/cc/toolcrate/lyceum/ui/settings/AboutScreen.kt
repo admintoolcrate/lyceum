@@ -1,5 +1,7 @@
 package cc.toolcrate.lyceum.ui.settings
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -14,6 +16,30 @@ import cc.toolcrate.lyceum.ui.components.LyceumTopBar
 import cc.toolcrate.lyceum.ui.components.PageColumn
 import cc.toolcrate.lyceum.ui.components.SectionLabel
 import cc.toolcrate.lyceum.ui.theme.LyceumTheme
+
+/** The ToolCrate apps, the same list and words in every app and on every site. */
+object Family {
+    data class App(val name: String, val line: String, val url: String)
+
+    val apps = listOf(
+        App("Stagira", "A habit tracker. Count the days you keep.", "https://stagira.toolcrate.cc"),
+        App("Lyceum", "A daily journal. One quiet page a day.", "https://lyceum.toolcrate.cc"),
+        App("Telos", "Tasks and goals. Tasks with a reason.", "https://telos.toolcrate.cc"),
+        App("Kairos", "Calm tools for urges and panic.", "https://kairos.toolcrate.cc"),
+        App("Galene", "A noise machine for focus and sleep.", "https://galene.toolcrate.cc"),
+    )
+
+    fun others(self: String) = apps.filter { it.name != self }
+}
+
+/** A row that opens a web page in the browser. Lyceum itself fetches nothing. */
+@Composable
+private fun LinkRow(title: String, detail: String, url: String) {
+    val context = LocalContext.current
+    SettingRow(title, detail, onClick = {
+        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    })
+}
 
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
@@ -30,6 +56,15 @@ fun AboutScreen(onBack: () -> Unit) {
                     "Your pages stay on this phone unless you export them or choose an encrypted backup to your own Google Drive.",
                 style = MaterialTheme.typography.bodyLarge, color = paper.ink,
             )
+            Gap(24)
+            SectionLabel("Links")
+            LinkRow("Privacy policy", "What Lyceum keeps, and what leaves this phone.", "https://lyceum.toolcrate.cc/privacy/")
+            LinkRow("Source code", "Every line of Lyceum is public.", "https://github.com/admintoolcrate/lyceum")
+            LinkRow("Support us", "Lyceum is free. A donation on Ko-fi helps keep it that way.", "https://ko-fi.com/toolcratetips")
+            Gap(24)
+            SectionLabel("The family")
+            Gap(4)
+            Family.others("Lyceum").forEach { app -> LinkRow(app.name, app.line, app.url) }
             Gap(24)
             SectionLabel("Quotations")
             Gap(8)

@@ -37,7 +37,7 @@ fun LockSection(
 
     SettingSwitch(
         title = "App lock",
-        detail = "Ask for a PIN when Lyceum opens, and after half a minute away.",
+        detail = "Ask for a PIN when Lyceum opens, and after the time you choose below.",
         checked = settings.lockEnabled,
         onChange = { on -> pin = ""; note = null; step = if (on) PinStep.NewFirst else PinStep.Disable },
     )

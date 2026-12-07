@@ -1,5 +1,6 @@
 package cc.toolcrate.lyceum.ui.entry
 
+import cc.toolcrate.lyceum.ui.components.AccentPassage
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -89,7 +90,7 @@ fun EntryScreen(
 @Composable
 private fun EntryBody(entry: Entry, onOpenGoal: ((GoalRef) -> Unit)?) {
     val paper = LyceumTheme.paper
-    Text(entry.prompt, style = QuoteStyle, color = paper.accent)
+    AccentPassage { Text(entry.prompt, style = QuoteStyle, color = paper.ink) }
     Gap(16)
     Text(entry.body, style = MaterialTheme.typography.bodyLarge, color = paper.ink)
     Gap(24)
