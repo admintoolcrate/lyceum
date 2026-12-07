@@ -46,9 +46,10 @@ Requires JDK 17+ and the Android SDK (platform 36).
 
 ## The family
 
-Lyceum is one of four quiet, private Android apps from [ToolCrate](https://toolcrate.cc/other-crates.html),
+Lyceum is one of five quiet, private Android apps from [ToolCrate](https://toolcrate.cc/other-crates.html),
 with the same look and the same promise: free, no ads, no accounts. The others:
 
-- [Stagira](https://stagira.toolcrate.cc), a quiet habit tracker
-- [Telos](https://telos.toolcrate.cc), a task manager and goal tracker
+- [Stagira](https://stagira.toolcrate.cc), a habit tracker
+- [Telos](https://telos.toolcrate.cc), tasks and goals
 - [Kairos](https://kairos.toolcrate.cc), calm tools for urges and panic
+- [Galene](https://galene.toolcrate.cc), a noise machine for focus and sleep
