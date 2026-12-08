@@ -80,7 +80,13 @@ fun SettingsScreen(
                 else -> settings.theme
             }
             ChoiceLine("Theme", ThemeMode.choices, shownTheme, { it.label }, viewModel::setTheme)
-            Gap(16)
+            SettingSwitch(
+                "Cover on opening",
+                "Open on Lyceum's cover for a moment. Tap it to go straight in.",
+                settings.coverAtStart,
+                viewModel::setCoverAtStart,
+            )
+            Gap(8)
             WidgetTransparency(settings.widgetTransparency, shownTheme == ThemeMode.Dark, viewModel::setWidgetTransparency)
             Gap(20)
             Hairline()

@@ -94,6 +94,8 @@ class SettingsViewModel @Inject constructor(
         widgets.refresh()
     }
 
+    fun setCoverAtStart(on: Boolean) = viewModelScope.launch { store.setCoverAtStart(on) }
+
     fun setWidgetTransparency(percent: Int) = viewModelScope.launch {
         store.setWidgetTransparency(percent)
         widgets.refresh()

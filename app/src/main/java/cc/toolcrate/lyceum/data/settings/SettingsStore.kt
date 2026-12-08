@@ -45,6 +45,8 @@ data class Settings(
     val hideWidgetWhenLocked: Boolean = false,
     /** How see-through the widget's background is, 0 to 100 percent, in steps of 10. */
     val widgetTransparency: Int = 0,
+    /** Open on Lyceum's cover for a moment when started from the launcher. */
+    val coverAtStart: Boolean = true,
 ) {
     val secureWindow: Boolean get() = hideInRecents || lockEnabled
     val widgetHidden: Boolean get() = lockEnabled && hideWidgetWhenLocked
@@ -68,6 +70,7 @@ class SettingsStore @Inject constructor(private val store: DataStore<Preferences
             hideInRecents = p[HIDE_RECENTS] ?: false,
             hideWidgetWhenLocked = p[HIDE_WIDGET] ?: false,
             widgetTransparency = (p[WIDGET_TRANSPARENCY] ?: 0).coerceIn(0, 100),
+            coverAtStart = p[COVER_AT_START] ?: true,
         )
     }
 
@@ -99,6 +102,8 @@ class SettingsStore @Inject constructor(private val store: DataStore<Preferences
 
     suspend fun setHideWidgetWhenLocked(hide: Boolean) = store.edit { it[HIDE_WIDGET] = hide }
 
+    suspend fun setCoverAtStart(on: Boolean) = store.edit { it[COVER_AT_START] = on }
+
     suspend fun setWidgetTransparency(percent: Int) = store.edit { it[WIDGET_TRANSPARENCY] = percent.coerceIn(0, 100) }
 
     // The PIN's salted hash and the lockout state live here too, read only by security/.
@@ -129,5 +134,6 @@ class SettingsStore @Inject constructor(private val store: DataStore<Preferences
         val HIDE_RECENTS = booleanPreferencesKey("hide_recents")
         val HIDE_WIDGET = booleanPreferencesKey("hide_widget")
         val WIDGET_TRANSPARENCY = intPreferencesKey("widget_transparency")
+        val COVER_AT_START = booleanPreferencesKey("cover_at_start")
     }
 }
