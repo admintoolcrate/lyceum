@@ -12,17 +12,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.dp
 
-/** How the app chooses between light and dark. */
-enum class ThemeMode { System, Light, Dark }
+/**
+ * Light or dark. `System` is only the starting value: until you choose, the app follows the phone.
+ * Settings offers just Light and Dark ([ThemeMode.choices]).
+ */
+enum class ThemeMode(val label: String) {
+    System("Auto"), Light("Light"), Dark("Dark");
+
+    companion object {
+        val choices = listOf(Light, Dark)
+    }
+}
 
 private fun Paper.scheme(): ColorScheme {
     val base = if (isDark) darkColorScheme() else lightColorScheme()
     return base.copy(
-        primary = accent, onPrimary = page,
+        primary = accent, onPrimary = onAccent,
         primaryContainer = accentSoft, onPrimaryContainer = ink,
         secondary = ink, onSecondary = page,
         secondaryContainer = accentSoft, onSecondaryContainer = ink,
-        tertiary = accent, onTertiary = page,
+        tertiary = accent, onTertiary = onAccent,
         background = page, onBackground = ink,
         surface = page, onSurface = ink,
         surfaceVariant = card, onSurfaceVariant = muted,

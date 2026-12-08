@@ -2,6 +2,21 @@
 
 Lyceum is a quiet daily reflection journal for Android. These rules hold for every change.
 
+## Design language (ToolCrate family)
+- One design language covers this app **and its website**: `docs/family-look.md`, the same file in
+  Stagira, Lyceum, Telos, Kairos and Galene. Read it before any UI, widget, store graphic or website
+  change, and change it in all five repos together.
+- In short: black on white, or white on true black; Lyceum's own colours are its cover's, navy cloth
+  `#141B30` and silver foil `#C9D3EA`, and nothing else. By day the accent is the cloth with foil on it, at night
+  the foil with cloth on it; text stays ink. Accent lines under titles, above section names and
+  beside passages. EB Garamond for display moments, Inter for the rest. No spaced capitals,
+  gradients, glows, red or exclamation marks.
+- Settings and widgets are the same in every app: Theme `Light · Dark` (follows the phone until
+  chosen), a widget transparency slider (0–100 %), no accent picker or motion switch, the shared
+  section order (Appearance, the app's own, Reminders, Privacy, Your data, About).
+- Website: `docs/assets/site.css`, `site.js` and `_layouts/default.html` are identical in all five;
+  the app's colours come only from `cloth` and `foil` in `docs/_config.yml`.
+
 ## Principles (non-negotiable)
 - **Free, no ads, no accounts, no analytics, no crash reporters, no trackers.** Do not add any SDK that phones home.
 - **Fully offline.** The only network code is the *optional* Google Drive backup (`backup/drive`), which
@@ -13,10 +28,11 @@ Lyceum is a quiet daily reflection journal for Android. These rules hold for eve
 - Out of scope: social features, AI analysis, cloud accounts.
 
 ## Look
-- Lyceum follows the ToolCrate family look shared with Stagira, Telos and Kairos:
-  **read `docs/family-look.md`** (the same file in all four repos; change it in all four).
-- Mono palette in `ui/theme/Color.kt` (`PaperLight`, `PaperDark`: black on white, true black at night;
-  `accent` is ink). Use `LyceumTheme.paper` tokens (`page`, `card`, `ink`, `muted`, `hairline`, `accent`,
+- Lyceum follows the ToolCrate family look shared with Stagira, Telos, Kairos and Galene:
+  **read `docs/family-look.md`** (the same file in all five repos; change it in all five).
+- Palette in `ui/theme/Color.kt` (`PaperLight`, `PaperDark`: black on white, true black at night;
+  `accent` is the cover's navy cloth #141B30 by day and silver foil #C9D3EA at night, for what you press or have chosen, and for
+  accent lines). Use `LyceumTheme.paper` tokens (`page`, `card`, `ink`, `muted`, `hairline`, `accent`,
   `accentSoft`). Never hard-code colours in screens.
 - EB Garamond (`Garamond`) for display moments only: the name, prompts, quotations and `ScreenTitle`;
   Inter (`Inter`) for everything else, including dates and headlines.
@@ -74,3 +90,23 @@ cc.toolcrate.lyceum
   commits, code or docs.
 - `local.properties` (SDK path) and release signing files are never committed. `app/debug.keystore` is a
   deliberate, debug-only exception so the Drive OAuth client sees a stable SHA-1 (docs/drive-setup.md).
+
+## Website (lyceum.toolcrate.cc)
+- `docs/` is the public website, served by GitHub Pages from `main` (`docs/CNAME`). It is Jekyll:
+  `index.html` (home), `support.html`, `404.html`, the privacy policy and delete-your-data pages,
+  all in `_layouts/default.html`; names, links and the family list live in `docs/_config.yml`.
+- **Keep it true to the app.** When a change adds, removes or renames something a person would
+  notice (a feature, a screen, a setting, what's stored or sent, supported Android versions,
+  Play availability), update the home page's features, steps, FAQ or private panel in the same
+  change, along with the README, store listing and privacy policy where they say the same thing.
+  Internal refactors and fixes need no site change.
+- The phone on the home page shows `docs/play-store/screenshots/` directly; when you redraw the
+  store screenshots, check each slide's alt text and caption (`data-name`, `data-desc`) still fits,
+  and add or drop a slide (and its dot) if the set changes.
+- Follow the family look and voice (docs/family-look.md; no streaks or guilt copy). Quote only built-in copy or
+  verified passages; no claims the app doesn't back up.
+- Passages on the site come only from `app/src/main/resources/quotes.json`, exactly as written there
+  (those are verified), with the same attribution line.
+- `docs/assets/site.css`, `site.js` and `_layouts/default.html` are the same in Stagira, Lyceum, Telos,
+  Kairos and Galene; change them in all five. Preview: `cd docs && jekyll build` (or `jekyll serve`), then
+  look at the home page in light, dark and at phone width.

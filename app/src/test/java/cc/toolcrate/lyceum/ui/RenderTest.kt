@@ -1,5 +1,7 @@
 package cc.toolcrate.lyceum.ui
 
+import cc.toolcrate.lyceum.widget.TodayWidgets
+import androidx.test.core.app.ApplicationProvider
 import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.background
@@ -41,6 +43,15 @@ import cc.toolcrate.lyceum.ui.prompts.PromptsScreen
 import cc.toolcrate.lyceum.ui.prompts.PromptsViewModel
 import cc.toolcrate.lyceum.ui.search.SearchScreen
 import cc.toolcrate.lyceum.ui.search.SearchViewModel
+import androidx.work.WorkManager
+import androidx.work.testing.WorkManagerTestInitHelper
+import cc.toolcrate.lyceum.reminder.ReminderScheduler
+import cc.toolcrate.lyceum.backup.JournalPorter
+import cc.toolcrate.lyceum.backup.DocumentIo
+import cc.toolcrate.lyceum.ui.settings.SettingsScreen
+import cc.toolcrate.lyceum.ui.settings.SettingsViewModel
+import cc.toolcrate.lyceum.ui.settings.AboutScreen
+import androidx.compose.material3.Text
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -70,7 +81,7 @@ class RenderTest : DbTest() {
         val entries = EntryRepository(db, clock)
         val pages = listOf(
             Entry(today.minusDays(3), "What went well? What slipped? Why?", "A long walk by the river before work. Slipped on the evening: too much scrolling, too little sleep.", Mood.Even, "Walking first makes the day kinder", listOf("walk", "sleep")),
-            Entry(today.minusDays(2), "What took more courage than it looked?", "Said no to the extra project. It felt awkward for an hour, then like relief.", Mood.Good, null, listOf("work")),
+            Entry(today.minusDays(2), "What did you do today that took some courage?", "Said no to the extra project. It felt awkward for an hour, then like relief.", Mood.Good, null, listOf("work")),
             Entry(today.minusDays(1), "Who did you spend time with, and how did it feel?", "Dinner with my sister. We laughed about the old flat.", Mood.Bright, "Call her more often", listOf("family")),
         )
         pages.forEach { entries.save(it) }
@@ -110,7 +121,7 @@ class RenderTest : DbTest() {
     @Test
     fun todayLight() {
         val (entries, prompts) = seed()
-        val vm = EditorViewModel(SavedStateHandle(), entries, prompts, PendingGoal(), clock)
+        val vm = EditorViewModel(SavedStateHandle(), entries, prompts, PendingGoal(), TodayWidgets(ApplicationProvider.getApplicationContext()), clock)
         pumpUntil { vm.state.value.loaded }
         shoot("today-light", ThemeMode.Light) { EditorScreen(onBack = null, onOpenSettings = {}, viewModel = vm) }
         compose.onNodeWithText("Today").assertExists()
@@ -121,7 +132,7 @@ class RenderTest : DbTest() {
     @Test
     fun todayDark() {
         val (entries, prompts) = seed()
-        val vm = EditorViewModel(SavedStateHandle(), entries, prompts, PendingGoal(), clock)
+        val vm = EditorViewModel(SavedStateHandle(), entries, prompts, PendingGoal(), TodayWidgets(ApplicationProvider.getApplicationContext()), clock)
         pumpUntil { vm.state.value.loaded }
         shoot("today-dark", ThemeMode.Dark) { EditorScreen(onBack = null, onOpenSettings = {}, viewModel = vm) }
     }
@@ -138,7 +149,7 @@ class RenderTest : DbTest() {
     fun weekDark() {
         val (entries, _) = seed()
         shoot("week-dark", ThemeMode.Dark) { WeekScreen(onOpen = {}, viewModel = WeekViewModel(entries, clock)) }
-        compose.onNodeWithText("What you learned".uppercase()).assertExists()
+        compose.onNodeWithText("What you learned").assertExists()
     }
 
     @Test
@@ -174,7 +185,45 @@ class RenderTest : DbTest() {
 
     @Test
     fun lockDark() {
-        val store = SettingsStore(PreferenceDataStoreFactory.create { File.createTempFile("s", ".preferences_pb").also { it.delete() } })
+        val store = SettingsStore(PreferenceDataStoreFactory.create { File.createTempFile("settings", ".preferences_pb").also { it.delete() } })
         shoot("lock-dark", ThemeMode.Dark) { LockScreen(AppLock(store, clock), biometric = false) }
+    }
+
+    private fun settingsViewModel(store: SettingsStore): SettingsViewModel {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        WorkManagerTestInitHelper.initializeTestWorkManager(context)
+        val (entries, prompts) = seed()
+        return SettingsViewModel(
+            store, ReminderScheduler(WorkManager.getInstance(context), store, clock), AppLock(store, clock),
+            JournalPorter(entries, prompts, clock), DocumentIo(context), TodayWidgets(context),
+        )
+    }
+
+    private fun newStore() = SettingsStore(PreferenceDataStoreFactory.create { File.createTempFile("settings", ".preferences_pb").also { it.delete() } })
+
+    @Test
+    @Config(qualifiers = "w411dp-h2600dp-xxhdpi")
+    fun settingsLight() {
+        val store = newStore()
+        val vm = settingsViewModel(store)
+        shoot("settings-light", ThemeMode.Light) {
+            SettingsScreen(onBack = {}, onOpenPrompts = {}, onOpenAbout = {}, viewModel = vm, backup = { Text("Backup section") })
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h2600dp-xxhdpi")
+    fun settingsLockedDark() {
+        val store = newStore()
+        runBlocking { store.setLock(true, false) }
+        val vm = settingsViewModel(store)
+        shoot("settings-dark", ThemeMode.Dark) {
+            SettingsScreen(onBack = {}, onOpenPrompts = {}, onOpenAbout = {}, viewModel = vm, backup = { Text("Backup section") })
+        }
+    }
+
+    @Test
+    fun aboutLight() {
+        shoot("about-light", ThemeMode.Light) { AboutScreen(onBack = {}) }
     }
 }

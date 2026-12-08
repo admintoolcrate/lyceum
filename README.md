@@ -2,6 +2,8 @@
 
 A quiet daily reflection journal for Android.
 
+Website: https://lyceum.toolcrate.cc (source in `docs/`).
+
 One short prompt a day. Write a few lines, note your mood if you like, and one thing you learned.
 After you save, a short passage from Aristotle chosen to suit the day.
 
@@ -9,7 +11,8 @@ After you save, a short passage from Aristotle chosen to suit the day.
 - No streaks, no scores, no guilt.
 - Calendar, search, tags and a weekly review.
 - Optional gentle evening reminder.
-- App lock (PIN or biometric), JSON export/import.
+- App lock (PIN or biometric; locks again at once, after 1 or after 5 minutes), hide in recent apps, JSON export/import.
+- A home-screen widget with today's prompt.
 - Optional passphrase-encrypted backup to your own Google Drive (hidden app folder).
 - Optional link to a goal in [Stagira](https://github.com/admintoolcrate/Stagira).
 

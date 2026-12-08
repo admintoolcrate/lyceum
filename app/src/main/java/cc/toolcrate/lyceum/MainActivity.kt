@@ -42,10 +42,12 @@ class MainActivity : FragmentActivity() {
             val locked by main.locked.collectAsStateWithLifecycle()
             val s = settings
             val lockOn = s?.lockEnabled == true
+            val secure = s?.secureWindow == true
 
-            // With the lock on, pages stay out of screenshots and the recent-apps preview.
-            LaunchedEffect(lockOn) {
-                if (lockOn) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+            // With the lock on (or "Hide in recent apps"), pages stay out of screenshots and the
+            // recent-apps preview.
+            LaunchedEffect(secure) {
+                if (secure) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
                 else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
             }
 

@@ -1,13 +1,59 @@
-# GitHub Pages (Settings → Pages → Deploy from a branch → /docs). Hosts the privacy policy Play needs.
+# The website, lyceum.toolcrate.cc: GitHub Pages (Settings → Pages → Deploy from a branch → main, /docs).
+# It also hosts the privacy policy and the delete-your-data page Play needs. Keep it true to the app:
+# see "Website" in CLAUDE.md.
 title: Lyceum
-description: A quiet daily reflection journal.
-theme: jekyll-theme-minimal
+tagline: The Daily Journal
+url: "https://lyceum.toolcrate.cc"
+description: A quiet daily reflection journal for Android.
+repo: "https://github.com/admintoolcrate/lyceum"
+footer_blurb: One quiet page a day. Free, private, no ads, no accounts.
+og_alt: "Lyceum: One quiet page a day. A daily journal for Android."
+credits: "Quotations from Aristotle and Plato in public-domain translations (Rackham, Freese, Fowler, Lamb, Bury, Shorey), via the Perseus Digital Library (CC BY-SA 4.0)."
 plugins:
+  - jekyll-redirect-from
+  # Writes /sitemap.xml for search engines (supported by GitHub Pages).
   - jekyll-sitemap
-# Drafting notes for Play Console and developer docs aren't pages anyone needs to visit.
+# Every page uses the site's own layout (_layouts/default.html), in the family look.
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+# Set to the Ko-fi page to show a link in the footer and on /support/.
+kofi: "https://ko-fi.com/toolcratetips"
+# Remembers the light/dark choice made with the toggle.
+# The app's cover colours (docs/family-look.md): the accent is the cloth by day, the foil at night.
+cloth: "#141B30"
+foil: "#C9D3EA"
+theme_key: lyceum-theme
+# Drafting notes for Play Console, developer docs and design notes aren't pages anyone needs to visit.
 exclude:
   - play-store/RELEASE.md
   - play-store/data-safety.md
   - play-store/store-listing.md
   - drive-setup.md
   - stagira-intent.md
+  - family-look.md
+  - screens
+# The ToolCrate family, for the footer and the "family" section on the home page.
+family:
+  - name: Stagira
+    url: "https://stagira.toolcrate.cc"
+    mark: stagira
+    line: A habit tracker. Count the days you keep.
+  - name: Lyceum
+    url: "https://lyceum.toolcrate.cc"
+    mark: lyceum
+    line: A daily journal. One quiet page a day.
+  - name: Telos
+    url: "https://telos.toolcrate.cc"
+    mark: telos
+    line: Tasks and goals. Tasks with a reason.
+  - name: Kairos
+    url: "https://kairos.toolcrate.cc"
+    mark: kairos
+    line: Calm tools for urges and panic.
+  - name: Galene
+    url: "https://galene.toolcrate.cc"
+    mark: galene
+    line: A noise machine for focus and sleep.

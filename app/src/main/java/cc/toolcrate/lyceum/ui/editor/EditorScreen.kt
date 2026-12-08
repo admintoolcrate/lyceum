@@ -1,5 +1,6 @@
 package cc.toolcrate.lyceum.ui.editor
 
+import cc.toolcrate.lyceum.ui.components.AccentPassage
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -86,7 +87,7 @@ fun EditorScreen(
         PageColumn(Modifier.imePadding()) {
             Text(state.date.long(state.today), style = MaterialTheme.typography.headlineMedium, color = paper.ink)
             Gap(12)
-            Text(state.prompt, style = QuoteStyle, color = paper.accent)
+            AccentPassage { Text(state.prompt, style = QuoteStyle, color = paper.ink) }
             Gap(16)
             TextField(
                 value = state.body,

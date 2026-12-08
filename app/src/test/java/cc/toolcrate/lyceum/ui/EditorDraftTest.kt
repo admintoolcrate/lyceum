@@ -1,5 +1,7 @@
 package cc.toolcrate.lyceum.ui
 
+import cc.toolcrate.lyceum.widget.TodayWidgets
+import androidx.test.core.app.ApplicationProvider
 import android.os.Looper
 import androidx.lifecycle.SavedStateHandle
 import cc.toolcrate.lyceum.TestClock
@@ -27,7 +29,7 @@ class EditorDraftTest : DbTest() {
     private val clock = TestClock(Instant.parse("2026-11-19T20:00:00Z"), ZoneOffset.UTC)
 
     private fun editor(saved: SavedStateHandle) =
-        EditorViewModel(saved, EntryRepository(db, clock), PromptRepository(db), PendingGoal(), clock)
+        EditorViewModel(saved, EntryRepository(db, clock), PromptRepository(db), PendingGoal(), TodayWidgets(ApplicationProvider.getApplicationContext()), clock)
 
     private fun settle(until: () -> Boolean) {
         val deadline = System.currentTimeMillis() + 5_000
