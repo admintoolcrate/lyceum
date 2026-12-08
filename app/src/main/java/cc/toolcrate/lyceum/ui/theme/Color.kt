@@ -7,7 +7,8 @@ import androidx.compose.ui.graphics.Color
 /**
  * The palette: the ToolCrate family look (docs/family-look.md). Black on white, true black at
  * night. Lyceum's own colours are its cover's: navy cloth `#141B30` and silver foil `#C9D3EA`. By
- * day the accent is the cloth with foil on it; at night, the foil with cloth on it. `accentSoft` is
+ * day the accent is the cloth with foil on it; at night, the foil (softened a fifth toward the cloth)
+ * with cloth on it. `accentSoft` is
  * a foil wash by day and the cloth at night. Text stays ink.
  */
 @Immutable
@@ -38,11 +39,12 @@ val PaperLight = Paper(
 
 val PaperDark = Paper(
     page = Color(0xFF000000),
-    card = Color(0xFF0E0E0E),
-    ink = Color(0xFFFFFFFF),
-    muted = Color(0xFF9A9A9A),
-    hairline = Color(0xFF1C1C1C),
-    accent = Color(0xFFC9D3EA),
+    card = Color(0xFF0E0E0D),
+    // Softer at night: a warm off-white, and the foil mixed a fifth toward the cloth.
+    ink = Color(0xFFEBE8E3),
+    muted = Color(0xFF8F8C87),
+    hairline = Color(0xFF1D1C1A),
+    accent = Color(0xFFA5AEC5),
     accentSoft = Color(0xFF141B30),
     onAccent = Color(0xFF141B30),
     isDark = true,

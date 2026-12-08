@@ -49,6 +49,8 @@ import cc.toolcrate.lyceum.domain.GoalRef
 import cc.toolcrate.lyceum.domain.Mood
 import cc.toolcrate.lyceum.ui.components.Gap
 import cc.toolcrate.lyceum.ui.components.Hairline
+import cc.toolcrate.lyceum.ui.components.CoverBand
+import cc.toolcrate.lyceum.ui.components.LyceumCover
 import cc.toolcrate.lyceum.ui.components.LyceumTopBar
 import cc.toolcrate.lyceum.ui.components.PageColumn
 import cc.toolcrate.lyceum.ui.components.PaperChip
@@ -77,13 +79,14 @@ fun EditorScreen(
     BackHandler(enabled = onBack != null && state.dirty) { confirmLeave = true }
 
     Column(Modifier.fillMaxSize()) {
-        LyceumTopBar(
-            title = if (onBack == null) "Today" else "Edit page",
-            onBack = back,
-            actions = {
-                if (onBack == null) IconButton(onClick = onOpenSettings) { Icon(Icons.Outlined.Settings, "Settings") }
-            },
-        )
+        // Today opens under Lyceum's cover, a slim band of its cloth (docs/family-look.md, "The cover").
+        if (onBack == null) {
+            CoverBand(LyceumCover, underStatusBar = false) {
+                IconButton(onClick = onOpenSettings) { Icon(Icons.Outlined.Settings, "Settings") }
+            }
+        } else {
+            LyceumTopBar(title = "Edit page", onBack = back)
+        }
         PageColumn(Modifier.imePadding()) {
             Text(state.date.long(state.today), style = MaterialTheme.typography.headlineMedium, color = paper.ink)
             Gap(12)
