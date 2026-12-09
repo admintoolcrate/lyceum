@@ -124,7 +124,7 @@ class RenderTest : DbTest() {
         val vm = EditorViewModel(SavedStateHandle(), entries, prompts, PendingGoal(), TodayWidgets(ApplicationProvider.getApplicationContext()), clock)
         pumpUntil { vm.state.value.loaded }
         shoot("today-light", ThemeMode.Light) { EditorScreen(onBack = null, onOpenSettings = {}, viewModel = vm) }
-        compose.onNodeWithText("Today").assertExists()
+        compose.onNodeWithText("Lyceum").assertExists()
         // Today's prompt follows the date: 19 Nov 2026 is epoch day 20776, and 20776 mod 12 = 4.
         compose.onNodeWithText(cc.toolcrate.lyceum.data.db.SeedPrompts.all[4]).assertExists()
     }
@@ -220,6 +220,11 @@ class RenderTest : DbTest() {
         shoot("settings-dark", ThemeMode.Dark) {
             SettingsScreen(onBack = {}, onOpenPrompts = {}, onOpenAbout = {}, viewModel = vm, backup = { Text("Backup section") })
         }
+    }
+
+    @Test
+    fun coverPage() {
+        shoot("cover", ThemeMode.Light) { cc.toolcrate.lyceum.ui.components.CoverPage(cc.toolcrate.lyceum.ui.components.LyceumCover) }
     }
 
     @Test
