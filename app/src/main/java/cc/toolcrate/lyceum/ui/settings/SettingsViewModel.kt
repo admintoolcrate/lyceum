@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cc.toolcrate.lyceum.data.settings.Settings
 import cc.toolcrate.lyceum.data.settings.SettingsStore
+import cc.toolcrate.lyceum.data.settings.LockAfter
+import cc.toolcrate.lyceum.widget.TodayWidgets
 import cc.toolcrate.lyceum.reminder.ReminderScheduler
 import cc.toolcrate.lyceum.backup.DocumentIo
 import cc.toolcrate.lyceum.backup.JournalCodec
@@ -27,6 +29,7 @@ class SettingsViewModel @Inject constructor(
     private val lock: AppLock,
     private val porter: JournalPorter,
     private val files: DocumentIo,
+    private val widgets: TodayWidgets,
 ) : ViewModel() {
     /** A short note about the last export, import or backup, shown until dismissed. */
     val message = MutableStateFlow<String?>(null)
@@ -34,18 +37,25 @@ class SettingsViewModel @Inject constructor(
     val settings: StateFlow<Settings> = store.settings
         .stateIn(viewModelScope, SharingStarted.Eagerly, Settings())
 
-    fun setTheme(mode: ThemeMode) = viewModelScope.launch { store.setTheme(mode) }
+    fun setTheme(mode: ThemeMode) = viewModelScope.launch {
+        store.setTheme(mode)
+        widgets.refresh()
+    }
 
     fun setReminder(enabled: Boolean, time: LocalTime = settings.value.reminderTime) = viewModelScope.launch {
         store.setReminder(enabled, time)
         reminders.reschedule()
     }
 
-    fun enableLock(pin: String, biometric: Boolean) = viewModelScope.launch { lock.enable(pin, biometric) }
+    fun enableLock(pin: String, biometric: Boolean) = viewModelScope.launch {
+        lock.enable(pin, biometric)
+        widgets.refresh()
+    }
 
     suspend fun disableLock(pin: String): Boolean {
         if (!lock.checkPin(pin)) return false
         lock.disable()
+        widgets.refresh()
         return true
     }
 
@@ -74,4 +84,20 @@ class SettingsViewModel @Inject constructor(
     fun clearMessage() { message.value = null }
 
     fun setStagiraLink(on: Boolean) = viewModelScope.launch { store.setStagiraLink(on) }
+
+    fun setLockAfter(after: LockAfter) = viewModelScope.launch { store.setLockAfter(after) }
+
+    fun setHideInRecents(hide: Boolean) = viewModelScope.launch { store.setHideInRecents(hide) }
+
+    fun setHideWidgetWhenLocked(hide: Boolean) = viewModelScope.launch {
+        store.setHideWidgetWhenLocked(hide)
+        widgets.refresh()
+    }
+
+    fun setCoverAtStart(on: Boolean) = viewModelScope.launch { store.setCoverAtStart(on) }
+
+    fun setWidgetTransparency(percent: Int) = viewModelScope.launch {
+        store.setWidgetTransparency(percent)
+        widgets.refresh()
+    }
 }

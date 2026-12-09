@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Lyceum</string>
+    <string name="widget_name">Today\'s prompt</string>
+    <string name="widget_description">Today\'s prompt. Tap to write.</string>
 </resources>

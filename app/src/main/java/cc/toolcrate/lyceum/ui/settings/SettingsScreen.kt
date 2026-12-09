@@ -3,6 +3,8 @@ package cc.toolcrate.lyceum.ui.settings
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,6 +17,20 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import kotlin.math.roundToInt
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import cc.toolcrate.lyceum.stagira.StagiraContract
@@ -31,6 +47,7 @@ import cc.toolcrate.lyceum.ui.components.PaperChip
 import cc.toolcrate.lyceum.ui.components.SectionLabel
 import cc.toolcrate.lyceum.ui.theme.LyceumTheme
 import cc.toolcrate.lyceum.ui.theme.ThemeMode
+import cc.toolcrate.lyceum.data.settings.LockAfter
 
 @Composable
 fun SettingsScreen(
@@ -38,6 +55,7 @@ fun SettingsScreen(
     onOpenPrompts: () -> Unit,
     onOpenAbout: () -> Unit,
     viewModel: SettingsViewModel = hiltViewModel(),
+    backup: @Composable () -> Unit = { BackupSection() },
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -53,19 +71,39 @@ fun SettingsScreen(
     Column(Modifier.fillMaxSize()) {
         LyceumTopBar("Settings", onBack = onBack)
         PageColumn {
+            // The same sections, in the same order, as every ToolCrate app (docs/family-look.md).
             SectionLabel("Appearance")
-            Gap(8)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                ThemeMode.entries.forEach { mode ->
-                    PaperChip(mode.name, settings.theme == mode, onClick = { viewModel.setTheme(mode) })
-                }
+            Gap(12)
+            // Until you choose, the app follows the phone: show whichever it is drawing.
+            val shownTheme = when (settings.theme) {
+                ThemeMode.System -> if (LyceumTheme.paper.isDark) ThemeMode.Dark else ThemeMode.Light
+                else -> settings.theme
             }
+            ChoiceLine("Theme", ThemeMode.choices, shownTheme, { it.label }, viewModel::setTheme)
+            SettingSwitch(
+                "Cover on opening",
+                "Open on Lyceum's cover for a moment. Tap it to go straight in.",
+                settings.coverAtStart,
+                viewModel::setCoverAtStart,
+            )
+            Gap(8)
+            WidgetTransparency(settings.widgetTransparency, shownTheme == ThemeMode.Dark, viewModel::setWidgetTransparency)
             Gap(20)
             Hairline()
+            Gap(12)
+            SectionLabel("Journal")
             SettingRow("Prompts", "Edit, reorder or switch off the daily prompts.", onClick = onOpenPrompts)
+            if (remember { StagiraContract.canPick(context) }) {
+                SettingSwitch(
+                    "Stagira goals",
+                    "Link a page to one of your Stagira goals. Only the goal's name and id are kept with the page.",
+                    settings.stagiraLinkEnabled,
+                    viewModel::setStagiraLink,
+                )
+            }
             Hairline()
             Gap(12)
-            SectionLabel("Reminder")
+            SectionLabel("Reminders")
             ReminderSection(settings) { on, time -> viewModel.setReminder(on, time) }
             Hairline()
             Gap(12)
@@ -77,28 +115,59 @@ fun SettingsScreen(
                 onBiometric = viewModel::setBiometric,
                 launch = viewModel::launch,
             )
-            Hairline()
-            Gap(12)
-            SectionLabel("Your pages")
-            DataSection(onBeforePicker = viewModel::expectReturn, onExport = viewModel::export, onImport = viewModel::import)
-            Hairline()
-            Gap(12)
-            SectionLabel("Backup to Google Drive · optional")
-            Gap(8)
-            BackupSection()
-            Hairline()
-            if (remember { StagiraContract.canPick(context) }) {
-                SettingSwitch(
-                    "Stagira goals",
-                    "Link a page to one of your Stagira goals. Only the goal's name and id are kept with the page.",
-                    settings.stagiraLinkEnabled,
-                    viewModel::setStagiraLink,
-                )
-                Hairline()
+            if (settings.lockEnabled) {
+                Gap(4)
+                ChoiceLine("Lock after", LockAfter.entries, settings.lockAfter, { it.label }, viewModel::setLockAfter)
+                Gap(8)
             }
-            SettingRow("About", "Principles, fonts and the source of the quotations.", onClick = onOpenAbout)
+            SettingSwitch(
+                "Hide in recent apps",
+                if (settings.lockEnabled) "On while the app lock is on."
+                else "Blank the app in the app switcher and block screenshots.",
+                settings.secureWindow,
+                viewModel::setHideInRecents,
+                enabled = !settings.lockEnabled,
+            )
+            if (settings.lockEnabled) {
+                SettingSwitch(
+                    "Hide the widget while locked",
+                    "The widget says only \u201CLocked\u201D. Otherwise it shows today's prompt.",
+                    settings.hideWidgetWhenLocked,
+                    viewModel::setHideWidgetWhenLocked,
+                )
+            }
+            Text(
+                "No ads, no accounts. Everything stays on your phone, unless you export it or turn on a backup " +
+                    "to your own Google Drive, encrypted with your passphrase.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = LyceumTheme.paper.muted,
+                modifier = Modifier.padding(vertical = 8.dp),
+            )
+            Hairline()
+            Gap(12)
+            SectionLabel("Your data")
+            DataSection(onBeforePicker = viewModel::expectReturn, onExport = viewModel::export, onImport = viewModel::import)
+            Gap(8)
+            Text("Backup to Google Drive", style = MaterialTheme.typography.titleMedium, color = LyceumTheme.paper.ink)
+            Gap(8)
+            backup()
+            Hairline()
+            Gap(12)
+            SectionLabel("About")
+            SettingRow("About Lyceum", "Version, privacy, licences, and the other ToolCrate apps.", onClick = onOpenAbout)
             Gap(40)
         }
+    }
+}
+
+/** A setting with a few named choices, shown as chips under its title. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun <T> ChoiceLine(title: String, options: List<T>, selected: T, label: (T) -> String, onSelect: (T) -> Unit) {
+    Text(title, style = MaterialTheme.typography.titleMedium, color = LyceumTheme.paper.ink)
+    Gap(8)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        options.forEach { option -> PaperChip(label(option), option == selected, onClick = { onSelect(option) }) }
     }
 }
 
@@ -128,5 +197,51 @@ fun SettingSwitch(title: String, detail: String?, checked: Boolean, onChange: (B
             checked = checked, onCheckedChange = onChange, enabled = enabled,
             colors = SwitchDefaults.colors(checkedTrackColor = paper.accent, checkedThumbColor = paper.page),
         )
+    }
+}
+
+/**
+ * The family's one widget option (docs/family-look.md): how see-through the widget's background
+ * is, 0 to 100 percent in steps of 10, with a small preview over a stand-in for the wallpaper.
+ */
+@Composable
+fun WidgetTransparency(percent: Int, dark: Boolean, onChange: (Int) -> Unit) {
+    val paper = LyceumTheme.paper
+    var value by remember(percent) { mutableFloatStateOf(percent.toFloat()) }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text("Widget transparency", style = MaterialTheme.typography.titleMedium, color = paper.ink, modifier = Modifier.weight(1f))
+        Text("${value.roundToInt()} %", style = MaterialTheme.typography.bodyMedium, color = paper.muted)
+    }
+    Gap(4)
+    Slider(
+        value = value,
+        onValueChange = { value = it },
+        onValueChangeFinished = { onChange(value.roundToInt()) },
+        valueRange = 0f..100f,
+        steps = 9,
+        colors = SliderDefaults.colors(
+            thumbColor = paper.accent,
+            activeTrackColor = paper.accent,
+            inactiveTrackColor = paper.hairline,
+            activeTickColor = paper.page.copy(alpha = 0.6f),
+            inactiveTickColor = paper.muted.copy(alpha = 0.5f),
+        ),
+        modifier = Modifier.semantics { contentDescription = "Widget transparency" },
+    )
+    Gap(8)
+    // A stand-in for a wallpaper: a soft, neutral two-tone, so the transparency shows.
+    val wallpaper = if (dark) listOf(Color(0xFF3A3F46), Color(0xFF1B1D21)) else listOf(Color(0xFFC9CDD3), Color(0xFF9EA4AD))
+    Box(
+        Modifier.fillMaxWidth().height(96.dp).clip(RoundedCornerShape(24.dp))
+            .background(Brush.linearGradient(wallpaper)).padding(14.dp),
+    ) {
+        Column(
+            Modifier.fillMaxSize().clip(RoundedCornerShape(18.dp))
+                .background(paper.page.copy(alpha = 1f - value / 100f)).padding(horizontal = 14.dp, vertical = 10.dp),
+        ) {
+            Text("Lyceum", style = MaterialTheme.typography.labelMedium, color = paper.accent)
+            Gap(2)
+            Text("What did you notice today?", style = MaterialTheme.typography.bodyMedium, color = paper.ink, maxLines = 1)
+        }
     }
 }

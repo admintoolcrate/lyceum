@@ -127,7 +127,7 @@ class StoreGraphics : DbTest() {
     @Test
     fun s1_today() {
         val (entries, prompts) = seed()
-        val vm = EditorViewModel(SavedStateHandle(), entries, prompts, PendingGoal(), clock)
+        val vm = EditorViewModel(SavedStateHandle(), entries, prompts, PendingGoal(), cc.toolcrate.lyceum.widget.TodayWidgets(androidx.test.core.app.ApplicationProvider.getApplicationContext()), clock)
         vm.setBody("Finished the hard conversation I had been putting off. My voice shook, but I said what I meant.")
         vm.toggleMood(Mood.Good)
         vm.setLearned("The dread is bigger than the thing")
