@@ -10,12 +10,16 @@ _Last updated: 9 December 2026_
 
 | Repo | Branch | Holds |
 |---|---|---|
-| lyceum | `claude/lyceum-android-journal-rwvg9x` (this one) | The whole app, with the Visual Style branch merged in (`0e27435`) |
-| lyceum | `claude/intelligent-bohr-hgyu1x` (the Visual Style session's) | Fully contained in this branch at `28bcdab` |
-| Stagira, Kairos, Telos, Galene | `claude/lyceum-android-journal-rwvg9x` | Only the merged Quotations section of `docs/family-look.md` |
+| lyceum | `main` | Everything, including the Visual Style work (pull requests #5 and #6) |
+| lyceum | `claude/lyceum-android-journal-rwvg9x` | Level with `main`; work continues here |
+| Stagira | `claude/whole-sentence-quotes` | One passage without its leading "Still,", and its quote checker enforcing whole sentences; not merged |
 
-- Nothing is merged to `main` in any repo, and no pull requests are open.
-- `docs/family-look.md` here is byte-identical to the Visual Style branch's copy.
+- `main` builds in CI, and GitHub Pages deployed it, so the website and its privacy policy are live
+  (`/privacy/`, `/delete-data/`). This container can't reach the site itself to look.
+- `docs/family-look.md` is byte-identical on the default branch of all five repos (checked
+  9 December). The older `claude/lyceum-android-journal-rwvg9x` branches in Stagira, Kairos, Telos
+  and Galene hold an earlier copy and are superseded: nothing there needs merging.
+- Galene has no `main`; its default branch is `claude/exciting-euler-mjnfev`.
 
 ## State of the app
 
@@ -41,18 +45,14 @@ _Last updated: 9 December 2026_
 
 ## Next, in order
 
-1. **Merge to `main`** in all five repos (the owner's call: pull requests or direct). Lyceum's
-   privacy-policy page on GitHub Pages depends on it.
+1. **Stagira:** merge `claude/whole-sentence-quotes` (the owner's call). After it, all 114
+   passages in the family (Lyceum's 43, Stagira's 71) pass the same whole-sentence check.
 2. **Owner's Play steps** (`docs/play-store/RELEASE.md`): upload key, create the app, upload the
    first bundle by hand, the App content forms, OAuth clients for Drive, then internal testers.
-3. **Later:** tidy Stagira's own quotations into whole sentences (Stagira's code), and run the
-   on-device checklist in `RELEASE.md`.
-
-Done on 9 December: the two Lyceum branches joined (no conflicts), and the store screenshots redrawn
-in the new design. The Play icon and feature graphic redraw byte-identical, because
-`docs/family-look.md` still puts them on `#0F0F0F`; recolouring them is a family-wide change for the
-Visual Style session. The website now says Aristotle *and Plato*, 43 passages, and slide 2's alt
-text names the Gorgias passage it shows.
+3. **On-device checklist** in `RELEASE.md`. It needs a phone or an emulator; this container has no
+   KVM, so it can't run one.
+4. **Store graphics colours:** the Play icon and feature graphic follow `docs/family-look.md`, which
+   still says `#0F0F0F`. Recolouring them is a family-wide decision for the Visual Style session.
 
 ## Good to know
 
@@ -71,6 +71,8 @@ text names the Gorgias passage it shows.
   3. Builds fetch from Google's Maven Central mirror; Maven Central itself rate-limits here.
   4. `dl.google.com` (the SDK download) is blocked in the Default cloud environment; the
      "toolcrate Android" environment allows it.
+  5. Repos without the mirror in `settings.gradle.kts` (Stagira) can hit Maven Central's 429s; a
+     local `~/.gradle/init.d` script that puts the mirror first gets round it without a commit.
 - **Website preview:** `gem install jekyll jekyll-redirect-from jekyll-sitemap`, then
   `cd docs && jekyll build`.
 - **The app needs these on the owner's side** before they can work:
@@ -78,3 +80,5 @@ text names the Gorgias passage it shows.
     (`docs/drive-setup.md`).
   - The Stagira link: Stagira must answer the intents (`docs/stagira-intent.md`).
 - **The auto-mode classifier refuses force-pushes.** None should be needed.
+- **Commits carry no model names** (CLAUDE.md). Three commits of 9 December (`0e27435`, `3abebd9`,
+  `1cf532a`) have a co-author line naming a model; they are on `main`, so they stay as they are.
