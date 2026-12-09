@@ -38,6 +38,7 @@ Requires JDK 17+ and the Android SDK (platform 36).
 
 ## Docs
 
+- `STATUS.md`: where the work stands and what's next (kept up to date).
 - `CLAUDE.md`: project conventions.
 - `docs/drive-setup.md`: registering the Google OAuth client for the optional Drive backup.
 - `docs/stagira-intent.md`: the intent contract with Stagira.

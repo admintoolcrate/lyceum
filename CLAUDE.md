@@ -1,5 +1,10 @@
 # Lyceum: working conventions
 
+## Status
+- **`STATUS.md` is the handover note between sessions.** Read it before starting work. Update it in the
+  same commit as every milestone: where the work is (branches and heads), what's done, what's next, and
+  anything a new session must know. Keep it short and true; drop what no longer applies.
+
 Lyceum is a quiet daily reflection journal for Android. These rules hold for every change.
 
 ## Design language (ToolCrate family)
