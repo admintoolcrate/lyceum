@@ -48,8 +48,7 @@ fun QuoteContent(quote: Quote, onDismiss: () -> Unit) {
         Gap(16)
         AccentPassage { Text("“${quote.text}”", style = QuoteStyle, color = paper.ink) }
         Gap(12)
-        Text(quote.citation, style = MaterialTheme.typography.bodySmall, color = paper.muted)
-        Text("tr. H. Rackham", style = MaterialTheme.typography.bodySmall, color = paper.muted)
+        Text(quote.attribution, style = MaterialTheme.typography.bodySmall, color = paper.muted)
         Gap(16)
         TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) {
             Text("Close", color = paper.accent)

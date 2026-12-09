@@ -8,7 +8,7 @@ description: A quiet daily reflection journal for Android.
 repo: "https://github.com/admintoolcrate/lyceum"
 footer_blurb: One quiet page a day. Free, private, no ads, no accounts.
 og_alt: "Lyceum: One quiet page a day. A daily journal for Android."
-credits: "Quotations from Aristotle, <i>Nicomachean Ethics</i>, tr. H. Rackham, via the Perseus Digital Library (CC BY-SA 4.0)."
+credits: "Quotations from Aristotle and Plato in public-domain translations (Rackham, Freese, Fowler, Lamb, Bury, Shorey), via the Perseus Digital Library (CC BY-SA 4.0)."
 plugins:
   - jekyll-redirect-from
   # Writes /sitemap.xml for search engines (supported by GitHub Pages).

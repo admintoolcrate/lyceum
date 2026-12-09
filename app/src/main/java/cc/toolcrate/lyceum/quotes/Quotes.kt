@@ -1,106 +1,62 @@
 package cc.toolcrate.lyceum.quotes
 
-/** What a passage speaks to. The quote shown after saving is chosen by theme. */
-enum class Theme { Habit, Endurance, Balance, Practice, Joy, Choice }
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
+/** What a passage speaks to. The passage shown after saving is chosen by theme. */
+enum class Theme { Reflection, Habit, Endurance, Balance, Practice, Joy, Choice, Friendship }
 
 /**
- * A passage from the Nicomachean Ethics, quoted exactly from H. Rackham's translation
- * (Loeb Classical Library, 1926) as published by the Perseus Digital Library (CC BY-SA 4.0).
- * Each passage reads as a whole sentence: it starts with a capital and ends with a full stop.
- * Where it starts part way into Rackham's sentence, the first letter is capitalised and a
- * leading connective ("Similarly", "Hence", "And") is left off; where it stops early, it ends
- * with a full stop. "…" marks words left out in the middle. tools/verify_quotes.py checks all
- * of it word for word.
- * These are the same verified passages Stagira uses; check new ones the same way.
+ * A passage from Aristotle or Plato in the translator's words, as a whole sentence (the family's
+ * quotation rules in docs/family-look.md). The app shows it in inverted commas. Socrates wrote nothing; his words
+ * come to us through Plato's dialogues, so a passage he speaks is cited as "Socrates, in Plato's
+ * Apology 38a" (the family rule in docs/family-look.md).
  */
-data class Quote(val text: String, val ref: String, val theme: Theme) {
-    val citation: String get() = "Aristotle, Nicomachean Ethics $ref"
+data class Quote(
+    val text: String,
+    val author: String,
+    val title: String,
+    /** Book.chapter and Bekker page for Aristotle ("II.1, 1103b"); Stephanus section for Plato ("38a"). */
+    val ref: String,
+    val translator: String,
+    val speaker: String?,
+    val theme: Theme,
+) {
+    /** "Aristotle, Nicomachean Ethics II.1, 1103b", or for a speaker in a dialogue "Socrates, in Plato's Apology 38a". */
+    val citation: String get() = if (speaker != null) "$speaker, in $author's $title $ref" else "$author, $title $ref"
+
+    /**
+     * The one quiet line beneath a passage (docs/family-look.md): "Aristotle, Nicomachean Ethics
+     * II.1, 1103b, tr. H. Rackham" or "Socrates, in Plato's Apology 38a, tr. H. N. Fowler".
+     */
+    val attribution: String get() = "$citation, tr. $translator"
 }
 
+/**
+ * The passages, from `quotes.json` (bundled with the app). Every one is checked word for word against
+ * the translation it cites, at the place it cites, by `tools/verify_quotes.py`. Only the public-domain
+ * translations agreed in docs/family-look.md are used, as published by the Perseus Digital Library
+ * (CC BY-SA 4.0).
+ */
 object Quotes {
-    val all: List<Quote> = listOf(
-        // Habit: who we become by what we repeatedly do.
-        Quote("In a word, our moral dispositions are formed as a result of the corresponding activities.", "II.1, 1103b", Theme.Habit),
-        Quote("They acquire a particular quality by constantly acting in a particular way.", "III.5, 1114a", Theme.Habit),
-        Quote("Men become builders by building houses, harpers by playing on the harp.", "II.1, 1103a", Theme.Habit),
-        Quote("We become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts.", "II.1, 1103b", Theme.Habit),
-        Quote("Mark me, my friend, ’tis long-continued training, And training in the end becomes men’s nature.", "VII.10, 1152a", Theme.Habit),
-        Quote("Virtue results from the repeated performance of just and temperate actions.", "II.4, 1105b", Theme.Habit),
+    @Serializable
+    private data class Work(val author: String, val title: String, val translator: String, val year: Int)
 
-        // Endurance: heavy days, misfortune, patience.
-        Quote(
-            "Even in adversity nobility shines through, when a man endures repeated and severe misfortune with patience, not owing to insensibility but from generosity and greatness of soul.",
-            "I.10, 1100b", Theme.Endurance,
-        ),
-        Quote(
-            "The truly good and wise man will bear all kinds of fortune in a seemly way, and will always act in the noblest manner that the circumstances allow.",
-            "I.10, 1101a", Theme.Endurance,
-        ),
-        Quote("One swallow does not make spring, nor does one fine day.", "I.7, 1098a", Theme.Endurance),
-        Quote(
-            "It is not surprising that a man should be overcome by violent and excessive pleasures or pains: indeed it is excusable if he succumbs after a struggle.",
-            "VII.7, 1150b", Theme.Endurance,
-        ),
-        Quote("Time seems to be a good inventor or at all events coadjutor.", "I.7, 1098a", Theme.Endurance),
+    @Serializable
+    private data class Entry(val text: String, val work: String, val ref: String, val theme: String, val speaker: String? = null)
 
-        // Balance: too much, too little, the middle course.
-        Quote("It is a hard task to be good, for it is hard to find the middle point in anything.", "II.9, 1109a", Theme.Balance),
-        Quote("It is easy to fail and difficult to succeed—easy to miss the target and difficult to hit it.", "II.6, 1106b", Theme.Balance),
-        Quote(
-            "We do not blame one who diverges a little from the right course, whether on the side of the too much or of the too little, but one who diverges more widely.",
-            "II.9, 1109b", Theme.Balance,
-        ),
-        Quote(
-            "Inasmuch as to hit the mean extremely well is difficult, the second best way to sail, as the saying goes, is to take the least of the evils.",
-            "II.9, 1109a", Theme.Balance,
-        ),
-        Quote(
-            "We must drag ourselves away in the opposite direction, for by steering wide of our besetting error we shall make a middle course.",
-            "II.9, 1109b", Theme.Balance,
-        ),
+    @Serializable
+    private data class File(val works: Map<String, Work>, val quotes: List<Entry>)
 
-        // Practice: learning by doing, beginning roughly.
-        Quote("The proper procedure is to begin by making a rough sketch, and to fill it in afterwards.", "I.7, 1098a", Theme.Practice),
-        Quote(
-            "The virtues … we acquire by first having actually practised them, just as we do the arts.",
-            "II.1, 1103a", Theme.Practice,
-        ),
-        Quote(
-            "In the practical sciences the end is not to attain a theoretic knowledge of the various subjects, but rather to carry out our theories in action.",
-            "X.9, 1179b", Theme.Practice,
-        ),
-        Quote("As you will become a good builder from building well, so you will become a bad one from building badly.", "II.1, 1103b", Theme.Practice),
-        Quote(
-            "Men train themselves for some contest or pursuit: they practice continually.",
-            "III.5, 1114a", Theme.Practice,
-        ),
-
-        // Joy: the pleasure of doing good things well.
-        Quote("The life of active virtue is essentially pleasant.", "I.8, 1099a", Theme.Joy),
-        Quote("Those who work with pleasure always work with more discernment and with greater accuracy.", "X.5, 1175a", Theme.Joy),
-        Quote("To do noble and virtuous deeds is a thing desirable for its own sake.", "X.6, 1176b", Theme.Joy),
-        Quote("The doer’s achievement … remains, for nobility or beauty is long-lived.", "IX.7, 1168a", Theme.Joy),
-        Quote(
-            "Still, even if happiness is not sent us from heaven, but is won by virtue and by some kind of " +
-                "study or practice, it seems to be one of the most divine things that exist.",
-            "I.9, 1099b", Theme.Joy,
-        ),
-
-        // Choice: what is up to us.
-        Quote(
-            "Where we are free to act we are also free to refrain from acting, and where we are able to say No we are also able to say Yes.",
-            "III.5, 1113b", Theme.Choice,
-        ),
-        Quote("It … depends on us whether we are virtuous or vicious.", "III.5, 1113b", Theme.Choice),
-        Quote(
-            "It is incumbent on us to control the character of our activities, since on the quality of these depends the quality of our dispositions.",
-            "II.1, 1103b", Theme.Choice,
-        ),
-        Quote(
-            "Notice what are the errors to which we are ourselves most prone (as different men are inclined by nature to different faults).",
-            "II.9, 1109b", Theme.Choice,
-        ),
-    )
+    val all: List<Quote> by lazy {
+        val text = checkNotNull(Quotes::class.java.getResourceAsStream("/quotes.json")) { "quotes.json is missing" }
+            .bufferedReader().use { it.readText() }
+        val file = Json { ignoreUnknownKeys = true }.decodeFromString(File.serializer(), text)
+        file.quotes.map { q ->
+            val work = file.works.getValue(q.work)
+            Quote(q.text, work.author, work.title, q.ref, work.translator, q.speaker, Theme.valueOf(q.theme))
+        }
+    }
 
     fun ofTheme(theme: Theme): List<Quote> = all.filter { it.theme == theme }
 }

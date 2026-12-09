@@ -1,6 +1,17 @@
 # Lyceum: working conventions
 
+## Status
+- **`STATUS.md` is the handover note between sessions.** Read it before starting work. Update it in the
+  same commit as every milestone: where the work is (branches and heads), what's done, what's next, and
+  anything a new session must know. Keep it short and true; drop what no longer applies.
+
 Lyceum is a quiet daily reflection journal for Android. These rules hold for every change.
+
+## Documentation
+- `documentation/` describes the app and the website as they are: features, architecture, data,
+  quotations, website, build and release (index: `documentation/README.md`). It is not published.
+- **Update it in the same commit as the change it describes**, and the page's "Last checked" date.
+  The index says which page covers what.
 
 ## Design language (ToolCrate family)
 - One design language covers this app **and its website**: `docs/family-look.md`, the same file in
@@ -50,7 +61,7 @@ cc.toolcrate.lyceum
   data/repo      repositories (the only thing ViewModels talk to for data)
   data/settings  SettingsStore (DataStore Preferences)
   domain         pure Kotlin logic: no Android imports, always unit-tested
-  quotes         Aristotle quotations and themes
+  quotes         loads the passages (app/src/main/resources/quotes.json) and their themes
   reminder       evening reminder (WorkManager)
   security       app lock: PIN hashing, backoff, biometric
   backup         JSON export/import, encryption envelope, Drive
@@ -75,8 +86,13 @@ cc.toolcrate.lyceum
 - `./gradlew assembleDebug` **must pass before every commit**; run the unit tests too.
 - Data-layer tests use Robolectric with an in-memory Room database (`app/src/test`).
 - `ui/RenderTest` draws real screens in light and dark to `app/build/screens/`; look at them after UI changes.
-- `tools/verify_quotes.py` checks every quotation word for word against Rackham's text (CI runs it);
-  run it after touching `quotes/Quotes.kt`.
+- Quotations live in `app/src/main/resources/quotes.json` and follow the family rules in
+  `docs/family-look.md` (only the works listed there). Each is the translator's words as a whole
+  sentence: no leading connective or "…", a capital first, a full stop last, "…" only for a cut in the
+  middle; shown in inverted commas with one attribution line ("Socrates, in Plato's Apology 38a,
+  tr. H. N. Fowler"). `tools/verify_quotes.py` (CI runs it) checks each at its cited place (Bekker page
+  or Stephanus section) and speaker, allows only those edits, and refuses translations published after
+  1930. Never add a passage it can't verify. Find candidates with `--find WORK "words"`.
 - Play Store screenshots: `./gradlew testDebugUnitTest -Pstore=true` draws them to `app/build/store/`.
   The Play icon and feature graphic come from `tools/family_graphics.py` (see docs/family-look.md).
 - Release: see `docs/play-store/RELEASE.md`. CI versionCode is 1000 + run number.
@@ -100,7 +116,8 @@ cc.toolcrate.lyceum
   and add or drop a slide (and its dot) if the set changes.
 - Follow the family look and voice (docs/family-look.md; no streaks or guilt copy). Quote only built-in copy or
   verified passages; no claims the app doesn't back up.
-- Aristotle on the site comes only from `quotes/Quotes.kt`, word for word (those are verified).
+- Passages on the site come only from `app/src/main/resources/quotes.json`, exactly as written there
+  (those are verified), with the same attribution line.
 - `docs/assets/site.css`, `site.js` and `_layouts/default.html` are the same in Stagira, Lyceum, Telos,
   Kairos and Galene; change them in all five. Preview: `cd docs && jekyll build` (or `jekyll serve`), then
   look at the home page in light, dark and at phone width.

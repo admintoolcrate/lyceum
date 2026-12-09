@@ -15,7 +15,11 @@ object QuoteChooser {
         Theme.Choice to listOf("decide", "decided", "choice", "chose", "choose", "refused", "said no"),
         Theme.Practice to listOf("practice", "practise", "learned", "learning", "studied", "training", "lesson"),
         Theme.Joy to listOf("enjoy", "enjoyed", "happy", "glad", "grateful", "delight", "laughed", "beautiful"),
-        Theme.Habit to listOf("habit", "routine", "again", "every day", "daily"),
+        Theme.Friendship to listOf(
+            "friend", "friends", "sister", "brother", "mother", "father", "mum", "dad", "family", "partner",
+            "together", "visited", "called", "dinner with", "lunch with",
+        ),
+        Theme.Habit to listOf("habit", "routine", "every day", "daily"),
     )
 
     fun themeFor(entry: Entry): Theme {
@@ -32,7 +36,7 @@ object QuoteChooser {
         return when {
             !entry.learned.isNullOrBlank() -> Theme.Practice
             entry.mood == Mood.Good || entry.mood == Mood.Bright -> Theme.Joy
-            else -> Theme.Habit
+            else -> Theme.Reflection
         }
     }
 

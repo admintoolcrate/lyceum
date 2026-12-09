@@ -5,7 +5,7 @@ A quiet daily reflection journal for Android.
 Website: https://lyceum.toolcrate.cc (source in `docs/`).
 
 One short prompt a day. Write a few lines, note your mood if you like, and one thing you learned.
-After you save, a short passage from Aristotle chosen to suit the day.
+After you save, a short passage from Aristotle or Plato chosen to suit the day.
 
 - Free, no ads, no accounts, no analytics. Everything stays on your phone.
 - No streaks, no scores, no guilt.
@@ -38,6 +38,9 @@ Requires JDK 17+ and the Android SDK (platform 36).
 
 ## Docs
 
+- `documentation/`: how the app and the website work (features, architecture, data, quotations,
+  website, build and release), kept current with every change.
+- `STATUS.md`: where the work stands and what's next (kept up to date).
 - `CLAUDE.md`: project conventions.
 - `docs/drive-setup.md`: registering the Google OAuth client for the optional Drive backup.
 - `docs/stagira-intent.md`: the intent contract with Stagira.
