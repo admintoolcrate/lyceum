@@ -8,15 +8,14 @@ _Last updated: 9 December 2026_
 
 ## Where the work is
 
-| Repo | Branch | Head | Holds |
-|---|---|---|---|
-| lyceum | `claude/lyceum-android-journal-rwvg9x` (this one) | see `git log` | The whole app; first design-language merge (`94a9b79`) |
-| lyceum | `claude/intelligent-bohr-hgyu1x` (the Visual Style session's) | `28bcdab` | Newer design work; **lacks this branch's quotation code** |
-| Stagira, Kairos, Telos, Galene | `claude/lyceum-android-journal-rwvg9x` | `dc70ff9`, `cef494e`, `addeafd`, `37086f5` | Only the merged Quotations section of `docs/family-look.md` |
+| Repo | Branch | Holds |
+|---|---|---|
+| lyceum | `claude/lyceum-android-journal-rwvg9x` (this one) | The whole app, with the Visual Style branch merged in (`0e27435`) |
+| lyceum | `claude/intelligent-bohr-hgyu1x` (the Visual Style session's) | Fully contained in this branch at `28bcdab` |
+| Stagira, Kairos, Telos, Galene | `claude/lyceum-android-journal-rwvg9x` | Only the merged Quotations section of `docs/family-look.md` |
 
 - Nothing is merged to `main` in any repo, and no pull requests are open.
-- On `claude/intelligent-bohr-hgyu1x`, `docs/family-look.md` is byte-identical in all five repos,
-  Quotations section included (checked 8 December).
+- `docs/family-look.md` here is byte-identical to the Visual Style branch's copy.
 
 ## State of the app
 
@@ -28,11 +27,12 @@ _Last updated: 9 December 2026_
   - Quotations: a short passage after saving, chosen by theme.
   - Privacy and data: the evening reminder, an app lock (PIN or biometric), JSON export and import,
     the optional passphrase-encrypted Drive backup (Off, Manual or Weekly), and the Stagira goal link.
-  - Look: the shared ToolCrate design (navy cloth `#141B30` and silver foil `#C9D3EA`), Light · Dark,
-    widget transparency, accent lines, and the website in `docs/`.
+  - Look: the shared ToolCrate design (navy cloth `#141B30` and silver foil `#C9D3EA`), the cover
+    band on Today, the 1.4 s opening cover ("Cover on opening", on by default), softer dark mode,
+    Light · Dark, widget transparency, accent lines, and the website in `docs/` (cloth bar, band, footer).
 - **Quotations:** 43 passages from Aristotle and Plato in `app/src/main/resources/quotes.json`, all
   whole sentences. `tools/verify_quotes.py` checks each one at its cited page and speaker, and CI runs it.
-- **Tests:** 100 unit tests pass, the minified release build succeeds, and a signed bundle was proven
+- **Tests:** 101 unit tests pass, the minified release build succeeds, and a signed bundle was proven
   with a throwaway key.
 - **Never run on a real phone or emulator.** Screens were checked only as Robolectric renders
   (`ui/RenderTest` writes them to `app/build/screens/`).
@@ -41,20 +41,18 @@ _Last updated: 9 December 2026_
 
 ## Next, in order
 
-1. **Join the two Lyceum branches.** Merge `claude/intelligent-bohr-hgyu1x` into this branch, and on
-   conflict keep this branch's `app/src/main/resources/quotes.json`, `tools/verify_quotes.py` and
-   `quotes/Quotes.kt`. That brings in the cover band on Today, the 1.4 s opening cover ("Cover on
-   opening", on by default), softer dark mode (ink `#EBE8E3`, muted `#8F8C87`, accent `#A5AEC5`) and
-   the website's cloth bar, band and footer. Then build, test, look at the renders, and push.
-2. **Redraw the store graphics** in the new colours: screenshots with
-   `./gradlew testDebugUnitTest -Pstore=true`, the icon and feature graphic with
-   `tools/family_graphics.py`. Check the website's slide captions afterwards.
-3. **Merge to `main`** in all five repos (the owner's call: pull requests or direct). Lyceum's
+1. **Merge to `main`** in all five repos (the owner's call: pull requests or direct). Lyceum's
    privacy-policy page on GitHub Pages depends on it.
-4. **Owner's Play steps** (`docs/play-store/RELEASE.md`): upload key, create the app, upload the
+2. **Owner's Play steps** (`docs/play-store/RELEASE.md`): upload key, create the app, upload the
    first bundle by hand, the App content forms, OAuth clients for Drive, then internal testers.
-5. **Later:** tidy Stagira's own quotations into whole sentences (Stagira's code), and run the
+3. **Later:** tidy Stagira's own quotations into whole sentences (Stagira's code), and run the
    on-device checklist in `RELEASE.md`.
+
+Done on 9 December: the two Lyceum branches joined (no conflicts), and the store screenshots redrawn
+in the new design. The Play icon and feature graphic redraw byte-identical, because
+`docs/family-look.md` still puts them on `#0F0F0F`; recolouring them is a family-wide change for the
+Visual Style session. The website now says Aristotle *and Plato*, 43 passages, and slide 2's alt
+text names the Gorgias passage it shows.
 
 ## Good to know
 
@@ -68,6 +66,10 @@ _Last updated: 9 December 2026_
      `~/android-sdk`.
   2. Write `sdk.dir=/root/android-sdk` to `local.properties`, which is git-ignored.
   3. Builds fetch from Google's Maven Central mirror; Maven Central itself rate-limits here.
+  4. `dl.google.com` (the SDK download) is blocked in the Default cloud environment; the
+     "toolcrate Android" environment allows it.
+- **Website preview:** `gem install jekyll jekyll-redirect-from jekyll-sitemap`, then
+  `cd docs && jekyll build`.
 - **The app needs these on the owner's side** before they can work:
   - Drive backup: a Google OAuth client registered for `cc.toolcrate.lyceum` and its SHA-1
     (`docs/drive-setup.md`).
