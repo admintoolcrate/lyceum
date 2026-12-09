@@ -1,0 +1,114 @@
+# Features
+
+What a person sees, screen by screen. Defaults are the values a fresh install starts with
+(`data/settings/SettingsStore.kt`).
+
+## Opening
+
+- **The cover.** Opened from the launcher, Lyceum shows its cover for 1.4 s: the label "Journal",
+  the open-book mark, the name, a foil line and "One quiet page a day." A tap lifts it at once. It
+  never shows on rotation, on returning to the app, or when opened from the widget, a shortcut or a
+  notification. Settings → Appearance → *Cover on opening* (default **on**). `ui/components/Cover.kt`.
+- **The lock**, if turned on, comes next (see Privacy).
+
+## The four tabs
+
+### Today
+- The cloth-coloured cover band with the name and Settings.
+- The date (Inter), then the day's prompt (EB Garamond italic, accent line beside it). Prompts take
+  turns by date in the order set on the Prompts screen, so a day keeps one prompt all day
+  (`domain/PromptRotation.kt`).
+- The page: plain text ("A few lines are plenty.").
+- *Mood · optional*: one of five words, Heavy, Low, Even, Good, Bright. Stored as a word, never
+  shown as a score or a chart.
+- *One thing I learned · optional*: a single line.
+- *Tags · optional*: typed tags plus the ones used before. Tags are trimmed, lose a leading `#`, and
+  are matched ignoring case (`domain/Tags.kt`).
+- *Goal* (only when Stagira is installed and the link is on): link the page to a Stagira goal.
+- Saving shows a short passage (see Quotations). An unsaved draft survives Android stopping the app.
+  Today rolls over to the new day after midnight, checked whenever the app comes back.
+
+### Journal
+- A month calendar, Monday first; a small dot under each day with a page. No counts.
+- The pages beneath it, newest first, each with its mood word, learned line and tags.
+- Tapping a day opens its page, or a blank page for that day if there is none; past days can be
+  written.
+
+### Search
+- Matches words in the page and the learned line as prefixes ("kind wor" finds "kindness" and
+  "words"), and tags too (`domain/SearchQuery.kt`). Tags already used are offered as chips.
+- Results show an excerpt around the first match.
+
+### Week
+- Monday to Sunday, with arrows for earlier weeks. Gathers *What you learned*, *How the days felt*
+  (mood words by day), *Threads* (tags of the week) and the week's *Pages*. No totals or scores
+  (`domain/WeekReview.kt`).
+
+## A page (Entry)
+
+Read-only view of one day, with Edit and Delete. Delete asks first.
+
+## After saving: the passage
+
+A sheet over the page: "Saved.", the passage in inverted commas, one attribution line, *Close*.
+The passage suits the page's theme and is the same each time that day is saved. See
+[quotations.md](quotations.md).
+
+## Settings
+
+In the family's section order:
+
+| Section | Setting | Default |
+|---|---|---|
+| Appearance | Theme: Light · Dark (follows the phone until chosen) | follows the phone |
+| | Cover on opening | on |
+| | Widget transparency, 0–100 % with a live preview | 0 % |
+| Journal | Prompts: edit, reorder, switch off, add your own, restore the built-in twelve | twelve built-in, all on |
+| Reminders | Evening reminder, with a time | off, 21:00 |
+| Privacy | App lock (PIN) | off |
+| | Change PIN | |
+| | Fingerprint or face | off |
+| | Lock after: Immediately · 1 minute · 5 minutes | 1 minute |
+| | Hide in recent apps (always on while the lock is on) | off |
+| | Hide the widget while locked (it then says only "Locked") | off |
+| Your data | Export to a file (JSON) | |
+| | Import from a file (merges day by day) | |
+| | Backup to Google Drive: Off · Manual · Weekly, with a passphrase | Off |
+| About | Version, privacy, licences, the other ToolCrate apps | |
+
+### Reminder
+One gentle notification at the chosen time, only on days with no page yet; never mentions missed
+days. Rescheduled after reboot, app update, and clock or time-zone changes
+(`reminder/`, `domain/ReminderSchedule.kt`).
+
+### App lock
+A 4–8 digit PIN, stored only as a salted hash. After five wrong tries in a row each further miss
+waits 30 s, doubling, up to an hour (`domain/PinRules.kt`). Fingerprint or face can stand in for the
+PIN. While the lock is on, the app switcher preview is blank and screenshots are blocked.
+
+### Export, import, backup
+- Export writes every page and prompt as plain JSON wherever the person chooses.
+- Import adds pages from a Lyceum export; where a day exists in both, the newer page is kept.
+  Nothing on the phone is deleted.
+- Drive backup is the only network use. It writes one encrypted file to the app's hidden folder in
+  the person's own Drive: on demand (Manual) or weekly on Wi-Fi with battery not low (Weekly).
+  Restore merges like import. See [data.md](data.md) and `docs/drive-setup.md`.
+
+## The widget
+
+Today's prompt on the home screen, in the family widget style, at the chosen transparency. A tap
+opens Today. With the lock on and *Hide the widget while locked*, it says only "Locked"
+(`widget/TodayWidget.kt`).
+
+## Stagira
+
+If Stagira is installed, a page can be linked to one of its goals, and the linked goal opens in
+Stagira. The contract is `docs/stagira-intent.md`. Stagira can also open a new Lyceum page with
+`cc.toolcrate.lyceum.action.NEW_ENTRY`.
+
+## Not in Lyceum, on purpose
+
+Streaks, day counts, badges, scores, charts of mood, ads, accounts, analytics, crash reporting,
+social features, AI analysis. See `CLAUDE.md`.
+
+_Last checked against the code: 9 December 2026._

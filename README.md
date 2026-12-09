@@ -38,6 +38,8 @@ Requires JDK 17+ and the Android SDK (platform 36).
 
 ## Docs
 
+- `documentation/`: how the app and the website work (features, architecture, data, quotations,
+  website, build and release), kept current with every change.
 - `STATUS.md`: where the work stands and what's next (kept up to date).
 - `CLAUDE.md`: project conventions.
 - `docs/drive-setup.md`: registering the Google OAuth client for the optional Drive backup.

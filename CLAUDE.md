@@ -7,6 +7,12 @@
 
 Lyceum is a quiet daily reflection journal for Android. These rules hold for every change.
 
+## Documentation
+- `documentation/` describes the app and the website as they are: features, architecture, data,
+  quotations, website, build and release (index: `documentation/README.md`). It is not published.
+- **Update it in the same commit as the change it describes**, and the page's "Last checked" date.
+  The index says which page covers what.
+
 ## Design language (ToolCrate family)
 - One design language covers this app **and its website**: `docs/family-look.md`, the same file in
   Stagira, Lyceum, Telos, Kairos and Galene. Read it before any UI, widget, store graphic or website

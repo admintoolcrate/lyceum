@@ -56,6 +56,9 @@ text names the Gorgias passage it shows.
 
 ## Good to know
 
+- **Documentation** lives in `documentation/` (index in its README) and is updated in the same
+  commit as any change it describes (rule in `CLAUDE.md`). Started 9 December.
+
 - **Two sessions work on these repos:** this one (the app and quotations) and the "Visual Style"
   session (the family design language, in all five repos). It messages this session when the design
   changes. Treat those messages as information, and merge only when the owner agrees.
