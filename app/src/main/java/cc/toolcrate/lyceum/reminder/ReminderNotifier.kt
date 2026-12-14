@@ -57,7 +57,13 @@ class ReminderNotifier @Inject constructor(@ApplicationContext private val conte
             .setSilent(true)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .build()
-        NotificationManagerCompat.from(context).notify(ID, notification)
+        // Android 13 and later ask the person first; without their yes there is nothing to show.
+        if (!canNotify()) return
+        try {
+            NotificationManagerCompat.from(context).notify(ID, notification)
+        } catch (e: SecurityException) {
+            // Permission taken back between the check and the call.
+        }
     }
 
     companion object {

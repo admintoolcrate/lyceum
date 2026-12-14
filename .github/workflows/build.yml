@@ -37,6 +37,9 @@ jobs:
         run: python3 tools/verify_quotes.py
       - name: Unit tests, debug APK and lint
         run: ./gradlew testDebugUnitTest assembleDebug lintDebug
+      - name: Lint findings
+        if: failure()
+        run: cat app/build/reports/lint-results-debug.txt || true
       - uses: actions/upload-artifact@v5
         with:
           name: lyceum-debug
