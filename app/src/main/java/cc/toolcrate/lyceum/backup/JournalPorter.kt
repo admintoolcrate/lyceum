@@ -35,7 +35,7 @@ class JournalPorter @Inject constructor(
     suspend fun importJson(text: String): ImportSummary {
         val journal = JournalCodec.decode(text)
         val plan = MergePolicy.plan(entries.all(), journal.entries)
-        plan.write.forEach { entries.put(it) }
+        entries.putAll(plan.write)
         prompts.merge(journal.prompts.filter { !it.builtIn }.map { it.text })
         return ImportSummary(plan.added, plan.updated, plan.kept)
     }

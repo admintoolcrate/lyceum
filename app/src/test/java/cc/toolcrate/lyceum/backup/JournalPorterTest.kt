@@ -9,6 +9,7 @@ import cc.toolcrate.lyceum.domain.Entry
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -49,5 +50,55 @@ class JournalPorterTest : DbTest() {
         val summary = porter.importJson(file)
         assertEquals(ImportSummary(0, 0, 1), summary)
         assertEquals("Everything in the file was already here.", summary.message)
+    }
+
+    @Test
+    fun aRoundTripKeepsEveryFieldExactly() = runTest {
+        val entries = EntryRepository(db, clock)
+        val prompts = PromptRepository(db)
+        val pages = listOf(
+            Entry(
+                date = LocalDate.of(2024, 2, 29), prompt = "What went well?",
+                body = "Line one\n\n  Indented, with \"quotes\", ünïcödé, emoji 🌿 and a tab\tend.",
+                mood = cc.toolcrate.lyceum.domain.Mood.Heavy, learned = "Rest is work too",
+                tags = listOf("Ärger", "walk"), goal = cc.toolcrate.lyceum.domain.GoalRef("g-1", "Sleep earlier"),
+            ),
+            Entry(date = LocalDate.of(1999, 12, 31), prompt = "", body = "", learned = "Only a line"),
+        )
+        pages.forEach { entries.save(it) }
+        val before = entries.all()
+        val file = JournalPorter(entries, prompts, clock).exportJson()
+
+        db.clearAllTables()
+        JournalPorter(entries, prompts, clock).importJson(file)
+        assertEquals(before, entries.all())
+    }
+
+    @Test
+    fun aFileThatIsntAnExportChangesNothing() = runTest {
+        val entries = EntryRepository(db, clock)
+        val prompts = PromptRepository(db)
+        entries.save(Entry(date = LocalDate.of(2026, 3, 1), prompt = "p", body = "Mine"))
+        val before = entries.all()
+        for (text in listOf("", "{", "[]", "{\"format\":\"other\"}", "{\"format\":\"lyceum\",\"version\":99}")) {
+            try {
+                JournalPorter(entries, prompts, clock).importJson(text)
+                fail("Imported: $text")
+            } catch (expected: JournalCodec.ImportException) {
+            }
+        }
+        assertEquals(before, entries.all())
+    }
+
+    @Test
+    fun aHugeFileIsRefusedBeforeItIsReadWhole() {
+        val big = java.io.ByteArrayInputStream(ByteArray(2048) { 'a'.code.toByte() })
+        try {
+            DocumentIo.readLimited(big, maxBytes = 1024)
+            fail("Read a file over the limit")
+        } catch (e: JournalCodec.ImportException) {
+            assertEquals("This file is too large to be a Lyceum export.", e.message)
+        }
+        assertEquals("small", DocumentIo.readLimited("small".byteInputStream(), maxBytes = 1024))
     }
 }
