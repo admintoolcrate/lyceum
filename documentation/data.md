@@ -48,7 +48,9 @@ Unknown keys are ignored. A new version must keep reading every older one, with 
 
 Import and restore go day by day: a day only in the file is added; a day in both keeps the page
 with the newer `updatedAt`, tags and all; identical pages are left alone. Nothing on the phone is
-ever deleted.
+ever deleted. The pages are written in one transaction, so an import or restore that fails
+part-way changes nothing. A picked file over 128 MB is refused before it is read
+(`backup/DocumentIo.kt`).
 
 ## Sealed Drive backup (`backup/Envelope.kt`, `backup/KeyVault.kt`, `backup/drive`)
 

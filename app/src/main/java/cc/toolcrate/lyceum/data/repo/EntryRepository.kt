@@ -92,6 +92,11 @@ class EntryRepository @Inject constructor(
         }
     }
 
+    /** [put] for many pages at once, all or nothing: an import that fails part-way changes nothing. */
+    suspend fun putAll(pages: List<Entry>) {
+        db.withTransaction { pages.forEach { put(it) } }
+    }
+
     suspend fun delete(date: LocalDate) {
         db.withTransaction {
             entries.deleteByDate(date.toEpochDay())
