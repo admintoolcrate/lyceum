@@ -16,7 +16,11 @@ Lyceum is a quiet daily reflection journal for Android. These rules hold for eve
 ## Design language (ToolCrate family)
 - One design language covers this app **and its website**: `docs/family-look.md`, the same file in
   Stagira, Lyceum, Telos, Kairos and Galene. Read it before any UI, widget, store graphic or website
-  change, and change it in all five repos together.
+  change.
+- **Shared files have one source: `admintoolcrate/toolcrate-family`.** `docs/family-look.md`,
+  `docs/assets/site.css`, `site.js`, `docs/_layouts/default.html`, the fonts and family marks under
+  `docs/assets/`, and `tools/family_graphics.py` are copied from its `files/`. Change them there and
+  run its `tools/sync.py pr`, which opens a pull request in each app; never edit them here.
 - In short: black on white, or white on true black; Lyceum's own colours are its cover's, navy cloth
   `#141B30` and silver foil `#C9D3EA`, and nothing else. By day the accent is the cloth with foil on it, at night
   the foil with cloth on it; text stays ink. Accent lines under titles, above section names and
@@ -25,7 +29,7 @@ Lyceum is a quiet daily reflection journal for Android. These rules hold for eve
 - Settings and widgets are the same in every app: Theme `Light · Dark` (follows the phone until
   chosen), a widget transparency slider (0–100 %), no accent picker or motion switch, the shared
   section order (Appearance, the app's own, Reminders, Privacy, Your data, About).
-- Website: `docs/assets/site.css`, `site.js` and `_layouts/default.html` are identical in all five;
+- Website: `docs/assets/site.css`, `site.js` and `_layouts/default.html` are shared (from toolcrate-family);
   the app's colours come only from `cloth` and `foil` in `docs/_config.yml`.
 
 ## Principles (non-negotiable)
@@ -40,7 +44,7 @@ Lyceum is a quiet daily reflection journal for Android. These rules hold for eve
 
 ## Look
 - Lyceum follows the ToolCrate family look shared with Stagira, Telos, Kairos and Galene:
-  **read `docs/family-look.md`** (the same file in all five repos; change it in all five).
+  **read `docs/family-look.md`** (the same file in all five repos; change it in toolcrate-family).
 - Palette in `ui/theme/Color.kt` (`PaperLight`, `PaperDark`: black on white, true black at night;
   `accent` is the cover's navy cloth #141B30 by day and silver foil #C9D3EA at night, for what you press or have chosen, and for
   accent lines). Use `LyceumTheme.paper` tokens (`page`, `card`, `ink`, `muted`, `hairline`, `accent`,
@@ -119,5 +123,5 @@ cc.toolcrate.lyceum
 - Passages on the site come only from `app/src/main/resources/quotes.json`, exactly as written there
   (those are verified), with the same attribution line.
 - `docs/assets/site.css`, `site.js` and `_layouts/default.html` are the same in Stagira, Lyceum, Telos,
-  Kairos and Galene; change them in all five. Preview: `cd docs && jekyll build` (or `jekyll serve`), then
+  Kairos and Galene; change them in toolcrate-family and sync. Preview: `cd docs && jekyll build` (or `jekyll serve`), then
   look at the home page in light, dark and at phone width.
