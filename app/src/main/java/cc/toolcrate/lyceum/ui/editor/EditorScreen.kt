@@ -40,6 +40,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
@@ -95,7 +97,7 @@ fun EditorScreen(
             TextField(
                 value = state.body,
                 onValueChange = viewModel::setBody,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp).semantics { contentDescription = "The page" },
                 placeholder = { Text("A few lines are plenty.", color = paper.muted) },
                 textStyle = MaterialTheme.typography.bodyLarge.copy(color = paper.ink),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
@@ -115,7 +117,8 @@ fun EditorScreen(
             OutlinedTextField(
                 value = state.learned,
                 onValueChange = viewModel::setLearned,
-                modifier = Modifier.fillMaxWidth(),
+                // Named for TalkBack, since the hint disappears once something is typed.
+                modifier = Modifier.fillMaxWidth().semantics { contentDescription = "One thing I learned" },
                 singleLine = true,
                 placeholder = { Text("In a line", color = paper.muted) },
                 textStyle = MaterialTheme.typography.bodyLarge,
@@ -211,7 +214,7 @@ private fun TagEditor(
     OutlinedTextField(
         value = input,
         onValueChange = onInput,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Add a tag" },
         singleLine = true,
         placeholder = { Text("Add a tag", color = paper.muted) },
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),

@@ -14,7 +14,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import cc.toolcrate.lyceum.domain.PinRules
@@ -34,7 +38,10 @@ fun PinPad(
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.semantics { contentDescription = "${pin.length} digits entered" },
+            modifier = Modifier.semantics {
+                contentDescription = "${pin.length} digits entered"
+                liveRegion = LiveRegionMode.Polite
+            },
         ) {
             repeat(maxOf(PinRules.MIN_LENGTH, pin.length)) { i ->
                 Box(
@@ -80,12 +87,14 @@ private fun Key(label: String, description: String, enabled: Boolean, onClick: (
         Modifier
             .size(68.dp)
             .border(0.5.dp, paper.hairline, CircleShape)
-            .clickable(enabled = enabled, onClick = onClick)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
     ) {
         Text(
             label,
+            // The key's own description ("Delete", "Enter", a digit) is what is read, not the symbol.
+            modifier = Modifier.clearAndSetSemantics {},
             style = if (label.length == 1) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.labelLarge,
             color = if (enabled) paper.ink else paper.hairline,
         )

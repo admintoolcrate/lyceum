@@ -25,6 +25,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -43,6 +47,7 @@ import java.time.format.TextStyle
 import java.util.Locale
 
 private val MonthTitle = DateTimeFormatter.ofPattern("MMMM yyyy")
+private val DayLabel = DateTimeFormatter.ofPattern("EEEE d MMMM")
 
 /**
  * A month of pages. Written days carry a small dot; there are no counts. Tapping a written day opens
@@ -64,7 +69,8 @@ fun JournalScreen(
         PageColumn {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    state.month.format(MonthTitle), Modifier.weight(1f).clickable { viewModel.thisMonth() },
+                    state.month.format(MonthTitle),
+                    Modifier.weight(1f).clickable(onClickLabel = "Go to this month") { viewModel.thisMonth() }.semantics { heading() },
                     style = MaterialTheme.typography.headlineSmall, color = paper.ink,
                 )
                 IconButton(onClick = { viewModel.shift(-1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, "Previous month") }
@@ -87,6 +93,7 @@ fun JournalScreen(
                             if (day != null) {
                                 DayCell(
                                     day = day,
+                                    label = day.format(DayLabel),
                                     written = day in written,
                                     isToday = day == state.today,
                                     future = day.isAfter(state.today),
@@ -112,14 +119,21 @@ fun JournalScreen(
 }
 
 @Composable
-private fun DayCell(day: LocalDate, written: Boolean, isToday: Boolean, future: Boolean, onClick: () -> Unit) {
+private fun DayCell(day: LocalDate, label: String, written: Boolean, isToday: Boolean, future: Boolean, onClick: () -> Unit) {
     val paper = LyceumTheme.paper
+    // Read as one item: "Tuesday 10 March, today, a page", with "Read" or "Write" as its action.
+    val description = buildList {
+        add(label)
+        if (isToday) add("today")
+        if (written) add("a page")
+    }.joinToString(", ")
     Column(
         Modifier
             .padding(3.dp)
             .fillMaxSize()
             .let { if (isToday) it.border(1.dp, paper.accent, CircleShape) else it }
-            .let { if (future) it else it.clickable(onClick = onClick) },
+            .let { if (future) it else it.clickable(onClickLabel = if (written) "Read" else "Write", onClick = onClick) }
+            .clearAndSetSemantics { contentDescription = description },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {

@@ -1,6 +1,9 @@
 package cc.toolcrate.lyceum.ui.settings
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Modifier
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -63,7 +66,7 @@ fun LockSection(
                 )
             },
             text = {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(Modifier.verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
                         note ?: "4 to 8 digits. If you forget it, Lyceum can't recover it; keep an export somewhere safe.",
                         style = MaterialTheme.typography.bodySmall, color = paper.muted,
