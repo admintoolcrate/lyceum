@@ -64,10 +64,9 @@ class AccessibilityTest : DbTest() {
     fun calendarDaysSayWhetherThereIsAPage() {
         val entries = EntryRepository(db, clock)
         runBlocking { entries.save(Entry(LocalDate.of(2026, 11, 18), "p", "Written")) }
+        val vm = JournalViewModel(entries, clock)
         compose.setContent {
-            LyceumTheme(ThemeMode.Light) {
-                JournalScreen(onOpen = {}, onWrite = {}, onOpenSettings = {}, viewModel = JournalViewModel(entries, clock))
-            }
+            LyceumTheme(ThemeMode.Light) { JournalScreen(onOpen = {}, onWrite = {}, onOpenSettings = {}, viewModel = vm) }
         }
         compose.waitUntil(5_000) {
             compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.ContentDescription, listOf("Wednesday 18 November, a page")))

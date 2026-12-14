@@ -4,6 +4,20 @@ A checklist, in order. Steps marked **(you)** need your accounts or decisions; e
 already set up in this repo. It follows Stagira's `docs/play-store/RELEASE.md`, which was written
 against Google's rules as of October 2026; check anything that may have changed since.
 
+**What's left for you**, in the order below, about two hours in all, most of it waiting on Google:
+
+| Step | What you do | Time |
+|---|---|---|
+| 2 | Run one command: `tools/upload_key.sh ~/keys` | 2 min |
+| 3 | Create the app in Play Console; upload the first bundle from GitHub by hand | 15 min |
+| 4–5 | Fill in App content and the store listing by copying from this folder | 30 min |
+| 7 | Two Android OAuth clients for Drive backup (SHA-1s from step 2 and Play) | 15 min |
+| 8 | Add testers, then try the app on a phone with the checklist | 30 min |
+| 10 | Give Stagira's service account access, add one secret | 10 min |
+
+Already done: the website and privacy policy are published from `main` by GitHub Pages
+(step 6 is only a check).
+
 What's ready in the repo:
 
 - Release signing from `keystore.properties` or CI secrets (`app/build.gradle.kts`).
@@ -22,26 +36,26 @@ add a merchant account.
 
 ## 2. Upload key (you, once; keep it safe)
 
-On your own computer (not in the repo):
+On your own computer, in the repository, with the GitHub CLI signed in (`gh auth login`):
 
 ```sh
-keytool -genkeypair -v -keystore lyceum-upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000
+tools/upload_key.sh ~/keys
 ```
 
-Keep the `.jks` file and its passwords in a password manager. **Never commit them**: `.gitignore`
-already blocks `*.jks` and `keystore.properties`. A separate key from Stagira's is tidier, but
-reusing Stagira's upload key also works.
+It asks for a password, makes `~/keys/lyceum-upload.jks` (outside the repo), sets the four signing
+secrets in the lyceum repository (`UPLOAD_KEYSTORE_BASE64`, `UPLOAD_STORE_PASSWORD`,
+`UPLOAD_KEY_ALIAS`, `UPLOAD_KEY_PASSWORD`) and prints the key's SHA-1 for step 7. Keep the `.jks`
+file and its password in a password manager: losing them means asking Google for a key reset.
+Running it again reuses the key and only resets the secrets. (A separate key from Stagira's is
+tidier, but reusing Stagira's upload key also works.)
 
-Then either:
+Then **Actions → Build → Run workflow**, tick **release**, and run it. The run's
+`lyceum-play-bundle` artifact is the signed `.aab` for step 3. (No tags are needed; a pushed `v*`
+tag would do the same.)
 
-- **Build locally:** copy `keystore.properties.example` to `keystore.properties`, fill it in, and run
-  `./gradlew bundleRelease`. The bundle is `app/build/outputs/bundle/release/app-release.aab`.
-- **Or let GitHub build it.** In the lyceum repo, open **Settings → Secrets and variables → Actions** and add:
-  - `UPLOAD_KEYSTORE_BASE64`: the output of `base64 -w0 lyceum-upload.jks`
-  - `UPLOAD_STORE_PASSWORD`, `UPLOAD_KEY_ALIAS` (`upload`), `UPLOAD_KEY_PASSWORD`
-
-  Then run **Actions → Build → Run workflow** with **release** ticked (or push a tag such as `v1.0`).
-  The run's `lyceum-play-bundle` artifact is the signed `.aab`.
+To build on your own computer instead: copy `keystore.properties.example` to `keystore.properties`,
+fill it in, and run `./gradlew bundleRelease`; the bundle is
+`app/build/outputs/bundle/release/app-release.aab`.
 
 ## 3. Create the app in Play Console (you)
 
@@ -72,17 +86,13 @@ of them.
 
 Copy from [`store-listing.md`](store-listing.md). Graphics are in `graphics/` and `screenshots/`.
 
-## 6. Host the privacy policy (you)
+## 6. Privacy policy (done; check once)
 
-`docs/` is the Lyceum website (lyceum.toolcrate.cc), which also carries the policy:
-
-1. On GitHub, open **Settings → Pages**, set Source to **Deploy from a branch**, choose branch `main`
-   and folder **/docs**, then **Save**. (Merge this branch into `main` first.)
-2. The policy appears at `https://lyceum.toolcrate.cc/privacy/`. GitHub Pages on a
-   private repository needs a paid GitHub plan; otherwise make the repo public, or paste the policy
-   into a Google Sites page.
-3. At the DNS provider for toolcrate.cc, add a `CNAME` record: `lyceum` → `admintoolcrate.github.io`
-   (`docs/CNAME` already names the domain). Once it resolves, tick **Enforce HTTPS** under Pages.
+GitHub Pages already publishes `docs/` from `main`, so the policy is at
+`https://lyceum.toolcrate.cc/privacy/` and the delete-your-data page at
+`https://lyceum.toolcrate.cc/delete-data/`. Open both once in a browser. If the domain doesn't
+answer, the `CNAME` record at the DNS provider for toolcrate.cc is missing: `lyceum` →
+`admintoolcrate.github.io`; once it resolves, tick **Enforce HTTPS** under **Settings → Pages**.
 
 ## 7. Google sign-in for Drive backup (you)
 
@@ -90,7 +100,7 @@ Drive backup only connects once Google knows this app. The steps are in `docs/dr
 the Play build, also:
 
 1. In Play Console, open **Test and release → Setup → App signing** and copy the **SHA-1** of the
-   *App signing key* and of the *Upload key*.
+   *App signing key*. The upload key's SHA-1 is the one `tools/upload_key.sh` printed.
 2. In Google Cloud Console → **Credentials**, add an **Android OAuth client** for each SHA-1 with package
    `cc.toolcrate.lyceum`. Keep the debug one too. The Stagira project can host these, or create a new one.
 3. **OAuth consent screen**: until it is published, only test users you add can connect. That's fine
@@ -114,7 +124,9 @@ Internal testing has no review and reaches up to 100 testers within minutes.
    - [ ] App lock: PIN, wrong-PIN wait, fingerprint/face, relock after 30 s away; no preview in recent apps.
    - [ ] Export to a file, uninstall, reinstall, import: everything is back.
    - [ ] Drive backup (after step 7): Manual backup and restore; wrong passphrase refused; Weekly turns on.
-   - [ ] Dark mode, a large font size, a small phone.
+   - [ ] Dark mode, the largest font size, a small phone, landscape; the lock screen's Enter key is reachable.
+   - [ ] TalkBack: write and save a page; the calendar reads "a page" on written days; unlock with the PIN.
+   - [ ] Swipe Lyceum away mid-page, reopen: the words are back. Import a file that isn't an export: nothing changes.
    - [ ] Midnight: leave the app open across midnight, reopen it, and Today is the new day.
 
 ## 9. Closed testing, then production (you)

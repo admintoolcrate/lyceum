@@ -22,7 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.activity.compose.LocalActivity
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -48,7 +48,7 @@ fun BackupSection(viewModel: BackupViewModel = hiltViewModel()) {
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val message by viewModel.message.collectAsStateWithLifecycle()
     val paper = LyceumTheme.paper
-    val activity = LocalContext.current as Activity
+    val activity = LocalActivity.current ?: return
     val scope = rememberCoroutineScope()
     var asking by remember { mutableStateOf<BackupAction?>(null) }
     var confirmDelete by remember { mutableStateOf(false) }

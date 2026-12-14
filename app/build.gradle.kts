@@ -87,6 +87,12 @@ android {
     // each old version of the database. Debug builds only; release APKs don't carry them.
     sourceSets.getByName("debug").assets.srcDir("$projectDir/schemas")
 
+    lint {
+        // CI prints this when lint fails, since the HTML report isn't always reachable.
+        textReport = true
+        textOutput = file("build/reports/lint-results-debug.txt")
+    }
+
     testOptions {
         unitTests.isIncludeAndroidResources = true
         unitTests.all {

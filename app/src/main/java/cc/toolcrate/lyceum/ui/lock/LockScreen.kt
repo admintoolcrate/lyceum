@@ -26,7 +26,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.activity.compose.LocalActivity
 import androidx.fragment.app.FragmentActivity
 import cc.toolcrate.lyceum.security.AppLock
 import cc.toolcrate.lyceum.security.PinResult
@@ -39,7 +39,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun LockScreen(lock: AppLock, biometric: Boolean) {
     val paper = LyceumTheme.paper
-    val activity = LocalContext.current as? FragmentActivity
+    val activity = LocalActivity.current as? FragmentActivity
     val scope = rememberCoroutineScope()
     var pin by remember { mutableStateOf("") }
     var message by remember { mutableStateOf<String?>(null) }

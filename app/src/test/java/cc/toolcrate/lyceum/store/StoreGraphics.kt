@@ -159,13 +159,15 @@ class StoreGraphics : DbTest() {
     @Test
     fun s3_journal() {
         val (entries, _) = seed()
-        shoot("3-journal") { JournalScreen(onOpen = {}, onWrite = {}, onOpenSettings = {}, viewModel = JournalViewModel(entries, clock)) }
+        val vm = JournalViewModel(entries, clock)
+        shoot("3-journal") { JournalScreen(onOpen = {}, onWrite = {}, onOpenSettings = {}, viewModel = vm) }
     }
 
     @Test
     fun s4_week_dark() {
         val (entries, _) = seed()
-        shoot("4-week-dark", ThemeMode.Dark) { WeekScreen(onOpen = {}, viewModel = WeekViewModel(entries, clock)) }
+        val vm = WeekViewModel(entries, clock)
+        shoot("4-week-dark", ThemeMode.Dark) { WeekScreen(onOpen = {}, viewModel = vm) }
     }
 
     @Test

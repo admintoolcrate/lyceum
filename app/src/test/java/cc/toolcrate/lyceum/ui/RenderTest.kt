@@ -140,15 +140,15 @@ class RenderTest : DbTest() {
     @Test
     fun journalLight() {
         val (entries, _) = seed()
-        shoot("journal-light", ThemeMode.Light) {
-            JournalScreen(onOpen = {}, onWrite = {}, onOpenSettings = {}, viewModel = JournalViewModel(entries, clock))
-        }
+        val vm = JournalViewModel(entries, clock)
+        shoot("journal-light", ThemeMode.Light) { JournalScreen(onOpen = {}, onWrite = {}, onOpenSettings = {}, viewModel = vm) }
     }
 
     @Test
     fun weekDark() {
         val (entries, _) = seed()
-        shoot("week-dark", ThemeMode.Dark) { WeekScreen(onOpen = {}, viewModel = WeekViewModel(entries, clock)) }
+        val vm = WeekViewModel(entries, clock)
+        shoot("week-dark", ThemeMode.Dark) { WeekScreen(onOpen = {}, viewModel = vm) }
         compose.onNodeWithText("What you learned").assertExists()
     }
 
@@ -170,7 +170,8 @@ class RenderTest : DbTest() {
     @Test
     fun promptsLight() {
         val (_, prompts) = seed()
-        shoot("prompts-light", ThemeMode.Light) { PromptsScreen(onBack = {}, viewModel = PromptsViewModel(prompts)) }
+        val vm = PromptsViewModel(prompts)
+        shoot("prompts-light", ThemeMode.Light) { PromptsScreen(onBack = {}, viewModel = vm) }
     }
 
     @Test
