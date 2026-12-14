@@ -121,7 +121,7 @@ class RenderTest : DbTest() {
     @Test
     fun todayLight() {
         val (entries, prompts) = seed()
-        val vm = EditorViewModel(SavedStateHandle(), entries, prompts, PendingGoal(), TodayWidgets(ApplicationProvider.getApplicationContext()), clock)
+        val vm = EditorViewModel(SavedStateHandle(), entries, prompts, PendingGoal(), TodayWidgets(ApplicationProvider.getApplicationContext()), cc.toolcrate.lyceum.data.drafts.DraftStore(java.nio.file.Files.createTempDirectory("drafts").toFile()), clock)
         pumpUntil { vm.state.value.loaded }
         shoot("today-light", ThemeMode.Light) { EditorScreen(onBack = null, onOpenSettings = {}, viewModel = vm) }
         compose.onNodeWithText("Lyceum").assertExists()
@@ -132,7 +132,7 @@ class RenderTest : DbTest() {
     @Test
     fun todayDark() {
         val (entries, prompts) = seed()
-        val vm = EditorViewModel(SavedStateHandle(), entries, prompts, PendingGoal(), TodayWidgets(ApplicationProvider.getApplicationContext()), clock)
+        val vm = EditorViewModel(SavedStateHandle(), entries, prompts, PendingGoal(), TodayWidgets(ApplicationProvider.getApplicationContext()), cc.toolcrate.lyceum.data.drafts.DraftStore(java.nio.file.Files.createTempDirectory("drafts").toFile()), clock)
         pumpUntil { vm.state.value.loaded }
         shoot("today-dark", ThemeMode.Dark) { EditorScreen(onBack = null, onOpenSettings = {}, viewModel = vm) }
     }

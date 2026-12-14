@@ -34,7 +34,9 @@ while locked.
 ## State
 
 MVVM: each screen collects a `StateFlow<UiState>` from its `@HiltViewModel`; events go up as
-lambdas. The editor keeps its draft in `SavedStateHandle`, so it survives process death. Settings
+lambdas. The editor keeps its draft in `SavedStateHandle` (process death) and, a moment after
+typing pauses, in `data/drafts/DraftStore` on disk (the app closed, a crash, a restart). The Today tab
+keeps a page begun before midnight on its own day until it is saved or left (`ui/nav/LyceumApp.kt`). Settings
 are a `Flow<Settings>` from `SettingsStore`.
 
 ## Rules that shape the code
@@ -52,4 +54,4 @@ security, reminder scheduling, the Stagira contract, the editor draft, and `Rend
 draws real screens in light and dark to `app/build/screens/`. `StoreGraphics` draws the Play
 screenshots when run with `-Pstore=true`.
 
-_Last checked against the code: 9 December 2026._
+_Last checked against the code: 14 December 2026._

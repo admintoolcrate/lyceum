@@ -108,6 +108,7 @@ Internal testing has no review and reaches up to 100 testers within minutes.
 3. Things to check on real phones (they can't be checked in CI):
    - [ ] Write, save, see the quote; edit a past day; delete and undo.
    - [ ] Leave a page half-written, switch apps for a while, come back: the draft is still there.
+   - [ ] Leave a page half-written, swipe Lyceum away in recent apps, open it again: the words are still there.
    - [ ] Evening reminder: set it a few minutes ahead and see it arrive; write a page, and the next day's
          stays quiet once written; restart the phone and it still comes.
    - [ ] App lock: PIN, wrong-PIN wait, fingerprint/face, relock after 30 s away; no preview in recent apps.

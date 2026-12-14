@@ -17,6 +17,12 @@ optional sealed Drive backup.
 The schema is exported to `app/schemas/` and committed. Every schema change bumps the version and
 adds a real `Migration` with a test in `MigrationTest`. Never `fallbackToDestructiveMigration`.
 
+## Drafts (`data/drafts/DraftStore.kt`)
+
+An unsaved page, one JSON file per day in the app's no-backup folder (`noBackupFilesDir/drafts/<date>.json`,
+written whole through a temporary file): `body`, `learned`, `mood` (1–5), `tags`, `goalId`, `goalTitle`.
+Saving the page or choosing "Leave" deletes it. Drafts are never exported or backed up.
+
 ## Settings (`data/settings/SettingsStore.kt`, DataStore Preferences)
 
 `theme`, `cover_at_start`, `widget_transparency`, `reminder_on`, `reminder_minute` (minutes after
@@ -60,4 +66,4 @@ ever deleted.
 Only a salted PBKDF2-SHA256 hash: `v1:iterations:salt:hash` (Base64), 120,000 iterations, compared
 in constant time. Back-off rule in `domain/PinRules.kt`.
 
-_Last checked against the code: 9 December 2026._
+_Last checked against the code: 14 December 2026._

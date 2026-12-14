@@ -157,7 +157,7 @@ fun EditorScreen(
             onDismissRequest = { confirmLeave = false },
             title = { Text("Leave without saving?") },
             text = { Text("Your changes to this page haven't been saved.") },
-            confirmButton = { TextButton(onClick = { confirmLeave = false; onBack() }) { Text("Leave") } },
+            confirmButton = { TextButton(onClick = { confirmLeave = false; viewModel.discard(); onBack() }) { Text("Leave") } },
             dismissButton = { TextButton(onClick = { confirmLeave = false }) { Text("Keep writing") } },
             containerColor = paper.card,
         )
