@@ -70,7 +70,7 @@ In the family's section order:
 | Privacy | App lock (PIN) | off |
 | | Change PIN | |
 | | Fingerprint or face | off |
-| | Lock after: Immediately · 1 minute · 5 minutes | 1 minute |
+| | Lock after: Immediately · 1 minute · 5 minutes (a trip Lyceum starts itself, such as the file picker, Google sign-in or Stagira, doesn't lock if it begins within 30 s and lasts under 10 minutes) | 1 minute |
 | | Hide in recent apps (always on while the lock is on) | off |
 | | Hide the widget while locked (it then says only "Locked") | off |
 | Your data | Export to a file (JSON) | |
