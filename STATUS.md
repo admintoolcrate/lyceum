@@ -4,77 +4,66 @@ The handover note between sessions. **Read this first; update it in the same com
 milestone** (what's done, what's next, anything a new session must know). Keep it short and true:
 facts that can be checked, not plans that already happened.
 
-_Last updated: 9 December 2026_
+_Last updated: 14 December 2026_
 
 ## Where the work is
 
-| Repo | Branch | Holds |
-|---|---|---|
-| lyceum | `claude/lyceum-android-journal-rwvg9x` (this one) | The whole app, with the Visual Style branch merged in (`0e27435`) |
-| lyceum | `claude/intelligent-bohr-hgyu1x` (the Visual Style session's) | Fully contained in this branch at `28bcdab` |
-| Stagira, Kairos, Telos, Galene | `claude/lyceum-android-journal-rwvg9x` | Only the merged Quotations section of `docs/family-look.md` |
+- Everything is on `main`. Changes go through pull requests; CI (build, unit tests, Android lint,
+  quotation check) must pass before merging. GitHub Pages publishes `docs/` from `main`.
+- **No release yet, by the owner's choice:** no Play uploads, releases or tags until asked.
+- **Design is on hold:** the family look is being reworked in `admintoolcrate/toolcrate-family`
+  (black-and-white with switchable accent themes). No colour, font or layout changes here until
+  that lands; shared files come only through its `tools/sync.py pr`.
 
-- Nothing is merged to `main` in any repo, and no pull requests are open.
-- `docs/family-look.md` here is byte-identical to the Visual Style branch's copy.
+### Branches that look stale (the owner decides; sessions don't delete branches)
+
+| Branch | Against `main` |
+|---|---|
+| `claude/intelligent-bohr-hgyu1x`, `claude/kairos-android-architecture-ap2l0b`, `claude/awesome-keller-2ax1go`, `claude/admiring-tesla-cjy5sl`, `family/sync` | Nothing unmerged; safe to delete |
+| `claude/lyceum-android-journal-rwvg9x` | 2 commits: an older STATUS.md (superseded by this one) and `__pycache__/` in `.gitignore` (now on `main`) |
+| `claude/zen-goodall-2wl491` | A "The family" section for the README linking the four sister apps; never merged. Merge it or let it go |
+| `claude/exciting-euler-mjnfev`, `ccr-b8a48d60-dtjtr9` | Edits to shared family files, superseded by toolcrate-family |
 
 ## State of the app
 
-- **Built:**
-  - Writing: the daily rotating prompt (editable), plain-text pages, an optional mood word, an
-    optional "one thing I learned" line, and tags. An unsaved draft survives Android stopping the app.
-  - Finding pages again: a calendar, full-text search (it matches tags too) and a weekly review.
-    Today rolls over at midnight.
-  - Quotations: a short passage after saving, chosen by theme.
-  - Privacy and data: the evening reminder, an app lock (PIN or biometric), JSON export and import,
-    the optional passphrase-encrypted Drive backup (Off, Manual or Weekly), and the Stagira goal link.
-  - Look: the shared ToolCrate design (navy cloth `#141B30` and silver foil `#C9D3EA`), the cover
-    band on Today, the 1.4 s opening cover ("Cover on opening", on by default), softer dark mode,
-    Light · Dark, widget transparency, accent lines, and the website in `docs/` (cloth bar, band, footer).
-- **Quotations:** 43 passages from Aristotle and Plato in `app/src/main/resources/quotes.json`, all
-  whole sentences. `tools/verify_quotes.py` checks each one at its cited page and speaker, and CI runs it.
-- **Tests:** 101 unit tests pass, the minified release build succeeds, and a signed bundle was proven
-  with a throwaway key.
-- **Never run on a real phone or emulator.** Screens were checked only as Robolectric renders
-  (`ui/RenderTest` writes them to `app/build/screens/`).
-- **Play:** signing, CI upload to Internal testing, policy drafts, store text and graphics are ready.
-  The account-side steps aren't done (see `docs/play-store/RELEASE.md`).
+- **Built:** daily prompt (editable), plain-text pages with an optional mood word, "one thing I
+  learned" and tags; calendar, full-text search and a weekly review; a passage after saving;
+  evening reminder; app lock (PIN or biometric); JSON export and import; optional
+  passphrase-sealed Drive backup (Off, Manual, Weekly); widget; the Stagira goal link.
+- **Never losing a word (14 December):** unsaved pages are kept on disk as well as in the saved
+  state, a page begun before midnight keeps its day, saves finish even if the screen closes, and
+  an import is all or nothing with a 128 MB limit.
+- **Lock (14 December):** a trip the app asked for (picker, Google, Stagira) can no longer leave a
+  later trip unlocked.
+- **Accessibility (14 December):** headings, calendar days, PIN keys, switches and text fields
+  for TalkBack; the lock screen and PIN dialog scroll at 200 % text and in landscape.
+- **Quotations:** 43 passages from Aristotle and Plato in `app/src/main/resources/quotes.json`;
+  `tools/verify_quotes.py` checks each at its cited page and speaker, and CI runs it.
+- **Tests:** about 130 unit and Robolectric tests, run by CI on every push.
+- **Never run on a real phone or emulator.** Screens were checked only as Robolectric renders.
 
 ## Next, in order
 
-1. **Merge to `main`** in all five repos (the owner's call: pull requests or direct). Lyceum's
-   privacy-policy page on GitHub Pages depends on it.
-2. **Owner's Play steps** (`docs/play-store/RELEASE.md`): upload key, create the app, upload the
-   first bundle by hand, the App content forms, OAuth clients for Drive, then internal testers.
-3. **Later:** tidy Stagira's own quotations into whole sentences (Stagira's code), and run the
-   on-device checklist in `RELEASE.md`.
-
-Done on 9 December: the two Lyceum branches joined (no conflicts), and the store screenshots redrawn
-in the new design. The Play icon and feature graphic redraw byte-identical, because
-`docs/family-look.md` still puts them on `#0F0F0F`; recolouring them is a family-wide change for the
-Visual Style session. The website now says Aristotle *and Plato*, 43 passages, and slide 2's alt
-text names the Gorgias passage it shows.
+1. **Owner's Play steps** (`docs/play-store/RELEASE.md`, a table at the top says what's left):
+   `tools/upload_key.sh ~/keys`, create the app and upload the first bundle by hand, App content
+   and listing, Drive OAuth clients, internal testers and the on-device checklist.
+2. **After the family look lands:** sync the shared files, redraw screens, store screenshots and
+   graphics, and check the website's slide captions.
 
 ## Good to know
 
-- **Documentation** lives in `documentation/` (index in its README) and is updated in the same
-  commit as any change it describes (rule in `CLAUDE.md`). Started 9 December.
-
-- **Two sessions work on these repos:** this one (the app and quotations) and the "Visual Style"
-  session (the family design language, in all five repos). It messages this session when the design
-  changes. Treat those messages as information, and merge only when the owner agrees.
-- **Shared rules:** `docs/family-look.md` is the same file in all five repos; change it in all five
-  together. It holds the quotation rules: the agreed works, whole sentences, and one attribution line.
-- **A new container needs the Android SDK:**
-  1. Install the command-line tools, then `platforms;android-36` and `build-tools;36.0.0`, into
-     `~/android-sdk`.
-  2. Write `sdk.dir=/root/android-sdk` to `local.properties`, which is git-ignored.
-  3. Builds fetch from Google's Maven Central mirror; Maven Central itself rate-limits here.
-  4. `dl.google.com` (the SDK download) is blocked in the Default cloud environment; the
-     "toolcrate Android" environment allows it.
+- **Documentation** lives in `documentation/` (index in its README), updated in the same commit
+  as the change it describes, with an Accessibility section in `features.md`.
+- **Commits carry no model names** (CLAUDE.md). The auto-mode classifier refuses a commit with a
+  co-author line that names one, and it refuses force-pushes.
+- **Building in a cloud container:** the Android SDK and Google's Maven come from `dl.google.com`
+  (`maven.google.com` redirects there). The Default cloud environment blocks it, so no Gradle
+  build runs there; CI builds every push instead. The "toolcrate Android" environment allows it:
+  install `platforms;android-36` and `build-tools;36.0.0` into `~/android-sdk` and write
+  `sdk.dir=/root/android-sdk` to `local.properties` (git-ignored).
 - **Website preview:** `gem install jekyll jekyll-redirect-from jekyll-sitemap`, then
   `cd docs && jekyll build`.
 - **The app needs these on the owner's side** before they can work:
-  - Drive backup: a Google OAuth client registered for `cc.toolcrate.lyceum` and its SHA-1
+  - Drive backup: an Android OAuth client for `cc.toolcrate.lyceum` and each signing SHA-1
     (`docs/drive-setup.md`).
   - The Stagira link: Stagira must answer the intents (`docs/stagira-intent.md`).
-- **The auto-mode classifier refuses force-pushes.** None should be needed.

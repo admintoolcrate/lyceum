@@ -38,8 +38,8 @@ python3 tools/family_graphics.py Lyceum "THE DAILY JOURNAL" "One quiet page a da
 
 ## CI (`.github/workflows/build.yml`)
 
-Every push: verify the quotations, run the unit tests, build the debug APK, and upload the APK
-and the renders as artifacts. A release run ("Run workflow" with *release* ticked, or a pushed
+Every push: verify the quotations, run the unit tests, build the debug APK, run Android lint
+(`lintDebug`, which fails on errors), and upload the APK, the renders and the lint report as artifacts. A release run ("Run workflow" with *release* ticked, or a pushed
 `v*` tag) also builds the signed bundle and uploads it to Play's Internal testing track, if the
 upload key and Play credentials are in the repository secrets. versionCode is 1000 + the run
 number.
@@ -47,8 +47,9 @@ number.
 ## Release
 
 Signing comes from `keystore.properties` locally or `RELEASE_*` variables in CI (see
-`keystore.properties.example`). The full path to Google Play, including the owner's console steps,
+`keystore.properties.example`). `tools/upload_key.sh <folder>` makes the upload key outside the repository
+and sets the four `UPLOAD_*` signing secrets with the GitHub CLI, in one step for the owner. The full path to Google Play, including the owner's console steps,
 is `docs/play-store/RELEASE.md`. `app/debug.keystore` is committed on purpose (debug only), so the
 Drive OAuth client sees a stable SHA-1 (`docs/drive-setup.md`).
 
-_Last checked: 9 December 2026._
+_Last checked: 14 December 2026._

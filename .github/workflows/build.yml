@@ -1,6 +1,6 @@
 name: Build
 
-# Every push: quotations checked against the source, unit tests, and a debug APK to download.
+# Every push: quotations checked against the source, unit tests, Android lint, and a debug APK to download.
 # Release runs ("Run workflow" with "release" ticked, or a pushed tag like v1.0) also build the
 # signed Play bundle and, once the Play service account is set up, send it to Internal testing.
 # See docs/play-store/RELEASE.md.
@@ -35,8 +35,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
       - name: Verify Aristotle quotations against the source text
         run: python3 tools/verify_quotes.py
-      - name: Unit tests and debug APK
-        run: ./gradlew testDebugUnitTest assembleDebug
+      - name: Unit tests, debug APK and lint
+        run: ./gradlew testDebugUnitTest assembleDebug lintDebug
       - uses: actions/upload-artifact@v5
         with:
           name: lyceum-debug
@@ -46,6 +46,11 @@ jobs:
         with:
           name: lyceum-screens
           path: app/build/screens/
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: lyceum-lint
+          path: app/build/reports/lint-results-debug.*
 
   # The signed bundle for Google Play, once the upload key is added as repository secrets.
   play-bundle:
