@@ -35,6 +35,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import cc.toolcrate.lyceum.ui.theme.LyceumTheme
@@ -54,7 +56,7 @@ fun LyceumTopBar(
     val paper = LyceumTheme.paper
     Column {
         TopAppBar(
-            title = { Text(title, style = ScreenTitle, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            title = { Text(title, Modifier.semantics { heading() }, style = ScreenTitle, maxLines = 1, overflow = TextOverflow.Ellipsis) },
             navigationIcon = {
                 if (onBack != null) {
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
@@ -100,7 +102,7 @@ fun SectionLabel(text: String, modifier: Modifier = Modifier) {
     Column(modifier) {
         AccentRule(Modifier.width(20.dp), strong = true)
         Spacer(Modifier.height(8.dp))
-        Text(text, style = MaterialTheme.typography.titleSmall, color = LyceumTheme.paper.ink)
+        Text(text, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall, color = LyceumTheme.paper.ink)
     }
 }
 

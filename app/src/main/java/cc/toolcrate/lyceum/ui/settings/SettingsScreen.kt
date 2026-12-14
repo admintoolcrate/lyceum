@@ -1,6 +1,8 @@
 package cc.toolcrate.lyceum.ui.settings
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -172,12 +174,19 @@ fun <T> ChoiceLine(title: String, options: List<T>, selected: T, label: (T) -> S
 }
 
 @Composable
-fun SettingRow(title: String, detail: String? = null, onClick: (() -> Unit)? = null, trailing: @Composable (() -> Unit)? = null) {
+fun SettingRow(
+    title: String,
+    detail: String? = null,
+    onClick: (() -> Unit)? = null,
+    rowModifier: Modifier = Modifier,
+    trailing: @Composable (() -> Unit)? = null,
+) {
     val paper = LyceumTheme.paper
     Row(
         Modifier
             .fillMaxWidth()
             .let { if (onClick != null) it.clickable(onClick = onClick) else it }
+            .then(rowModifier)
             .padding(vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -192,9 +201,13 @@ fun SettingRow(title: String, detail: String? = null, onClick: (() -> Unit)? = n
 @Composable
 fun SettingSwitch(title: String, detail: String?, checked: Boolean, onChange: (Boolean) -> Unit, enabled: Boolean = true) {
     val paper = LyceumTheme.paper
-    SettingRow(title, detail, onClick = if (enabled) ({ onChange(!checked) }) else null) {
+    // One control for TalkBack: the whole row is the switch, read with its title and detail.
+    SettingRow(
+        title, detail,
+        rowModifier = Modifier.toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onChange),
+    ) {
         Switch(
-            checked = checked, onCheckedChange = onChange, enabled = enabled,
+            checked = checked, onCheckedChange = null, enabled = enabled,
             colors = SwitchDefaults.colors(checkedTrackColor = paper.accent, checkedThumbColor = paper.page),
         )
     }

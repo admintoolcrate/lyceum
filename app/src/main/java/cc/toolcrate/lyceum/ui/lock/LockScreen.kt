@@ -2,7 +2,15 @@ package cc.toolcrate.lyceum.ui.lock
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
@@ -50,8 +58,10 @@ fun LockScreen(lock: AppLock, biometric: Boolean) {
     }
     val waiting = now < waitUntil
 
+    // Centred when it fits; scrolls when it doesn't (large text, landscape), so Enter is always reachable.
+    BoxWithConstraints(Modifier.fillMaxSize().background(paper.page).safeDrawingPadding()) {
     Column(
-        Modifier.fillMaxSize().background(paper.page).safeDrawingPadding(),
+        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
@@ -64,6 +74,8 @@ fun LockScreen(lock: AppLock, biometric: Boolean) {
                 else -> "Enter your PIN"
             },
             style = MaterialTheme.typography.bodyMedium, color = paper.muted,
+            // A wrong PIN is announced; the countdown itself is not read out every second.
+            modifier = if (waiting) Modifier else Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
         Gap(32)
         PinPad(
@@ -85,5 +97,6 @@ fun LockScreen(lock: AppLock, biometric: Boolean) {
                 { TextButton(onClick = { lock.promptBiometric(activity) {} }) { Text("Use fingerprint or face", color = paper.accent) } }
             } else null,
         )
+    }
     }
 }

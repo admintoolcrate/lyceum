@@ -113,4 +113,15 @@ Stagira. The contract is `docs/stagira-intent.md`. Stagira can also open a new L
 Streaks, day counts, badges, scores, charts of mood, ads, accounts, analytics, crash reporting,
 social features, AI analysis. See `CLAUDE.md`.
 
+## Accessibility
+
+- Screen titles and section names are headings, so TalkBack can jump between them.
+- Calendar days are read as one item ("Wednesday 18 November, a page"), with "Read" or "Write" as
+  the action. The PIN keys read as "Delete", "Enter" and the digits; the number of digits entered
+  and a wrong PIN are announced.
+- A setting with a switch is one control, read with its title and detail.
+- The page, "One thing I learned" and the tag field keep their names after the hint disappears.
+- The lock screen and the PIN dialog scroll when large text or landscape doesn't fit, so Enter
+  is always reachable (`ui/AccessibilityTest`).
+
 _Last checked against the code: 14 December 2026._
