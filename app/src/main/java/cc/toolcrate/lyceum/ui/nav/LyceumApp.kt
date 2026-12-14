@@ -32,6 +32,10 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import cc.toolcrate.lyceum.ui.components.Hairline
 import cc.toolcrate.lyceum.ui.editor.EditorScreen
+import cc.toolcrate.lyceum.ui.editor.EditorViewModel
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import cc.toolcrate.lyceum.ui.entry.EntryScreen
 import cc.toolcrate.lyceum.ui.journal.JournalScreen
 import cc.toolcrate.lyceum.ui.search.SearchScreen
@@ -105,9 +109,16 @@ fun LyceumApp(
     ) { padding ->
         NavHost(nav, startDestination = Tab.Today.route, modifier = Modifier.padding(padding)) {
             composable(Tab.Today.route) {
+                // A page still being written when midnight passes stays on its own day until it is
+                // saved or let go; only then does Today turn to the new day.
+                var pageDay by rememberSaveable { mutableStateOf(day) }
+                val editor: EditorViewModel = hiltViewModel(key = "today-$pageDay")
+                val page by editor.state.collectAsStateWithLifecycle()
+                val settled = page.loaded && !page.dirty && !page.saving && page.quote == null
+                LaunchedEffect(day, settled) { if (pageDay != day && settled) pageDay = day }
                 EditorScreen(
                     onBack = null, onOpenSettings = { nav.navigate(Routes.SETTINGS) }, goalSlot = goalSlot,
-                    viewModel = hiltViewModel(key = "today-$day"),
+                    viewModel = editor,
                 )
             }
             composable(Tab.Journal.route) {

@@ -20,22 +20,34 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
+import cc.toolcrate.lyceum.data.drafts.DraftStore
+import cc.toolcrate.lyceum.domain.Entry
+import kotlinx.coroutines.runBlocking
+import java.nio.file.Files
+import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneOffset
 
-/** A half-written page survives Android stopping the app in the background. */
+/**
+ * A half-written page survives Android stopping the app in the background, the app being closed
+ * (the draft on disk), and midnight.
+ */
 @RunWith(RobolectricTestRunner::class)
 class EditorDraftTest : DbTest() {
     private val clock = TestClock(Instant.parse("2026-11-19T20:00:00Z"), ZoneOffset.UTC)
 
-    private fun editor(saved: SavedStateHandle) =
-        EditorViewModel(saved, EntryRepository(db, clock), PromptRepository(db), PendingGoal(), TodayWidgets(ApplicationProvider.getApplicationContext()), clock)
+    private val drafts = DraftStore(Files.createTempDirectory("drafts").toFile())
+
+    private fun editor(saved: SavedStateHandle, at: TestClock = clock) =
+        EditorViewModel(saved, EntryRepository(db, at), PromptRepository(db), PendingGoal(), TodayWidgets(ApplicationProvider.getApplicationContext()), drafts, at)
 
     private fun settle(until: () -> Boolean) {
         val deadline = System.currentTimeMillis() + 5_000
         while (!until()) {
             check(System.currentTimeMillis() < deadline) { "timed out" }
-            shadowOf(Looper.getMainLooper()).idle()
+            // Moves the main looper's clock too, so the short pause before a draft is written passes.
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
             Thread.sleep(10)
         }
         shadowOf(Looper.getMainLooper()).idle()
@@ -77,5 +89,80 @@ class EditorDraftTest : DbTest() {
         settle { saved.get<String>("draft_body") == null }
         assertNull(saved.get<String>("draft_body"))
         assertFalse(vm.state.value.dirty)
+    }
+
+    @Test
+    fun aDraftOnDiskComesBackAfterTheAppWasClosed() {
+        val first = editor(SavedStateHandle())
+        settle { first.state.value.loaded }
+        first.setBody("Written on the bus")
+        first.toggleMood(Mood.Good)
+        first.addTag("travel")
+        settle { runBlocking { drafts.get(LocalDate.of(2026, 11, 19)) }?.body == "Written on the bus" }
+
+        // Swiped away: nothing of the saved state is left, only what is on disk.
+        val second = editor(SavedStateHandle())
+        settle { second.state.value.loaded }
+        val s = second.state.value
+        assertEquals("Written on the bus", s.body)
+        assertEquals(Mood.Good, s.mood)
+        assertEquals(listOf("travel"), s.tags)
+        assertTrue(s.dirty)
+    }
+
+    @Test
+    fun savingRemovesTheDraftOnDisk() {
+        val vm = editor(SavedStateHandle())
+        settle { vm.state.value.loaded }
+        vm.setBody("Kept")
+        settle { runBlocking { drafts.get(LocalDate.of(2026, 11, 19)) } != null }
+        vm.save()
+        settle { vm.state.value.quote != null }
+        settle { runBlocking { drafts.get(LocalDate.of(2026, 11, 19)) } == null }
+
+        val again = editor(SavedStateHandle())
+        settle { again.state.value.loaded }
+        assertEquals("Kept", again.state.value.body)
+        assertFalse(again.state.value.dirty)
+    }
+
+    @Test
+    fun leavingWithoutSavingLetsTheDraftGo() {
+        val vm = editor(SavedStateHandle(mapOf("date" to "2026-11-10")))
+        settle { vm.state.value.loaded }
+        vm.setBody("Not this after all")
+        settle { runBlocking { drafts.get(LocalDate.of(2026, 11, 10)) } != null }
+        vm.discard()
+        settle { runBlocking { drafts.get(LocalDate.of(2026, 11, 10)) } == null }
+        assertFalse(vm.state.value.dirty)
+    }
+
+    @Test
+    fun aDraftThatOnlyRepeatsTheSavedPageIsDropped() {
+        val day = LocalDate.of(2026, 11, 18)
+        runBlocking {
+            EntryRepository(db, clock).save(Entry(day, "Prompt", "Already saved", Mood.Even, null, listOf("home")))
+            drafts.put(day, cc.toolcrate.lyceum.data.drafts.Draft("Already saved\n", "", Mood.Even, listOf("home")))
+        }
+        val vm = editor(SavedStateHandle(mapOf("date" to day.toString())))
+        settle { vm.state.value.loaded }
+        assertFalse(vm.state.value.dirty)
+        settle { runBlocking { drafts.get(day) } == null }
+    }
+
+    @Test
+    fun aPageBegunBeforeMidnightKeepsItsDay() {
+        val saved = SavedStateHandle()
+        val evening = editor(saved)
+        settle { evening.state.value.loaded }
+        evening.setBody("Late thoughts")
+        settle { saved.get<String>("draft_body") != null }
+
+        // Android recreates the app after midnight.
+        val after = TestClock(Instant.parse("2026-11-20T00:30:00Z"), ZoneOffset.UTC)
+        val vm = editor(SavedStateHandle(saved.keys().associateWith { saved.get<Any>(it) }), after)
+        settle { vm.state.value.loaded }
+        assertEquals(LocalDate.of(2026, 11, 19), vm.state.value.date)
+        assertEquals("Late thoughts", vm.state.value.body)
     }
 }

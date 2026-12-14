@@ -25,7 +25,9 @@ What a person sees, screen by screen. Defaults are the values a fresh install st
 - *Tags · optional*: typed tags plus the ones used before. Tags are trimmed, lose a leading `#`, and
   are matched ignoring case (`domain/Tags.kt`).
 - *Goal* (only when Stagira is installed and the link is on): link the page to a Stagira goal.
-- Saving shows a short passage (see Quotations). An unsaved draft survives Android stopping the app.
+- Saving shows a short passage (see Quotations). An unsaved page is never lost: it survives Android stopping the app, the app being swiped away or
+  crashing, and the phone restarting, and comes back the next time that day is opened. A page still
+  being written at midnight stays on its own day until it is saved or left. "Leave" without saving lets it go.
   Today rolls over to the new day after midnight, checked whenever the app comes back.
 
 ### Journal
@@ -111,4 +113,4 @@ Stagira. The contract is `docs/stagira-intent.md`. Stagira can also open a new L
 Streaks, day counts, badges, scores, charts of mood, ads, accounts, analytics, crash reporting,
 social features, AI analysis. See `CLAUDE.md`.
 
-_Last checked against the code: 9 December 2026._
+_Last checked against the code: 14 December 2026._
