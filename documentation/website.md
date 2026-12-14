@@ -7,13 +7,13 @@ branch → `main`, `/docs`; domain in `docs/CNAME`). It is live only once the wo
 
 | URL | Source | Holds |
 |---|---|---|
-| `/` | `index.html` | Hero with the phone slideshow, How it works, a passage (cloth band), What it does, Privacy, Questions, The family |
+| `/` | `index.html` | Hero with the phone slideshow, How it works, a passage (a plain section with a passage line), What it does, Privacy, Questions, The family |
 | `/support/` | `support.html` | Optional donation (Ko-fi), other ways to help, a passage |
 | `/privacy/` | `play-store/privacy-policy.md` | The privacy policy Play links to |
 | `/delete-data/` | `delete-data.md` | How to delete your data, for Play's data-deletion requirement |
 | `/404.html` | `404.html` | Not found |
 
-Every page uses `_layouts/default.html` (cloth bar, footer, theme toggle). `sitemap.xml` comes from
+Every page uses `_layouts/default.html` (the 64 px header bar with a hairline under it, footer, theme toggle). `sitemap.xml` comes from
 `jekyll-sitemap`; `jekyll-redirect-from` is available for moved pages.
 
 Excluded from the build (`exclude` in `_config.yml`): the Play drafting notes
@@ -23,13 +23,13 @@ Excluded from the build (`exclude` in `_config.yml`): the Play drafting notes
 ## Config (`docs/_config.yml`)
 
 `title`, `tagline`, `url`, `description`, `repo`, `footer_blurb`, `og_alt`, `credits` (quotation
-sources), `kofi`, `cloth` and `foil` (the app's only colours on the site), `theme_key` (remembers
+sources), `kofi`, `cloth` and `foil` (kept, but no longer used: the sites are black and white), `theme_key` (remembers
 light or dark), and `family` (name, URL, mark and one line for each ToolCrate app).
 
 ## Shared with the family
 
 `assets/site.css`, `assets/site.js` and `_layouts/default.html` are identical in Stagira, Lyceum,
-Telos, Kairos and Galene: change them in all five. The look and voice are `docs/family-look.md`.
+Telos, Kairos and Galene: they come from `admintoolcrate/toolcrate-family`, never edited here. The look and voice are `docs/family-look.md`.
 
 ## The phone slideshow
 
@@ -59,4 +59,4 @@ cd docs && jekyll serve
 
 Look at the home page in light, dark and at phone width (390 px), and check the console is clean.
 
-_Last checked against the site: 9 December 2026._
+_Last checked against the site: 14 December 2026._

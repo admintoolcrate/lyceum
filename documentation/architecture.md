@@ -18,8 +18,8 @@ compile SDK 36, JVM 17. Versions live only in `gradle/libs.versions.toml`. One m
 | `backup` | `JournalCodec` (JSON), `JournalPorter` (export/import), `Envelope` (encryption), `KeyVault`, `DriveBackup` and `BackupWorker`; `backup/drive` is the only network code |
 | `stagira` | The intent contract with Stagira and the goal slot on Today |
 | `widget` | `TodayWidget` (home-screen widget) |
-| `ui/theme` | Palette (`PaperLight`, `PaperDark`), type (EB Garamond, Inter), `LyceumTheme.paper` tokens |
-| `ui/components` | Shared pieces: cover, band, accent lines, entry card, chips |
+| `ui/theme` | Palette (`paper(dark, accent)`, the five `Accent` themes), type (Geist, Geist Mono), shapes, `LyceumTheme.paper` tokens |
+| `ui/components` | Shared pieces: the header row (`AppHeader`) and cover, passage line, progress bar, entry card, chips |
 | `ui/<screen>` | `editor`, `entry`, `journal`, `search`, `week`, `settings`, `prompts`, `lock`, `nav` |
 | `di` | `AppModule`: database, DAOs, DataStore, WorkManager, `Clock` |
 

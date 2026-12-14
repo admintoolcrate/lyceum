@@ -19,6 +19,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import cc.toolcrate.lyceum.domain.Entry
 import cc.toolcrate.lyceum.ui.theme.LyceumTheme
+import cc.toolcrate.lyceum.ui.theme.Meta
 import java.time.LocalDate
 
 /** A page in a list: its date, mood word, a few lines and its tags. */
@@ -33,8 +34,8 @@ fun EntryCard(
     val paper = LyceumTheme.paper
     Column(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 14.dp)) {
         Row(verticalAlignment = Alignment.Bottom) {
-            Text(dateLabel, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, color = paper.ink)
-            entry.mood?.let { Text(it.label, style = MaterialTheme.typography.labelMedium, color = paper.muted) }
+            Text(dateLabel, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = paper.ink)
+            entry.mood?.let { Text(it.label.lowercase(), style = Meta, color = paper.muted) }
         }
         if (preview.isNotBlank()) {
             Text(preview, style = MaterialTheme.typography.bodyMedium, color = paper.ink, maxLines = 3, overflow = TextOverflow.Ellipsis)
@@ -43,7 +44,7 @@ fun EntryCard(
             Text("Learned: $it", style = MaterialTheme.typography.bodySmall, color = paper.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (entry.tags.isNotEmpty()) {
-            Text(entry.tags.joinToString("  ·  "), style = MaterialTheme.typography.labelSmall, color = paper.accent)
+            Text(entry.tags.joinToString(" · "), style = Meta, color = paper.muted)
         }
     }
 }

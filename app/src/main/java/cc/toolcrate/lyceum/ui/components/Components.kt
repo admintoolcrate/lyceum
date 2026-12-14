@@ -1,6 +1,6 @@
 package cc.toolcrate.lyceum.ui.components
 
-import cc.toolcrate.lyceum.ui.theme.ScreenTitle
+import cc.toolcrate.lyceum.ui.theme.BarTitle
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -35,6 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -43,8 +44,8 @@ import cc.toolcrate.lyceum.ui.theme.LyceumTheme
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
-/** Horizontal page padding used everywhere. */
-val PagePadding = 24.dp
+/** Horizontal page padding used everywhere: the family's 20 dp phone margins. */
+val PagePadding = 20.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -56,7 +57,7 @@ fun LyceumTopBar(
     val paper = LyceumTheme.paper
     Column {
         TopAppBar(
-            title = { Text(title, Modifier.semantics { heading() }, style = ScreenTitle, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            title = { Text(title, Modifier.semantics { heading() }, style = BarTitle, maxLines = 1, overflow = TextOverflow.Ellipsis) },
             navigationIcon = {
                 if (onBack != null) {
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
@@ -70,21 +71,15 @@ fun LyceumTopBar(
                 actionIconContentColor = paper.muted,
             ),
         )
-        AccentRule(Modifier.fillMaxWidth())
     }
 }
 
 /**
- * An accent line (docs/family-look.md, "Accent lines"): under the top bar, above a section name,
- * beside a prompt or quotation. Item dividers stay [Hairline].
+ * A passage (a prompt, a quotation) with a 2 dp accent line down its left side, 14 dp from the text
+ * (docs/family-look.md, "Tally ticks, not accent lines").
  */
 @Composable
-fun AccentRule(modifier: Modifier = Modifier, strong: Boolean = false) =
-    HorizontalDivider(modifier, thickness = if (strong) 1.5.dp else 0.75.dp, color = LyceumTheme.paper.accent.copy(alpha = if (strong) 1f else 0.6f))
-
-/** A passage (a prompt, a quotation) with Lyceum's accent line down its left side. */
-@Composable
-fun AccentPassage(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+fun PassageLine(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     Row(modifier.height(IntrinsicSize.Min)) {
         Box(Modifier.width(2.dp).fillMaxHeight().background(LyceumTheme.paper.accent))
         Spacer(Modifier.width(14.dp))
@@ -93,16 +88,35 @@ fun AccentPassage(modifier: Modifier = Modifier, content: @Composable () -> Unit
 }
 
 @Composable
-fun Hairline(modifier: Modifier = Modifier) = HorizontalDivider(modifier, thickness = 0.5.dp, color = LyceumTheme.paper.hairline)
+fun Hairline(modifier: Modifier = Modifier) = HorizontalDivider(modifier, thickness = 1.dp, color = LyceumTheme.paper.hairline)
 
-/** A group's name, with a short accent rule above it, as on the family's covers. */
+/**
+ * A group's name, in `titleSmall` ink. No rule above it: its size and weight carry it, and no
+ * letter-spaced capitals (docs/family-look.md).
+ */
 @Composable
 fun SectionLabel(text: String, modifier: Modifier = Modifier) {
-    // Said in plain words, as a heading would be: no letter-spaced capitals (docs/family-look.md).
-    Column(modifier) {
-        AccentRule(Modifier.width(20.dp), strong = true)
-        Spacer(Modifier.height(8.dp))
-        Text(text, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall, color = LyceumTheme.paper.ink)
+    Text(text, modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall, color = LyceumTheme.paper.ink)
+}
+
+/**
+ * Progress with no natural count (a backup on its way): a 4 dp bar, the accent on `off`
+ * (docs/family-look.md, "Tally ticks"). Without [fraction] it runs on its own.
+ */
+@Composable
+fun ProgressBar(modifier: Modifier = Modifier, fraction: Float? = null) {
+    val paper = LyceumTheme.paper
+    val shape = MaterialTheme.shapes.extraSmall
+    if (fraction == null) {
+        androidx.compose.material3.LinearProgressIndicator(
+            modifier.fillMaxWidth().height(4.dp).clip(shape), color = paper.accent, trackColor = paper.off,
+            gapSize = 0.dp,
+        )
+    } else {
+        androidx.compose.material3.LinearProgressIndicator(
+            progress = { fraction }, modifier = modifier.fillMaxWidth().height(4.dp).clip(shape),
+            color = paper.accent, trackColor = paper.off, gapSize = 0.dp, drawStopIndicator = {},
+        )
     }
 }
 
@@ -131,6 +145,7 @@ fun PaperChip(label: String, selected: Boolean, onClick: () -> Unit, modifier: M
         onClick = onClick,
         label = { Text(label, style = MaterialTheme.typography.labelLarge) },
         modifier = modifier,
+        shape = MaterialTheme.shapes.extraSmall,
         colors = FilterChipDefaults.filterChipColors(
             containerColor = paper.page,
             labelColor = paper.muted,
@@ -139,7 +154,7 @@ fun PaperChip(label: String, selected: Boolean, onClick: () -> Unit, modifier: M
         ),
         border = FilterChipDefaults.filterChipBorder(
             enabled = true, selected = selected,
-            borderColor = paper.hairline, selectedBorderColor = paper.accent.copy(alpha = 0.5f),
+            borderColor = paper.line, selectedBorderColor = paper.line,
         ),
     )
 }
@@ -158,6 +173,8 @@ fun EmptyNote(text: String, modifier: Modifier = Modifier) {
 val LongDate: DateTimeFormatter = DateTimeFormatter.ofPattern("EEEE, d MMMM")
 val LongDateYear: DateTimeFormatter = DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy")
 val ShortDate: DateTimeFormatter = DateTimeFormatter.ofPattern("EEE d MMM")
+/** For mono meta, lower-cased where it is shown: "mon 14 dec". */
+val MetaDate: DateTimeFormatter = DateTimeFormatter.ofPattern("EEE d MMM")
 
 fun LocalDate.long(today: LocalDate): String =
     format(if (year == today.year) LongDate else LongDateYear)

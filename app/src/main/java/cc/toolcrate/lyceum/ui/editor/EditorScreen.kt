@@ -1,6 +1,6 @@
 package cc.toolcrate.lyceum.ui.editor
 
-import cc.toolcrate.lyceum.ui.components.AccentPassage
+import cc.toolcrate.lyceum.ui.components.PassageLine
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -27,8 +27,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,15 +49,21 @@ import cc.toolcrate.lyceum.domain.GoalRef
 import cc.toolcrate.lyceum.domain.Mood
 import cc.toolcrate.lyceum.ui.components.Gap
 import cc.toolcrate.lyceum.ui.components.Hairline
-import cc.toolcrate.lyceum.ui.components.CoverBand
-import cc.toolcrate.lyceum.ui.components.LyceumCover
+import cc.toolcrate.lyceum.ui.components.AppHeader
+import cc.toolcrate.lyceum.ui.components.LyceumIdentity
+import cc.toolcrate.lyceum.ui.components.MetaDate
+import cc.toolcrate.lyceum.ui.theme.ButtonLabel
+import cc.toolcrate.lyceum.ui.theme.PageStyle
+import cc.toolcrate.lyceum.ui.theme.ScreenTitle
+import cc.toolcrate.lyceum.ui.theme.capped
+import androidx.compose.ui.semantics.heading
 import cc.toolcrate.lyceum.ui.components.LyceumTopBar
 import cc.toolcrate.lyceum.ui.components.PageColumn
 import cc.toolcrate.lyceum.ui.components.PaperChip
 import cc.toolcrate.lyceum.ui.components.SectionLabel
 import cc.toolcrate.lyceum.ui.components.long
 import cc.toolcrate.lyceum.ui.theme.LyceumTheme
-import cc.toolcrate.lyceum.ui.theme.QuoteStyle
+import cc.toolcrate.lyceum.ui.theme.PassageStyle
 
 /**
  * Writes or edits one day's page. On the Today tab [onBack] is null and Settings sits in the top bar;
@@ -81,31 +85,33 @@ fun EditorScreen(
     BackHandler(enabled = onBack != null && state.dirty) { confirmLeave = true }
 
     Column(Modifier.fillMaxSize()) {
-        // Today opens under Lyceum's cover, a slim band of its cloth (docs/family-look.md, "The cover").
+        // Today starts with the family's header row: the mark and name, the date in mono, Settings
+        // (docs/family-look.md, "The header and the opening"); the screen title comes under it.
         if (onBack == null) {
-            CoverBand(LyceumCover, underStatusBar = false) {
+            AppHeader(LyceumIdentity, meta = state.date.format(MetaDate).lowercase()) {
                 IconButton(onClick = onOpenSettings) { Icon(Icons.Outlined.Settings, "Settings") }
             }
         } else {
             LyceumTopBar(title = "Edit page", onBack = back)
         }
         PageColumn(Modifier.imePadding()) {
-            Text(state.date.long(state.today), style = MaterialTheme.typography.headlineMedium, color = paper.ink)
-            Gap(12)
-            AccentPassage { Text(state.prompt, style = QuoteStyle, color = paper.ink) }
+            if (onBack == null) {
+                Text("Today", Modifier.semantics { heading() }, style = ScreenTitle.capped(), color = paper.ink)
+            } else {
+                Text(state.date.long(state.today), style = MaterialTheme.typography.headlineSmall, color = paper.ink)
+            }
             Gap(16)
-            TextField(
+            PassageLine { Text(state.prompt, style = PassageStyle, color = paper.ink) }
+            Gap(16)
+            OutlinedTextField(
                 value = state.body,
                 onValueChange = viewModel::setBody,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp).semantics { contentDescription = "The page" },
-                placeholder = { Text("A few lines are plenty.", color = paper.muted) },
-                textStyle = MaterialTheme.typography.bodyLarge.copy(color = paper.ink),
+                shape = MaterialTheme.shapes.medium,
+                placeholder = { Text("A few lines are plenty.", style = PageStyle, color = paper.muted) },
+                textStyle = PageStyle.copy(color = paper.ink),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                colors = TextFieldDefaults.colors(
-                    focusedContainerColor = paper.card, unfocusedContainerColor = paper.card,
-                    focusedIndicatorColor = paper.accent, unfocusedIndicatorColor = paper.hairline,
-                    cursorColor = paper.accent,
-                ),
+                colors = paperFieldColors(),
             )
             Gap(28)
             SectionLabel("Mood · optional")
@@ -115,6 +121,7 @@ fun EditorScreen(
             SectionLabel("One thing I learned · optional")
             Gap(8)
             OutlinedTextField(
+                shape = MaterialTheme.shapes.medium,
                 value = state.learned,
                 onValueChange = viewModel::setLearned,
                 // Named for TalkBack, since the hint disappears once something is typed.
@@ -143,10 +150,12 @@ fun EditorScreen(
             Gap(16)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Button(
+                    shape = MaterialTheme.shapes.medium,
                     onClick = viewModel::save,
                     enabled = state.canSave && (state.dirty || !state.existing),
-                    colors = ButtonDefaults.buttonColors(containerColor = paper.ink, contentColor = paper.page),
-                ) { Text(if (state.existing) "Save changes" else "Save") }
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = paper.accent, contentColor = paper.onAccent),
+                ) { Text(if (state.existing) "Save changes" else "Save", style = ButtonLabel) }
                 if (state.existing && !state.dirty) {
                     Text("Saved.", Modifier.padding(start = 16.dp), style = MaterialTheme.typography.bodyMedium, color = paper.muted)
                 }
@@ -197,6 +206,7 @@ private fun TagEditor(
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             tags.forEach { tag ->
                 InputChip(
+                    shape = MaterialTheme.shapes.extraSmall,
                     selected = true,
                     onClick = { onRemove(tag) },
                     label = { Text(tag) },
@@ -212,6 +222,7 @@ private fun TagEditor(
         Gap(8)
     }
     OutlinedTextField(
+        shape = MaterialTheme.shapes.medium,
         value = input,
         onValueChange = onInput,
         modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Add a tag" },
@@ -238,6 +249,7 @@ fun GoalChip(goal: GoalRef?, onPick: (GoalRef?) -> Unit) {
         SectionLabel("Stagira goal")
         Gap(8)
         InputChip(
+            shape = MaterialTheme.shapes.extraSmall,
             selected = true,
             onClick = { onPick(null) },
             label = { Text(goal.title.ifBlank { "A goal" }) },
@@ -251,7 +263,7 @@ fun GoalChip(goal: GoalRef?, onPick: (GoalRef?) -> Unit) {
 fun paperFieldColors() = LyceumTheme.paper.let { paper ->
     OutlinedTextFieldDefaults.colors(
         focusedBorderColor = paper.accent,
-        unfocusedBorderColor = paper.hairline,
+        unfocusedBorderColor = paper.line,
         focusedContainerColor = Color.Transparent,
         unfocusedContainerColor = Color.Transparent,
         cursorColor = paper.accent,

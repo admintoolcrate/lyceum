@@ -80,8 +80,8 @@ fun JournalScreen(
             Row(Modifier.fillMaxWidth()) {
                 MonthGrid.weekdays().forEach {
                     Text(
-                        it.getDisplayName(TextStyle.NARROW, Locale.getDefault()), Modifier.weight(1f),
-                        textAlign = TextAlign.Center, style = MaterialTheme.typography.labelSmall, color = paper.muted,
+                        it.getDisplayName(TextStyle.NARROW, Locale.getDefault()).lowercase(), Modifier.weight(1f),
+                        textAlign = TextAlign.Center, style = cc.toolcrate.lyceum.ui.theme.Meta, color = paper.muted,
                     )
                 }
             }
@@ -131,7 +131,7 @@ private fun DayCell(day: LocalDate, label: String, written: Boolean, isToday: Bo
         Modifier
             .padding(3.dp)
             .fillMaxSize()
-            .let { if (isToday) it.border(1.dp, paper.accent, CircleShape) else it }
+            .let { if (isToday) it.border(1.dp, paper.accent, MaterialTheme.shapes.extraSmall) else it }
             .let { if (future) it else it.clickable(onClickLabel = if (written) "Read" else "Write", onClick = onClick) }
             .clearAndSetSemantics { contentDescription = description },
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -140,8 +140,8 @@ private fun DayCell(day: LocalDate, label: String, written: Boolean, isToday: Bo
         Text(
             day.dayOfMonth.toString(),
             style = MaterialTheme.typography.bodyMedium,
-            color = if (future) paper.hairline else paper.ink,
+            color = if (future) paper.line else paper.ink,
         )
-        Box(Modifier.size(4.dp).background(if (written) paper.ink else paper.page, CircleShape))
+        Box(Modifier.size(4.dp).background(if (written) paper.accent else paper.page, CircleShape))
     }
 }

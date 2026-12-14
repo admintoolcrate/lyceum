@@ -18,12 +18,13 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cc.toolcrate.lyceum.ui.components.CoverGate
-import cc.toolcrate.lyceum.ui.components.LyceumCover
+import cc.toolcrate.lyceum.ui.components.LyceumIdentity
 import cc.toolcrate.lyceum.ui.components.isLauncherStart
 import cc.toolcrate.lyceum.ui.lock.LockScreen
 import cc.toolcrate.lyceum.ui.nav.LyceumApp
 import cc.toolcrate.lyceum.ui.nav.MainViewModel
 import cc.toolcrate.lyceum.ui.theme.LyceumTheme
+import cc.toolcrate.lyceum.ui.theme.Accent
 import cc.toolcrate.lyceum.ui.theme.ThemeMode
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -55,8 +56,8 @@ class MainActivity : FragmentActivity() {
                 else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
             }
 
-            LyceumTheme(s?.theme ?: ThemeMode.System) {
-                CoverGate(LyceumCover, launched, s?.coverAtStart, LyceumTheme.paper.page) {
+            LyceumTheme(s?.theme ?: ThemeMode.System, s?.accent ?: Accent.Mono) {
+                CoverGate(LyceumIdentity, launched, s?.coverAtStart, LyceumTheme.paper.page) {
                 when {
                     // Settings not read yet: show only the page colour, never a flash of the journal.
                     s == null -> Box(Modifier.fillMaxSize().background(LyceumTheme.paper.page))

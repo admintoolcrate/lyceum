@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import cc.toolcrate.lyceum.ui.theme.Accent
 import cc.toolcrate.lyceum.ui.theme.ThemeMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -25,10 +26,10 @@ enum class LockAfter(val label: String, val millis: Long) {
     FiveMinutes("5 minutes", 300_000),
 }
 
-/** How the home-screen widget is drawn (the same four choices in every ToolCrate app). */
-
 data class Settings(
     val theme: ThemeMode = ThemeMode.System,
+    /** The accent theme; Mono until chosen. The widget follows it. */
+    val accent: Accent = Accent.Mono,
     val reminderEnabled: Boolean = false,
     val reminderTime: LocalTime = LocalTime.of(21, 0),
     val lockEnabled: Boolean = false,
@@ -58,6 +59,7 @@ class SettingsStore @Inject constructor(private val store: DataStore<Preferences
     val settings: Flow<Settings> = store.data.map { p ->
         Settings(
             theme = p[THEME]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.System,
+            accent = Accent.of(p[ACCENT]),
             reminderEnabled = p[REMINDER_ON] ?: false,
             reminderTime = LocalTime.ofSecondOfDay(((p[REMINDER_MINUTE] ?: (21 * 60)) * 60).toLong()),
             lockEnabled = p[LOCK_ON] ?: false,
@@ -77,6 +79,8 @@ class SettingsStore @Inject constructor(private val store: DataStore<Preferences
     suspend fun current(): Settings = settings.first()
 
     suspend fun setTheme(mode: ThemeMode) = store.edit { it[THEME] = mode.name }
+
+    suspend fun setAccent(accent: Accent) = store.edit { it[ACCENT] = accent.name }
 
     suspend fun setReminder(enabled: Boolean, time: LocalTime) = store.edit {
         it[REMINDER_ON] = enabled
@@ -119,6 +123,7 @@ class SettingsStore @Inject constructor(private val store: DataStore<Preferences
 
     private companion object {
         val THEME = stringPreferencesKey("theme")
+        val ACCENT = stringPreferencesKey("accent")
         val REMINDER_ON = booleanPreferencesKey("reminder_on")
         val REMINDER_MINUTE = intPreferencesKey("reminder_minute")
         val LOCK_ON = booleanPreferencesKey("lock_on")
