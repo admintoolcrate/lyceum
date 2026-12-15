@@ -31,6 +31,10 @@ class JournalPorter @Inject constructor(
         return JournalCodec.encode(entries.all(), promptRows, clock.millis())
     }
 
+    /** Every page as plain text, for reading anywhere ([cc.toolcrate.lyceum.domain.PlainText]). */
+    suspend fun exportText(): String =
+        cc.toolcrate.lyceum.domain.PlainText.format(entries.all(), java.time.LocalDate.now(clock))
+
     /** Throws [JournalCodec.ImportException] for a file that isn't a readable Lyceum export. */
     suspend fun importJson(text: String): ImportSummary {
         val journal = JournalCodec.decode(text)
