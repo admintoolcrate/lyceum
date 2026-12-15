@@ -48,6 +48,11 @@ _Last updated: 15 December 2026_
   JSON is imported); a sealed-backup round-trip test and a twenty-year scale test; any unexpected
   Drive fault is reported instead of closing the app. CI prints lint findings on every run; what's
   left are dependency updates, worth one deliberate upgrade PR.
+- **15 December, later:** the weekly Drive backup tries again (up to three times, backoff from
+  30 minutes) after no connection or a busy Google, instead of waiting a week; `ContrastTest`
+  holds every theme to WCAG AA for text. Not covered by it: field and chip outlines (`line`) are
+  about 1.5:1 against the page, below the 3:1 WCAG asks of component boundaries; a family-look
+  decision.
 - **Quotations:** 43 passages from Aristotle and Plato in `app/src/main/resources/quotes.json`;
   `tools/verify_quotes.py` checks each at its cited page and speaker, and CI runs it.
 - **Tests:** about 135 unit and Robolectric tests, run by CI on every push.
