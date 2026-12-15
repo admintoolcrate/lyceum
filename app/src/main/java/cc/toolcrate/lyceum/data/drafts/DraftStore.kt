@@ -11,6 +11,9 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.io.File
+import java.io.IOException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption.ATOMIC_MOVE
 import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -48,6 +51,8 @@ class DraftStore(private val dir: File) {
     )
 
     suspend fun get(date: LocalDate): Draft? = io {
+        // A crash may have left an incomplete, private copy. Never restore it.
+        temporaryFile(date).delete()
         val file = fileFor(date)
         if (!file.exists()) return@io null
         runCatching { json.decodeFromString(DraftJson.serializer(), file.readText(Charsets.UTF_8)) }
@@ -56,22 +61,34 @@ class DraftStore(private val dir: File) {
     }
 
     /** Writes the draft whole, through a temporary file, so a crash mid-write never leaves half a draft. */
-    suspend fun put(date: LocalDate, draft: Draft) = io {
+    suspend fun put(date: LocalDate, draft: Draft): Boolean = io {
         dir.mkdirs()
         val text = json.encodeToString(
             DraftJson.serializer(),
             DraftJson(draft.body, draft.learned, draft.mood?.value, draft.tags, draft.goal?.id, draft.goal?.title),
         )
-        val tmp = File(dir, "${date}.json.tmp")
-        tmp.writeText(text, Charsets.UTF_8)
-        if (!tmp.renameTo(fileFor(date))) {
-            fileFor(date).delete()
-            tmp.renameTo(fileFor(date))
+        val tmp = temporaryFile(date)
+        try {
+            tmp.outputStream().use { stream ->
+                stream.write(text.toByteArray(Charsets.UTF_8))
+                stream.fd.sync()
+            }
+            // Both paths share the same private directory. Never unlink the last good
+            // draft to retry a failed replacement.
+            Files.move(tmp.toPath(), fileFor(date).toPath(), ATOMIC_MOVE)
+            true
+        } catch (_: IOException) {
+            tmp.delete()
+            false
         }
     }
 
-    suspend fun clear(date: LocalDate) = io { fileFor(date).delete() }
+    suspend fun clear(date: LocalDate) = io {
+        temporaryFile(date).delete()
+        fileFor(date).delete()
+    }
 
+    private fun temporaryFile(date: LocalDate) = File(dir, "$date.json.tmp")
     private fun fileFor(date: LocalDate) = File(dir, "$date.json")
 
     private suspend fun <T> io(block: () -> T): T = withContext(Dispatchers.IO) { lock.withLock { block() } }

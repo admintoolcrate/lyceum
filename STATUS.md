@@ -8,14 +8,15 @@ _Last updated: 15 December 2026_
 
 ## Where the work is
 
-- Website opening on `website/journal-opening` from `main` at `6206f0f` (#22).
-  The family look merged in #16 and the shared openings synced from toolcrate-family
-  `53ebb9c`. Specialist instructions are in #23. Shared files still come through family sync.
-- The Sage journal page uses the built-in courage prompt and a verified Aristotle passage.
-  Chromium checks passed for keyboard, both themes, reduced motion, narrow screens and
-  clearing demo text on reload, Back and close/reopen. Preview used Liquid without Jekyll.
-  All 43 quotations verified. Android build and unit tests need CI as local Gradle could
-  not resolve the Android plugin. Android drafts and lock behavior are unchanged.
+- Draft recovery on `android/journal-drafts` from `main` at `985a5e8`. A failed write
+  preserves the previous draft. The editor retries once while the edit is current.
+  Persistent storage failure can still cost the latest edits after a restart.
+  Three store tests passed in an isolated JVM run and all 43 quotations verified.
+  Check the branch Build workflow for the Android suite, including editor retry and discard.
+- Website opening #24 and instructions #23 merged. The Jekyll build and Chromium checks
+  passed for keyboard, both themes, reduced motion, narrow screens and clearing demo text
+  on reload, Back and close/reopen. The website keeps no drafts. Shared files come from
+  toolcrate-family through family sync.
 - No Play uploads, releases or tags until the owner asks. Merging to `main` publishes `docs/`.
 
 ### Branches that look stale (the owner decides; sessions don't delete branches)
@@ -51,7 +52,9 @@ _Last updated: 15 December 2026_
 
 ## Next, in order
 
-1. **Owner review** after CI passes. Check the journal opening on a phone before merging.
+1. **Android identity** after draft review. Start with the Today margin, date and word
+   count. Check TalkBack, large text and keyboard space. Test draft recovery and the
+   website opening on a physical phone when available.
 2. **Owner's Play steps** (`docs/play-store/RELEASE.md`, a table at the top says what's left):
    `tools/upload_key.sh ~/keys`, create the app and upload the first bundle by hand, App content
    and listing, Drive OAuth clients, internal testers and the on-device checklist.

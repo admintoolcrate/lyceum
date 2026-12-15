@@ -37,7 +37,8 @@ import java.time.ZoneOffset
 class EditorDraftTest : DbTest() {
     private val clock = TestClock(Instant.parse("2026-11-19T20:00:00Z"), ZoneOffset.UTC)
 
-    private val drafts = DraftStore(Files.createTempDirectory("drafts").toFile())
+    private val draftDir = Files.createTempDirectory("drafts").toFile()
+    private val drafts = DraftStore(draftDir)
 
     private fun editor(saved: SavedStateHandle, at: TestClock = clock) =
         EditorViewModel(saved, EntryRepository(db, at), PromptRepository(db), PendingGoal(), TodayWidgets(ApplicationProvider.getApplicationContext()), drafts, at)
@@ -51,6 +52,36 @@ class EditorDraftTest : DbTest() {
             Thread.sleep(10)
         }
         shadowOf(Looper.getMainLooper()).idle()
+    }
+
+    @Test
+    fun aFailedWriteRetriesWithoutAnotherKeystroke() {
+        val day = LocalDate.now(clock)
+        val saved = SavedStateHandle()
+        val vm = editor(saved)
+        settle { vm.state.value.loaded }
+        // Opening a directory as a file fails. Cleanup removes it before the retry.
+        val obstruction = draftDir.resolve("$day.json.tmp")
+        assertTrue(obstruction.mkdir())
+        vm.setBody("Still here")
+        settle { !obstruction.exists() }
+        assertEquals("Still here", saved.get<String>("draft_body"))
+        settle { runBlocking { drafts.get(day) }?.body == "Still here" }
+        assertTrue(vm.state.value.dirty)
+    }
+
+    @Test
+    fun leavingDuringARetryDoesNotRestoreTheDiscardedPage() {
+        val day = LocalDate.now(clock)
+        val vm = editor(SavedStateHandle())
+        settle { vm.state.value.loaded }
+        val obstruction = draftDir.resolve("$day.json.tmp")
+        assertTrue(obstruction.mkdir())
+        vm.setBody("Let this go")
+        settle { !obstruction.exists() }
+        vm.discard()
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(600))
+        assertNull(runBlocking { drafts.get(day) })
     }
 
     @Test

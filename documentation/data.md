@@ -21,7 +21,10 @@ adds a real `Migration` with a test in `MigrationTest`. Never `fallbackToDestruc
 
 An unsaved page, one JSON file per day in the app's no-backup folder (`noBackupFilesDir/drafts/<date>.json`,
 written whole through a temporary file): `body`, `learned`, `mood` (1–5), `tags`, `goalId`, `goalTitle`.
-Saving the page or choosing "Leave" deletes it. Drafts are never exported or backed up.
+The store flushes the temporary file before atomically replacing the previous draft. If a
+write fails, the editor retries once after 400 ms if the same changes are still pending.
+Later edits can still be written. Opening a day removes any interrupted temporary copy.
+Saving or choosing "Leave" clears both files for that day. Drafts are never exported or backed up.
 
 ## Settings (`data/settings/SettingsStore.kt`, DataStore Preferences)
 
@@ -68,4 +71,4 @@ part-way changes nothing. A picked file over 128 MB is refused before it is read
 Only a salted PBKDF2-SHA256 hash: `v1:iterations:salt:hash` (Base64), 120,000 iterations, compared
 in constant time. Back-off rule in `domain/PinRules.kt`.
 
-_Last checked against the code: 14 December 2026._
+_Last checked against the code: 15 December 2026._
