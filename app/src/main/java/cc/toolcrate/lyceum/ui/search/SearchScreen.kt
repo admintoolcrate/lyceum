@@ -70,7 +70,7 @@ fun SearchScreen(onOpen: (LocalDate) -> Unit, viewModel: SearchViewModel = hiltV
                 Hairline()
             }
             if (results.searched && results.entries.isEmpty()) {
-                item { EmptyNote("No pages match.") }
+                item { EmptyNote("Nothing matches that. Try a single word or a tag.") }
             }
             items(results.entries, key = { it.date.toEpochDay() }) { entry ->
                 EntryCard(

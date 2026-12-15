@@ -23,11 +23,11 @@ object Family {
     data class App(val name: String, val line: String, val url: String)
 
     val apps = listOf(
-        App("Stagira", "A habit tracker. Count the days you keep.", "https://stagira.toolcrate.cc"),
-        App("Lyceum", "A daily journal. One quiet page a day.", "https://lyceum.toolcrate.cc"),
-        App("Telos", "Tasks and goals. Tasks with a reason.", "https://telos.toolcrate.cc"),
-        App("Kairos", "Calm tools for urges and panic.", "https://kairos.toolcrate.cc"),
-        App("Galene", "A noise machine for focus and sleep.", "https://galene.toolcrate.cc"),
+        App("Stagira", "A habit tracker. Good days count themselves.", "https://stagira.toolcrate.cc"),
+        App("Lyceum", "A journal that asks one question a day.", "https://lyceum.toolcrate.cc"),
+        App("Telos", "The to-do list that remembers why.", "https://telos.toolcrate.cc"),
+        App("Kairos", "Urge and panic help, from the lock screen.", "https://kairos.toolcrate.cc"),
+        App("Galene", "Noise that never loops.", "https://galene.toolcrate.cc"),
     )
 
     fun others(self: String) = apps.filter { it.name != self }

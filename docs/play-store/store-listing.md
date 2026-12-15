@@ -8,30 +8,30 @@ Play Console → Grow → Store presence → Main store listing.
 
 **Short description** (80 characters max)
 
-> One quiet prompt a day, a few lines, and a line of Aristotle or Plato. No ads.
+> One question a day, a few lines, then a passage from Aristotle or Plato.
 
 **Full description**
 
-> Lyceum is a quiet place for a few lines each day.
+> A journal that doesn't start with a blank page.
 >
 > Each day brings one short prompt, such as "What went well? What slipped? Why?" Write as much or as
 > little as you like. Add a mood if you want to, as a word rather than a score, and one thing you
 > learned. When you save, Lyceum shows a short passage from Aristotle or Plato, chosen to suit what
 > you wrote.
 >
-> Calm by design
+> Nothing to keep up
 > • No streaks, no badges, no scores, no guilt
 > • An optional evening reminder that stays quiet once you've written, and never mentions missed days
 > • A plain black-on-white page, and true black at night
 >
-> Find your way back
+> Find any day again
 > • A calendar of the days you wrote
 > • Search across every page, by word or tag
 > • A weekly review that gathers what you learned and how the days felt
 > • Prompts you can edit, reorder or replace with your own
 > • A home-screen widget with today's prompt; tap it to write
 >
-> Yours alone
+> Only you read it
 > • Free, with no ads, no accounts and no analytics
 > • Everything stays on your phone
 > • App lock with a PIN, fingerprint or face, and a choice of how soon it locks again
