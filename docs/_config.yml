@@ -26,6 +26,7 @@ kofi: "https://ko-fi.com/toolcratetips"
 cloth: "#141B30"
 foil: "#C9D3EA"
 theme_key: lyceum-theme
+accent: sage
 # Drafting notes for Play Console, developer docs and design notes aren't pages anyone needs to visit.
 exclude:
   - play-store/RELEASE.md
