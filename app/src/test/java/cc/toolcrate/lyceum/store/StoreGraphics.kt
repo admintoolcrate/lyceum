@@ -149,7 +149,7 @@ class StoreGraphics : DbTest() {
                     Box(
                         Modifier.background(LyceumTheme.paper.card, RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
                             .padding(top = 36.dp, bottom = 24.dp),
-                    ) { QuoteContent(QuoteChooser.choose(saved)) {} }
+                    ) { QuoteContent(QuoteChooser.choose(saved)) }
                 }
             }
         }

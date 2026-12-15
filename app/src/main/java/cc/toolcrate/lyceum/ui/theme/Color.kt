@@ -42,8 +42,14 @@ enum class Accent(val label: String, val day: Long, val night: Long, val tintDay
     fun tint(dark: Boolean) = Color(if (dark) tintNight else tintDay)
 
     companion object {
-        /** The stored name, or Mono when there is none (or it is one we no longer have). */
-        fun of(name: String?): Accent = entries.firstOrNull { it.name == name } ?: Mono
+        /**
+         * Lyceum's home accent: the one it starts on until the person picks another
+         * (docs/family-look.md, "Each app's own"). Appearance still offers all five.
+         */
+        val Home = Sage
+
+        /** The stored name, or the home accent when there is none (or it is one we no longer have). */
+        fun of(name: String?): Accent = entries.firstOrNull { it.name == name } ?: Home
     }
 }
 

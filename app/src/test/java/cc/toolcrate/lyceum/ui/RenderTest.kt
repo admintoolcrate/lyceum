@@ -180,7 +180,7 @@ class RenderTest : DbTest() {
         val quote = cc.toolcrate.lyceum.quotes.Quotes.all.first { it.title == "Apology" && it.ref == "38a" }
         // The sheet is its own window; its content is drawn here on a card, as the sheet shows it.
         shoot("quote-light", ThemeMode.Light) {
-            Box(Modifier.fillMaxSize().background(LyceumTheme.paper.card)) { QuoteContent(quote) {} }
+            Box(Modifier.fillMaxSize().background(LyceumTheme.paper.card)) { QuoteContent(quote) }
         }
     }
 

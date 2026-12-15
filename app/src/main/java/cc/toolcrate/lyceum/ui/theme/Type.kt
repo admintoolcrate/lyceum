@@ -73,6 +73,18 @@ val BarTitle = LyceumTypography.headlineMedium
 /** A passage: a prompt or a quotation. */
 val PassageStyle = geist(20, 28, FontWeight.Light, -0.01)
 
+/**
+ * The day's question on Today: Geist 300 at 28 / 34, Lyceum's end of the type scale
+ * (docs/family-look.md, "Each app's own").
+ */
+val QuestionStyle = geist(28, 34, FontWeight.Light, -0.02)
+
+/** The day of the month at the top of the margin, in mono. */
+val MarginDay = TextStyle(
+    fontFamily = GeistMono, fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Normal,
+    fontFeatureSettings = "tnum",
+)
+
 /** A page as it is written and read: the one per-app exception, 17 / 27 for long entries. */
 val PageStyle = geist(17, 27, FontWeight.Normal)
 

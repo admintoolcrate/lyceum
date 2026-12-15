@@ -1,5 +1,22 @@
 package cc.toolcrate.lyceum.ui.editor
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import cc.toolcrate.lyceum.domain.WordCount
+import cc.toolcrate.lyceum.ui.components.LongDate
+import cc.toolcrate.lyceum.ui.components.MarginRow
+import cc.toolcrate.lyceum.ui.components.animationsOff
+import cc.toolcrate.lyceum.ui.theme.MarginDay
+import cc.toolcrate.lyceum.ui.theme.Meta
+import cc.toolcrate.lyceum.ui.theme.QuestionStyle
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import cc.toolcrate.lyceum.ui.components.PassageLine
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -66,8 +83,9 @@ import cc.toolcrate.lyceum.ui.theme.LyceumTheme
 import cc.toolcrate.lyceum.ui.theme.PassageStyle
 
 /**
- * Writes or edits one day's page. On the Today tab [onBack] is null and Settings sits in the top bar;
- * opened for a past day it has a back arrow and returns once the quote is dismissed.
+ * Writes or edits one day's page, beside Lyceum's margin (the day and the word count in mono). On
+ * the Today tab [onBack] is null and Settings sits in the header; opened for a past day it has a
+ * back arrow. "Keep this page" saves it; the passage then answers below (see [KeptPassage]).
  */
 @Composable
 fun EditorScreen(
@@ -98,69 +116,76 @@ fun EditorScreen(
             if (onBack == null) {
                 Text("Today", Modifier.semantics { heading() }, style = ScreenTitle.capped(), color = paper.ink)
             } else {
-                Text(state.date.long(state.today), style = MaterialTheme.typography.headlineSmall, color = paper.ink)
+                Text(state.date.long(state.today), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall, color = paper.ink)
             }
-            Gap(16)
-            PassageLine { Text(state.prompt, style = PassageStyle, color = paper.ink) }
-            Gap(16)
-            OutlinedTextField(
-                value = state.body,
-                onValueChange = viewModel::setBody,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp).semantics { contentDescription = "The page" },
-                shape = MaterialTheme.shapes.medium,
-                placeholder = { Text("A few lines are plenty.", style = PageStyle, color = paper.muted) },
-                textStyle = PageStyle.copy(color = paper.ink),
-                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                colors = paperFieldColors(),
-            )
-            Gap(28)
-            SectionLabel("Mood · optional")
-            Gap(8)
-            MoodRow(state.mood, viewModel::toggleMood)
-            Gap(24)
-            SectionLabel("One thing I learned · optional")
-            Gap(8)
-            OutlinedTextField(
-                shape = MaterialTheme.shapes.medium,
-                value = state.learned,
-                onValueChange = viewModel::setLearned,
-                // Named for TalkBack, since the hint disappears once something is typed.
-                modifier = Modifier.fillMaxWidth().semantics { contentDescription = "One thing I learned" },
-                singleLine = true,
-                placeholder = { Text("In a line", color = paper.muted) },
-                textStyle = MaterialTheme.typography.bodyLarge,
-                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
-                colors = paperFieldColors(),
-            )
-            Gap(24)
-            SectionLabel("Tags · optional")
-            Gap(8)
-            TagEditor(
-                tags = state.tags,
-                input = state.tagInput,
-                suggestions = known.filter { k -> state.tags.none { it.equals(k, ignoreCase = true) } }.take(8),
-                onInput = viewModel::setTagInput,
-                onAdd = { viewModel.addTag(it) },
-                onRemove = viewModel::removeTag,
-            )
             Gap(20)
-            goalSlot(state.goal, viewModel::setGoal)
-            Gap(28)
-            Hairline()
-            Gap(16)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Button(
+            // Kept: the page has just been kept and not touched since. The words step back, a
+            // hairline draws, and the passage answers below (docs/family-look.md, "Each app's own").
+            val kept = state.quote != null && !state.dirty
+            val motion = if (animationsOff()) snap<Float>() else tween(KEEP_MILLIS, easing = FastOutSlowInEasing)
+            val colourMotion = if (animationsOff()) snap<Color>() else tween(KEEP_MILLIS, easing = FastOutSlowInEasing)
+            val words by animateColorAsState(if (kept) paper.muted else paper.ink, colourMotion, label = "words")
+            val count = remember(state.body) { WordCount.of(state.body) }
+            MarginRow(
+                margin = { DayMargin(state.date, count) },
+            ) {
+                Text(state.prompt, style = QuestionStyle.capped(), color = paper.ink)
+                Gap(20)
+                PageField(state.body, viewModel::setBody, words)
+                Gap(28)
+                SectionLabel("Mood · optional")
+                Gap(8)
+                MoodRow(state.mood, viewModel::toggleMood)
+                Gap(24)
+                SectionLabel("One thing I learned · optional")
+                Gap(8)
+                OutlinedTextField(
                     shape = MaterialTheme.shapes.medium,
-                    onClick = viewModel::save,
-                    enabled = state.canSave && (state.dirty || !state.existing),
-                    modifier = Modifier.heightIn(min = 48.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = paper.accent, contentColor = paper.onAccent),
-                ) { Text(if (state.existing) "Save changes" else "Save", style = ButtonLabel) }
-                if (state.existing && !state.dirty) {
-                    Text("Saved.", Modifier.padding(start = 16.dp), style = MaterialTheme.typography.bodyMedium, color = paper.muted)
+                    value = state.learned,
+                    onValueChange = viewModel::setLearned,
+                    // Named for TalkBack, since the hint disappears once something is typed.
+                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = "One thing I learned" },
+                    singleLine = true,
+                    placeholder = { Text("In a line", color = paper.muted) },
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = words),
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+                    colors = paperFieldColors(),
+                )
+                Gap(24)
+                SectionLabel("Tags · optional")
+                Gap(8)
+                TagEditor(
+                    tags = state.tags,
+                    input = state.tagInput,
+                    suggestions = known.filter { k -> state.tags.none { it.equals(k, ignoreCase = true) } }.take(8),
+                    onInput = viewModel::setTagInput,
+                    onAdd = { viewModel.addTag(it) },
+                    onRemove = viewModel::removeTag,
+                )
+                Gap(20)
+                goalSlot(state.goal, viewModel::setGoal)
+                Gap(28)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Button(
+                        shape = MaterialTheme.shapes.medium,
+                        onClick = viewModel::save,
+                        enabled = state.canSave && (state.dirty || !state.existing),
+                        modifier = Modifier.heightIn(min = 48.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = paper.accent, contentColor = paper.onAccent),
+                    ) { Text("Keep this page", style = ButtonLabel) }
+                    if (state.existing && !state.dirty) {
+                        Text("Kept.", Modifier.padding(start = 16.dp), style = MaterialTheme.typography.bodyMedium, color = paper.muted)
+                    }
                 }
+                Gap(24)
+                KeptPassage(
+                    quote = state.quote,
+                    shown = kept,
+                    motion = motion,
+                    onDone = onBack?.let { leave -> { viewModel.dismissQuote(); leave() } },
+                )
+                Gap(16)
             }
-            Gap(40)
         }
     }
 
@@ -175,12 +200,46 @@ fun EditorScreen(
         )
     }
 
-    state.quote?.let { quote ->
-        QuoteSheet(quote) {
-            viewModel.dismissQuote()
-            onBack?.invoke()
-        }
+}
+
+/** How long keeping a page takes to settle: 200 ms, no bounce. */
+const val KEEP_MILLIS = 200
+
+/** The margin beside the page: the day, month and weekday, then the word count, all in mono. */
+@Composable
+private fun DayMargin(date: LocalDate, words: Int) {
+    val paper = LyceumTheme.paper
+    Column(Modifier.clearAndSetSemantics { contentDescription = "${date.format(LongDate)}, ${WordCount.label(words)}" }) {
+        Text(date.dayOfMonth.toString(), style = MarginDay, color = paper.ink)
+        Text(date.format(MarginMonth).lowercase(), style = Meta, color = paper.muted)
+        Text(date.format(MarginWeekday).lowercase(), style = Meta, color = paper.muted)
+        Gap(20)
+        Text(words.toString(), style = Meta, color = paper.muted)
+        Text(if (words == 1) "word" else "words", style = Meta, color = paper.muted)
     }
+}
+
+private val MarginMonth = DateTimeFormatter.ofPattern("MMM")
+private val MarginWeekday = DateTimeFormatter.ofPattern("EEE")
+
+/** The page itself: no box around it, just the words at 17 / 27 on the paper. */
+@Composable
+private fun PageField(value: String, onChange: (String) -> Unit, colour: Color) {
+    val paper = LyceumTheme.paper
+    BasicTextField(
+        value = value,
+        onValueChange = onChange,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp).semantics { contentDescription = "The page" },
+        textStyle = PageStyle.copy(color = colour),
+        cursorBrush = SolidColor(paper.accent),
+        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+        decorationBox = { inner ->
+            Box {
+                if (value.isEmpty()) Text("A few lines are plenty.", style = PageStyle, color = paper.muted)
+                inner()
+            }
+        },
+    )
 }
 
 @OptIn(ExperimentalLayoutApi::class)
