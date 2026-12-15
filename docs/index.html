@@ -3,18 +3,90 @@ title: Lyceum
 body_class: home
 description: Lyceum is a quiet daily reflection journal for Android. One short prompt a day, a few lines, and a passage from Aristotle or Plato when you save. No streaks, no ads, no account; your pages stay on your phone.
 ---
-<section class="hero">
-  <div class="hero-copy">
-    <p class="kicker">Lyceum, a daily journal for Android</p>
-    <h1>One question. A few lines. A word from Aristotle.</h1>
-    <p class="lede">No blank page. Lyceum asks one short question, you write as much or as little as you like, and when you save, Aristotle or Plato has something to say about it.</p>
-    <p class="get">
-      <span class="btn btn-solid" aria-disabled="true">Coming soon to Google Play</span>
-    </p>
-    <p class="facts">Free. No ads, no account, no streaks. Locks with your fingerprint. Android 8.0 and later.</p>
-  </div>
+<style>
+  .journal-entry { min-width: 0; overflow-wrap: anywhere; }
+  .journal-entry textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  #keep:disabled { opacity: .55; cursor: default; }
+  #app-screens { grid-column: auto; max-width: 320px; }
 
-  <div class="demo" aria-roledescription="carousel" aria-label="The app's screens">
+  /* Keep the date beside the question as the headline wraps. */
+  @media (min-width: 961px) {
+    @supports (grid-template-rows: subgrid) {
+      .journal-page { row-gap: 56px; }
+      .journal-page > * { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: inherit; }
+      .journal-page .margin-today, .journal-entry .question { margin-top: 0; }
+    }
+  }
+</style>
+<section class="opening journal-page">
+  <aside class="margin">
+    <div>Lyceum<br>A daily journal for Android</div>
+    <div>
+      <p class="margin-today"><time id="today"></time></p>
+      <p id="word-count"></p>
+    </div>
+  </aside>
+  <div class="journal-entry">
+    <div>
+      <h1>One question. A few lines. A word from Aristotle.</h1>
+      <p class="lede">No blank page. Lyceum asks one short question, you write as much or as little as you like, and when you save, Aristotle or Plato has something to say about it.</p>
+    </div>
+    <div>
+      <p class="question"><label for="try-page">What did you do today that took some courage?</label></p>
+      <p class="note-line" id="demo-note">Try a few lines here. This demo shows a passage without saving your words. Reload or close the tab to clear them.</p>
+      <div class="try" hidden>
+        <textarea id="try-page" rows="3" autocomplete="off" spellcheck="false" aria-describedby="demo-note"></textarea>
+        <button class="btn btn-solid" id="keep" type="button" aria-controls="answer">Keep this page</button>
+      </div>
+      <div class="kept" id="answer" hidden>
+        <p class="kept-words"></p>
+        <figure class="passage">
+          <blockquote aria-describedby="source">“We become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts.”</blockquote>
+          <figcaption id="source">Aristotle, <cite>Nicomachean Ethics</cite> II.1, 1103b, tr. H. Rackham</figcaption>
+        </figure>
+      </div>
+      <noscript>Turn on JavaScript to try the page.</noscript>
+      <p class="get">
+        <span class="btn btn-solid" aria-disabled="true">Coming soon to Google Play</span>
+      </p>
+      <p class="facts">Free. No ads, no account, no streaks. Locks with your fingerprint. Android 8.0 and later.</p>
+    </div>
+  </div>
+</section>
+<script>
+  (function () {
+    const field = document.getElementById('try-page');
+    const count = document.getElementById('word-count');
+    const keep = document.getElementById('keep');
+    const today = document.getElementById('today');
+    today.textContent = new Date().toLocaleDateString('en-GB', {
+      weekday: 'short', day: 'numeric', month: 'short'
+    });
+
+    function updateCount() {
+      const n = (field.value.match(/\S+/g) || []).length;
+      count.textContent = n + (n === 1 ? ' word' : ' words');
+      keep.disabled = !n;
+    }
+
+    // Clear both copies before the browser can cache the page for Back.
+    function clearPage() {
+      field.value = '';
+      document.querySelector('.kept-words').textContent = '';
+      document.getElementById('answer').hidden = true;
+      field.closest('.try').hidden = false;
+      updateCount();
+    }
+
+    field.addEventListener('input', updateCount);
+    window.addEventListener('pagehide', clearPage);
+    window.addEventListener('pageshow', clearPage);
+  })();
+</script>
+
+<section class="part" aria-labelledby="screens">
+  <h2 id="screens">Inside Lyceum</h2>
+  <div class="demo" id="app-screens" aria-roledescription="carousel" aria-label="The app's screens">
     <div class="phone">
       <div class="screen">
         <div class="slides" id="slides" tabindex="0" aria-live="polite">

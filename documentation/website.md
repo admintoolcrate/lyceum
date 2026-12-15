@@ -7,7 +7,7 @@ branch → `main`, `/docs`; domain in `docs/CNAME`). It is live only once the wo
 
 | URL | Source | Holds |
 |---|---|---|
-| `/` | `index.html` | Hero with the phone slideshow, How it works, a passage (a plain section with a passage line), What it does, Privacy, Questions, The family |
+| `/` | `index.html` | Journal page, phone slideshow, How it works, a passage (a plain section with a passage line), What it does, Privacy, Questions, The family |
 | `/support/` | `support.html` | Optional donation (Ko-fi), other ways to help, a passage |
 | `/privacy/` | `play-store/privacy-policy.md` | The privacy policy Play links to |
 | `/delete-data/` | `delete-data.md` | How to delete your data, for Play's data-deletion requirement |
@@ -30,6 +30,19 @@ light or dark), and `family` (name, URL, mark and one line for each ToolCrate ap
 
 `assets/site.css`, `assets/site.js` and `_layouts/default.html` are identical in Stagira, Lyceum,
 Telos, Kairos and Galene: they come from `admintoolcrate/toolcrate-family`, never edited here. The look and voice are `docs/family-look.md`.
+
+## Try the journal page
+
+The opening pairs the built-in courage question with Aristotle, *Nicomachean Ethics* II.1,
+1103b. The demo always shows this passage. The Android app chooses among its own passages.
+The margin shows the local date and word count. The site uses Sage and follows the system
+theme unless the visitor has chosen one.
+
+Tab into the field, type a few lines, then Tab and Enter on “Keep this page”. The shared
+journal script shows the lines as text and focuses the quotation. The page clears the field
+and the displayed copy on pagehide and pageshow. Check reload before and after keeping,
+Back after navigating away, and a fresh tab after closing. All should start empty. The
+demo sends no writing and uses no browser storage. Android draft recovery is separate.
 
 ## The phone slideshow
 

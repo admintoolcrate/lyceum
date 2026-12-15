@@ -8,12 +8,15 @@ _Last updated: 15 December 2026_
 
 ## Where the work is
 
-- Everything is on `main`. Changes go through pull requests; CI (build, unit tests, Android lint,
-  quotation check) must pass before merging. GitHub Pages publishes `docs/` from `main`.
-- **No release yet, by the owner's choice:** no Play uploads, releases or tags until asked.
-- **The new family look** ("precise and quiet": black and white, five accent themes, Geist) is on
-  `claude/new-look-lyceum`, in a pull request to `main` waiting for the owner. The shared files
-  came with lyceum#15 (merged). Shared files come only through toolcrate-family's `tools/sync.py pr`.
+- Website opening on `website/journal-opening` from `main` at `6206f0f` (#22).
+  The family look merged in #16 and the shared openings synced from toolcrate-family
+  `53ebb9c`. Specialist instructions are in #23. Shared files still come through family sync.
+- The Sage journal page uses the built-in courage prompt and a verified Aristotle passage.
+  Chromium checks passed for keyboard, both themes, reduced motion, narrow screens and
+  clearing demo text on reload, Back and close/reopen. Preview used Liquid without Jekyll.
+  All 43 quotations verified. Android build and unit tests need CI as local Gradle could
+  not resolve the Android plugin. Android drafts and lock behavior are unchanged.
+- No Play uploads, releases or tags until the owner asks. Merging to `main` publishes `docs/`.
 
 ### Branches that look stale (the owner decides; sessions don't delete branches)
 
@@ -48,11 +51,11 @@ _Last updated: 15 December 2026_
 
 ## Next, in order
 
-1. **Owner's Play steps** (`docs/play-store/RELEASE.md`, a table at the top says what's left):
+1. **Owner review** after CI passes. Check the journal opening on a phone before merging.
+2. **Owner's Play steps** (`docs/play-store/RELEASE.md`, a table at the top says what's left):
    `tools/upload_key.sh ~/keys`, create the app and upload the first bundle by hand, App content
    and listing, Drive OAuth clients, internal testers and the on-device checklist.
-2. **The new look:** merge its pull request (it publishes the website), then check it on a phone,
-   and upload the redrawn store screenshots and graphics with the first listing.
+3. Upload the redrawn store screenshots and graphics with the first listing.
 
 ## Good to know
 
