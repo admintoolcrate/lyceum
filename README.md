@@ -9,6 +9,7 @@ After you save, a short passage from Aristotle or Plato chosen to suit the day.
 
 - Free, no ads, no accounts, no analytics. Everything stays on your phone.
 - No streaks, no scores, no guilt.
+- Today shows the date and word count beside your writing or above it on smaller screens.
 - Calendar, search, tags and a weekly review.
 - Optional gentle evening reminder.
 - App lock (PIN or biometric; locks again at once, after 1 or after 5 minutes), hide in recent apps, JSON export/import, and a plain-text export to read anywhere.
