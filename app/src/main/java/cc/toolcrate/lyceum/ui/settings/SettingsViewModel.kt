@@ -77,6 +77,11 @@ class SettingsViewModel @Inject constructor(
             .fold({ "Exported. Keep the file somewhere safe; it isn't encrypted." }, { "The export didn't finish. Try again, or choose another place for the file." })
     }
 
+    fun exportText(uri: Uri) = viewModelScope.launch {
+        message.value = runCatching { files.write(uri, porter.exportText()) }
+            .fold({ "Exported. Keep the file somewhere safe; it isn't encrypted." }, { "The export didn't finish. Try again, or choose another place for the file." })
+    }
+
     fun import(uri: Uri) = viewModelScope.launch {
         message.value = try {
             porter.importJson(files.read(uri)).message

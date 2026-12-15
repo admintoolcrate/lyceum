@@ -25,7 +25,6 @@ import javax.inject.Singleton
 class ReminderNotifier @Inject constructor(@ApplicationContext private val context: Context) {
 
     fun ensureChannel() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val channel = NotificationChannel(CHANNEL, "Evening reminder", NotificationManager.IMPORTANCE_DEFAULT).apply {
             description = "A quiet nudge in the evening, if you'd like one."
             setSound(null, null)

@@ -4,7 +4,7 @@ The handover note between sessions. **Read this first; update it in the same com
 milestone** (what's done, what's next, anything a new session must know). Keep it short and true:
 facts that can be checked, not plans that already happened.
 
-_Last updated: 14 December 2026_
+_Last updated: 15 December 2026_
 
 ## Where the work is
 
@@ -37,9 +37,13 @@ _Last updated: 14 December 2026_
   later trip unlocked.
 - **Accessibility (14 December):** headings, calendar days, PIN keys, switches and text fields
   for TalkBack; the lock screen and PIN dialog scroll at 200 % text and in landscape.
+- **15 December:** Export as plain text (every page in date order, for reading anywhere; only the
+  JSON is imported); a sealed-backup round-trip test and a twenty-year scale test; any unexpected
+  Drive fault is reported instead of closing the app. CI prints lint findings on every run; what's
+  left are dependency updates, worth one deliberate upgrade PR.
 - **Quotations:** 43 passages from Aristotle and Plato in `app/src/main/resources/quotes.json`;
   `tools/verify_quotes.py` checks each at its cited page and speaker, and CI runs it.
-- **Tests:** about 130 unit and Robolectric tests, run by CI on every push.
+- **Tests:** about 135 unit and Robolectric tests, run by CI on every push.
 - **Never run on a real phone or emulator.** Screens were checked only as Robolectric renders.
 
 ## Next, in order

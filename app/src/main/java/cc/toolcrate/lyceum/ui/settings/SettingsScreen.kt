@@ -158,7 +158,10 @@ fun SettingsScreen(
             Hairline()
             Gap(12)
             SectionLabel("Your data")
-            DataSection(onBeforePicker = viewModel::expectReturn, onExport = viewModel::export, onImport = viewModel::import)
+            DataSection(
+                onBeforePicker = viewModel::expectReturn, onExport = viewModel::export,
+                onExportText = viewModel::exportText, onImport = viewModel::import,
+            )
             Gap(8)
             Text("Backup to Google Drive", style = MaterialTheme.typography.titleMedium, color = LyceumTheme.paper.ink)
             Gap(8)
