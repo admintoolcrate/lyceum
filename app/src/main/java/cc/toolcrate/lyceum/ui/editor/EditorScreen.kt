@@ -51,7 +51,7 @@ import cc.toolcrate.lyceum.ui.components.Gap
 import cc.toolcrate.lyceum.ui.components.Hairline
 import cc.toolcrate.lyceum.ui.components.AppHeader
 import cc.toolcrate.lyceum.ui.components.LyceumIdentity
-import cc.toolcrate.lyceum.ui.components.MetaDate
+import androidx.compose.ui.unit.sp
 import cc.toolcrate.lyceum.ui.theme.ButtonLabel
 import cc.toolcrate.lyceum.ui.theme.PageStyle
 import cc.toolcrate.lyceum.ui.theme.ScreenTitle
@@ -85,10 +85,10 @@ fun EditorScreen(
     BackHandler(enabled = onBack != null && state.dirty) { confirmLeave = true }
 
     Column(Modifier.fillMaxSize()) {
-        // Today starts with the family's header row: the mark and name, the date in mono, Settings
+        // Today starts with the family's header row: the mark and name, Settings
         // (docs/family-look.md, "The header and the opening"); the screen title comes under it.
         if (onBack == null) {
-            AppHeader(LyceumIdentity, meta = state.date.format(MetaDate).lowercase()) {
+            AppHeader(LyceumIdentity) {
                 IconButton(onClick = onOpenSettings) { Icon(Icons.Outlined.Settings, "Settings") }
             }
         } else {
@@ -101,18 +101,28 @@ fun EditorScreen(
                 Text(state.date.long(state.today), style = MaterialTheme.typography.headlineSmall, color = paper.ink)
             }
             Gap(16)
-            PassageLine { Text(state.prompt, style = PassageStyle, color = paper.ink) }
-            Gap(16)
-            OutlinedTextField(
-                value = state.body,
-                onValueChange = viewModel::setBody,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp).semantics { contentDescription = "The page" },
-                shape = MaterialTheme.shapes.medium,
-                placeholder = { Text("A few lines are plenty.", style = PageStyle, color = paper.muted) },
-                textStyle = PageStyle.copy(color = paper.ink),
-                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                colors = paperFieldColors(),
-            )
+            val pageField: @Composable () -> Unit = {
+                Gap(16)
+                OutlinedTextField(
+                    value = state.body,
+                    onValueChange = viewModel::setBody,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp).semantics { contentDescription = "The page" },
+                    shape = MaterialTheme.shapes.medium,
+                    placeholder = { Text("A few lines are plenty.", style = PageStyle, color = paper.muted) },
+                    textStyle = PageStyle.copy(color = paper.ink),
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                    colors = paperFieldColors(),
+                )
+            }
+            if (onBack == null) {
+                PageMargin(state.date, state.body) {
+                    Text(state.prompt, style = PassageStyle.copy(fontSize = 28.sp, lineHeight = 34.sp), color = paper.ink)
+                    pageField()
+                }
+            } else {
+                PassageLine { Text(state.prompt, style = PassageStyle, color = paper.ink) }
+                pageField()
+            }
             Gap(28)
             SectionLabel("Mood · optional")
             Gap(8)

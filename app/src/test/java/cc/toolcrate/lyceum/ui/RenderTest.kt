@@ -7,6 +7,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.Modifier
 import android.graphics.Canvas
 import android.os.Looper
@@ -127,6 +135,36 @@ class RenderTest : DbTest() {
         compose.onNodeWithText("Lyceum").assertExists()
         // Today's prompt follows the date: 19 Nov 2026 is epoch day 20776, and 20776 mod 12 = 4.
         compose.onNodeWithText(cc.toolcrate.lyceum.data.db.SeedPrompts.all[4]).assertExists()
+        compose.mainClock.autoAdvance = true
+        compose.onNodeWithContentDescription("Thursday 19 November 2026").assertIsDisplayed()
+        compose.onNodeWithContentDescription("0 words").assertIsDisplayed()
+        val field = compose.onNodeWithContentDescription("The page")
+        field.performTextInput("One")
+        compose.onNodeWithContentDescription("1 word").assertExists()
+        field.performTextInput(" more\nline")
+        compose.onNodeWithContentDescription("3 words").assertExists()
+    }
+
+    @Test
+    @Config(qualifiers = "w320dp-h640dp-xhdpi")
+    fun todayNarrowWithDoubleText() {
+        val (entries, prompts) = seed()
+        val vm = EditorViewModel(
+            SavedStateHandle(), entries, prompts, PendingGoal(), TodayWidgets(ApplicationProvider.getApplicationContext()),
+            cc.toolcrate.lyceum.data.drafts.DraftStore(java.nio.file.Files.createTempDirectory("drafts").toFile()), clock,
+        )
+        pumpUntil { vm.state.value.loaded }
+        shoot("today-narrow", ThemeMode.Light) {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 2f)) {
+                EditorScreen(onBack = null, onOpenSettings = {}, viewModel = vm)
+            }
+        }
+        compose.mainClock.autoAdvance = true
+        compose.onNodeWithText("Thursday 19 November 2026 · 0 words").assertIsDisplayed()
+        compose.onNodeWithContentDescription("The page").performScrollTo().assertIsDisplayed().performTextInput("Still writing")
+        compose.onNodeWithText("Thursday 19 November 2026 · 2 words").assertExists()
+        compose.onNodeWithText("Save").performScrollTo().assertIsDisplayed().assertIsEnabled()
     }
 
     @Test

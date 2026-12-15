@@ -14,9 +14,12 @@ What a person sees, screen by screen. Defaults are the values a fresh install st
 ## The four tabs
 
 ### Today
-- The family header row: the mark and the name, the date in mono ("thu 19 nov") and Settings; then
-  the title, "Today".
-- The day's prompt (Geist Light, with the accent line beside it). Prompts take
+- The header holds the mark, name and Settings. Below “Today”, a 44 dp margin shows
+  the page date and the number of whitespace-separated words in the body. The count is
+  calculated on screen and excludes tags and the optional lesson. Below 320 dp of
+  available writing width or above 110% text size, the date and count move above the
+  question. TalkBack gets the full date and word count without a live announcement.
+- The day's prompt uses Geist Light at 28 / 34 sp. Prompts take
   turns by date in the order set on the Prompts screen, so a day keeps one prompt all day
   (`domain/PromptRotation.kt`).
 - The page: plain text ("A few lines are plenty."), set at 17 / 27 sp so long entries read easily.

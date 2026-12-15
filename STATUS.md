@@ -8,11 +8,12 @@ _Last updated: 15 December 2026_
 
 ## Where the work is
 
-- Draft recovery on `android/journal-drafts` from `main` at `985a5e8`. A failed write
-  preserves the previous draft. The editor retries once while the edit is current.
-  Persistent storage failure can still cost the latest edits after a restart.
-  Three store tests passed in an isolated JVM run and all 43 quotations verified.
-  Check the branch Build workflow for the Android suite, including editor retry and discard.
+- Today margin on `android/today-margin` from `main` at `cd05e89` (#25). The date
+  and live body word count move above the prompt for narrow layouts and larger text.
+  See PageWordsTest and RenderTest for count, TalkBack semantics, text entry and Save
+  at 320 dp with double text. Check the branch Build workflow for results and renders.
+- Draft recovery #25 merged after CI passed. If storage remains unavailable after a
+  retry, recent edits can still be lost after a restart.
 - Website opening #24 and instructions #23 merged. The Jekyll build and Chromium checks
   passed for keyboard, both themes, reduced motion, narrow screens and clearing demo text
   on reload, Back and close/reopen. The website keeps no drafts. Shared files come from
@@ -52,9 +53,9 @@ _Last updated: 15 December 2026_
 
 ## Next, in order
 
-1. **Android identity** after draft review. Start with the Today margin, date and word
-   count. Check TalkBack, large text and keyboard space. Test draft recovery and the
-   website opening on a physical phone when available.
+1. **Android identity** next. Implement “Keep this page” with the passage below the
+   writing and reduced motion support. Refresh Play screenshots after that change.
+   Check TalkBack and the soft keyboard on a physical phone when available.
 2. **Owner's Play steps** (`docs/play-store/RELEASE.md`, a table at the top says what's left):
    `tools/upload_key.sh ~/keys`, create the app and upload the first bundle by hand, App content
    and listing, Drive OAuth clients, internal testers and the on-device checklist.
