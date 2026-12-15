@@ -1,6 +1,6 @@
 package cc.toolcrate.lyceum.ui.editor
 
-import cc.toolcrate.lyceum.ui.components.AccentPassage
+import cc.toolcrate.lyceum.ui.components.PassageLine
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -19,7 +19,7 @@ import cc.toolcrate.lyceum.quotes.Quote
 import cc.toolcrate.lyceum.ui.components.Gap
 import cc.toolcrate.lyceum.ui.components.PagePadding
 import cc.toolcrate.lyceum.ui.theme.LyceumTheme
-import cc.toolcrate.lyceum.ui.theme.QuoteStyle
+import cc.toolcrate.lyceum.ui.theme.PassageStyle
 
 /** The passage shown after saving: nothing to do but read it and close. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -46,7 +46,7 @@ fun QuoteContent(quote: Quote, onDismiss: () -> Unit) {
     ) {
         Text("Saved.", style = MaterialTheme.typography.labelMedium, color = paper.muted)
         Gap(16)
-        AccentPassage { Text("“${quote.text}”", style = QuoteStyle, color = paper.ink) }
+        PassageLine { Text("“${quote.text}”", style = PassageStyle, color = paper.ink) }
         Gap(12)
         Text(quote.attribution, style = MaterialTheme.typography.bodySmall, color = paper.muted)
         Gap(16)

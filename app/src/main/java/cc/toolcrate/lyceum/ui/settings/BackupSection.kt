@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -97,7 +96,7 @@ fun BackupSection(viewModel: BackupViewModel = hiltViewModel()) {
     )
     if (busy) {
         Gap(8)
-        LinearProgressIndicator(Modifier.fillMaxWidth(), color = paper.accent, trackColor = paper.accentSoft)
+        cc.toolcrate.lyceum.ui.components.ProgressBar()
     }
     if (settings.backupMode != BackupMode.Off) {
         settings.backupNote?.let { Gap(8); Text(it, style = MaterialTheme.typography.bodySmall, color = paper.muted) }
@@ -163,14 +162,14 @@ private fun PassphraseDialog(creating: Boolean, onDismiss: () -> Unit, onConfirm
                 )
                 Gap(12)
                 OutlinedTextField(
-                    first, { first = it }, singleLine = true, label = { Text("Passphrase") },
+                    first, { first = it }, shape = MaterialTheme.shapes.medium, singleLine = true, label = { Text("Passphrase") },
                     visualTransformation = PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), colors = paperFieldColors(),
                 )
                 if (creating) {
                     Gap(8)
                     OutlinedTextField(
-                        second, { second = it }, singleLine = true, label = { Text("Once more") },
+                        second, { second = it }, shape = MaterialTheme.shapes.medium, singleLine = true, label = { Text("Once more") },
                         visualTransformation = PasswordVisualTransformation(),
                         isError = second.isNotEmpty() && second != first,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), colors = paperFieldColors(),

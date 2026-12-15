@@ -92,6 +92,7 @@ fun PromptsScreen(onBack: () -> Unit, viewModel: PromptsViewModel = hiltViewMode
             item {
                 Column(Modifier.padding(PagePadding)) {
                     OutlinedTextField(
+                        shape = MaterialTheme.shapes.medium,
                         value = newText,
                         onValueChange = { newText = it },
                         modifier = Modifier.fillMaxWidth(),
@@ -117,7 +118,7 @@ fun PromptsScreen(onBack: () -> Unit, viewModel: PromptsViewModel = hiltViewMode
         AlertDialog(
             onDismissRequest = { editing = null },
             title = { Text("Edit prompt") },
-            text = { OutlinedTextField(text, { text = it }, colors = paperFieldColors()) },
+            text = { OutlinedTextField(text, { text = it }, shape = MaterialTheme.shapes.medium, colors = paperFieldColors()) },
             confirmButton = {
                 TextButton(onClick = { viewModel.edit(prompt.id, text); editing = null }, enabled = text.isNotBlank()) { Text("Save") }
             },

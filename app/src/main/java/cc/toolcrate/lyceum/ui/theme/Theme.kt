@@ -36,30 +36,30 @@ private fun Paper.scheme(): ColorScheme {
         surface = page, onSurface = ink,
         surfaceVariant = card, onSurfaceVariant = muted,
         surfaceContainerLowest = page, surfaceContainerLow = card,
-        surfaceContainer = card, surfaceContainerHigh = card, surfaceContainerHighest = accentSoft,
+        surfaceContainer = card, surfaceContainerHigh = raised, surfaceContainerHighest = raised,
         surfaceTint = page,
-        outline = muted, outlineVariant = hairline,
+        outline = line, outlineVariant = hairline,
         inverseSurface = ink, inverseOnSurface = page,
     )
 }
 
-/** Family shapes (docs/family-look.md): Material's small parts, 24 dp cards, 28 dp sheets. */
-private val LyceumShapes = Shapes(
+/** Family shapes (docs/family-look.md, "Shape and space"): chips 4, buttons and fields 10, cards 14, sheets 20. */
+val LyceumShapes = Shapes(
     extraSmall = RoundedCornerShape(4.dp),
     small = RoundedCornerShape(8.dp),
-    medium = RoundedCornerShape(24.dp),
-    large = RoundedCornerShape(24.dp),
-    extraLarge = RoundedCornerShape(28.dp),
+    medium = RoundedCornerShape(10.dp),
+    large = RoundedCornerShape(14.dp),
+    extraLarge = RoundedCornerShape(20.dp),
 )
 
 @Composable
-fun LyceumTheme(mode: ThemeMode = ThemeMode.System, content: @Composable () -> Unit) {
+fun LyceumTheme(mode: ThemeMode = ThemeMode.System, accent: Accent = Accent.Mono, content: @Composable () -> Unit) {
     val dark = when (mode) {
         ThemeMode.System -> isSystemInDarkTheme()
         ThemeMode.Light -> false
         ThemeMode.Dark -> true
     }
-    val paper = if (dark) PaperDark else PaperLight
+    val paper = paper(dark, accent)
     CompositionLocalProvider(LocalPaper provides paper) {
         MaterialTheme(
             colorScheme = paper.scheme(),

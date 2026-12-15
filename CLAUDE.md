@@ -21,16 +21,17 @@ Lyceum is a quiet daily reflection journal for Android. These rules hold for eve
   `docs/assets/site.css`, `site.js`, `docs/_layouts/default.html`, the fonts and family marks under
   `docs/assets/`, and `tools/family_graphics.py` are copied from its `files/`. Change them there and
   run its `tools/sync.py pr`, which opens a pull request in each app; never edit them here.
-- In short: black on white, or white on true black; Lyceum's own colours are its cover's, navy cloth
-  `#141B30` and silver foil `#C9D3EA`, and nothing else. By day the accent is the cloth with foil on it, at night
-  the foil with cloth on it; text stays ink. Accent lines under titles, above section names and
-  beside passages. EB Garamond for display moments, Inter for the rest. No spaced capitals,
-  gradients, glows, red or exclamation marks.
+- In short ("precise and quiet"): black on white, or white on true black, with neutral greys; colour
+  only from the accent theme the person picks (Mono, Slate, Sage, Dusk, Tide; Mono, the ink itself,
+  until they do). Text stays ink. Geist for everything, Geist Mono for figures and short metadata.
+  Small corners (4, 10, 14, 20 dp), a 2 dp accent line beside a passage, no rules under titles or
+  above section names. No cloth or cover colour anywhere. No spaced capitals, gradients, glows, red
+  or exclamation marks.
 - Settings and widgets are the same in every app: Theme `Light · Dark` (follows the phone until
-  chosen), a widget transparency slider (0–100 %), no accent picker or motion switch, the shared
-  section order (Appearance, the app's own, Reminders, Privacy, Your data, About).
+  chosen), Accent, Cover on opening, a widget transparency slider (0–100 %), no motion switch, the
+  shared section order (Appearance, the app's own, Reminders, Privacy, Your data, About).
 - Website: `docs/assets/site.css`, `site.js` and `_layouts/default.html` are shared (from toolcrate-family);
-  the app's colours come only from `cloth` and `foil` in `docs/_config.yml`.
+  the sites are black and white (`cloth` and `foil` in `docs/_config.yml` no longer colour them).
 
 ## Principles (non-negotiable)
 - **Free, no ads, no accounts, no analytics, no crash reporters, no trackers.** Do not add any SDK that phones home.
@@ -45,14 +46,17 @@ Lyceum is a quiet daily reflection journal for Android. These rules hold for eve
 ## Look
 - Lyceum follows the ToolCrate family look shared with Stagira, Telos, Kairos and Galene:
   **read `docs/family-look.md`** (the same file in all five repos; change it in toolcrate-family).
-- Palette in `ui/theme/Color.kt` (`PaperLight`, `PaperDark`: black on white, true black at night;
-  `accent` is the cover's navy cloth #141B30 by day and silver foil #C9D3EA at night, for what you press or have chosen, and for
-  accent lines). Use `LyceumTheme.paper` tokens (`page`, `card`, `ink`, `muted`, `hairline`, `accent`,
-  `accentSoft`). Never hard-code colours in screens.
-- EB Garamond (`Garamond`) for display moments only: the name, prompts, quotations and `ScreenTitle`;
-  Inter (`Inter`) for everything else, including dates and headlines.
-- Hairline dividers instead of shadows, no tonal elevation, generous margins (24 dp page padding),
-  24 dp cards, pill buttons.
+- Palette in `ui/theme/Color.kt`: `paper(dark, accent)` gives the tokens (`page`, `card`, `raised`,
+  `ink`, `muted`, `line`, `hairline`, `off`, `accent`, `accentSoft` (the tint), `onAccent`), and
+  `Accent` holds the five themes. Use `LyceumTheme.paper`; never hard-code colours in screens. The
+  accent is only for what you press or have chosen and the passage line.
+- Type in `ui/theme/Type.kt`: `Geist`, `GeistMono`, `LyceumTypography`, and `ScreenTitle`,
+  `BarTitle`, `PassageStyle` (prompts, quotations), `PageStyle` (a page, 17 / 27), `Meta` (mono,
+  lower case), `HeaderName`, `ButtonLabel`.
+- The first page (Today) starts with `AppHeader` (mark, name, date in mono, Settings); the cover on
+  opening is true black (`ui/components/Cover.kt`).
+- Hairline dividers instead of shadows, no tonal elevation, 20 dp page margins, `Shapes(4, 8, 10,
+  14, 20)`: buttons and fields 10 dp, chips 4 dp. Buttons are not pills.
 - Both light and dark must look right; check both when adding UI.
 
 ## Stack and layout

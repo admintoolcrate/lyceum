@@ -16,6 +16,7 @@ import cc.toolcrate.lyceum.ui.components.LyceumTopBar
 import cc.toolcrate.lyceum.ui.components.PageColumn
 import cc.toolcrate.lyceum.ui.components.SectionLabel
 import cc.toolcrate.lyceum.ui.theme.LyceumTheme
+import cc.toolcrate.lyceum.ui.theme.Meta
 
 /** The ToolCrate apps, the same list and words in every app and on every site. */
 object Family {
@@ -49,7 +50,7 @@ fun AboutScreen(onBack: () -> Unit) {
         LyceumTopBar("About", onBack = onBack)
         PageColumn {
             Text("Lyceum", style = MaterialTheme.typography.headlineLarge, color = paper.ink)
-            Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodySmall, color = paper.muted)
+            Text("version ${BuildConfig.VERSION_NAME}", style = Meta, color = paper.muted)
             Gap(16)
             Text(
                 "A quiet place for a few lines each day. Free, with no ads, no accounts and no analytics. " +
@@ -80,7 +81,7 @@ fun AboutScreen(onBack: () -> Unit) {
             Gap(24)
             SectionLabel("Fonts")
             Gap(8)
-            listOf("EB Garamond" to "licenses/eb-garamond-OFL.txt", "Inter" to "licenses/inter-OFL.txt").forEach { (name, path) ->
+            listOf("Geist and Geist Mono" to "licenses/geist-OFL.txt").forEach { (name, path) ->
                 Text(name, style = MaterialTheme.typography.titleMedium, color = paper.ink)
                 val text = runCatching { context.assets.open(path).bufferedReader().use { it.readText() } }.getOrDefault("")
                 Text(text.lineSequence().take(4).joinToString("\n"), style = MaterialTheme.typography.bodySmall, color = paper.muted)

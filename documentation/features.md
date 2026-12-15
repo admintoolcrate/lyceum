@@ -5,8 +5,8 @@ What a person sees, screen by screen. Defaults are the values a fresh install st
 
 ## Opening
 
-- **The cover.** Opened from the launcher, Lyceum shows its cover for 1.4 s: the label "Journal",
-  the open-book mark, the name, a foil line and "One quiet page a day." A tap lifts it at once. It
+- **The cover.** Opened from the launcher, Lyceum shows its cover for 1.4 s: true black, the
+  open-book mark and the name in white, "One quiet page a day." and "ToolCrate" in mono. A tap lifts it at once. It
   never shows on rotation, on returning to the app, or when opened from the widget, a shortcut or a
   notification. Settings → Appearance → *Cover on opening* (default **on**). `ui/components/Cover.kt`.
 - **The lock**, if turned on, comes next (see Privacy).
@@ -14,11 +14,12 @@ What a person sees, screen by screen. Defaults are the values a fresh install st
 ## The four tabs
 
 ### Today
-- The cloth-coloured cover band with the name and Settings.
-- The date (Inter), then the day's prompt (EB Garamond italic, accent line beside it). Prompts take
+- The family header row: the mark and the name, the date in mono ("thu 19 nov") and Settings; then
+  the title, "Today".
+- The day's prompt (Geist Light, with the accent line beside it). Prompts take
   turns by date in the order set on the Prompts screen, so a day keeps one prompt all day
   (`domain/PromptRotation.kt`).
-- The page: plain text ("A few lines are plenty.").
+- The page: plain text ("A few lines are plenty."), set at 17 / 27 sp so long entries read easily.
 - *Mood · optional*: one of five words, Heavy, Low, Even, Good, Bright. Stored as a word, never
   shown as a score or a chart.
 - *One thing I learned · optional*: a single line.
@@ -63,6 +64,7 @@ In the family's section order:
 | Section | Setting | Default |
 |---|---|---|
 | Appearance | Theme: Light · Dark (follows the phone until chosen) | follows the phone |
+| | Accent: Mono · Slate · Sage · Dusk · Tide, each a swatch beside its name | Mono |
 | | Cover on opening | on |
 | | Widget transparency, 0–100 % with a live preview | 0 % |
 | Journal | Prompts: edit, reorder, switch off, add your own, restore the built-in twelve | twelve built-in, all on |
@@ -124,4 +126,4 @@ social features, AI analysis. See `CLAUDE.md`.
 - The lock screen and the PIN dialog scroll when large text or landscape doesn't fit, so Enter
   is always reachable (`ui/AccessibilityTest`).
 
-_Last checked against the code: 14 December 2026._
+_Last checked against the code: 14 December 2026 (the new family look)._

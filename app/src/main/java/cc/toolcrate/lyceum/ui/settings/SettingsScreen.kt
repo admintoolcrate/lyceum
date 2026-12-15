@@ -24,11 +24,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -49,6 +47,15 @@ import cc.toolcrate.lyceum.ui.components.PaperChip
 import cc.toolcrate.lyceum.ui.components.SectionLabel
 import cc.toolcrate.lyceum.ui.theme.LyceumTheme
 import cc.toolcrate.lyceum.ui.theme.ThemeMode
+import cc.toolcrate.lyceum.ui.theme.Accent
+import cc.toolcrate.lyceum.ui.theme.Meta
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import cc.toolcrate.lyceum.data.settings.LockAfter
 
 @Composable
@@ -82,6 +89,9 @@ fun SettingsScreen(
                 else -> settings.theme
             }
             ChoiceLine("Theme", ThemeMode.choices, shownTheme, { it.label }, viewModel::setTheme)
+            Gap(16)
+            AccentLine(settings.accent, LyceumTheme.paper.isDark, viewModel::setAccent)
+            Gap(8)
             SettingSwitch(
                 "Cover on opening",
                 "Open on Lyceum's cover for a moment. Tap it to go straight in.",
@@ -162,6 +172,43 @@ fun SettingsScreen(
     }
 }
 
+/**
+ * Accent: the five themes, each a small swatch beside its name (docs/family-look.md, "Accent themes").
+ * Mono until you choose; the widget follows it.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun AccentLine(accent: Accent, dark: Boolean, onSelect: (Accent) -> Unit) {
+    val paper = LyceumTheme.paper
+    Text("Accent", style = MaterialTheme.typography.titleMedium, color = paper.ink)
+    Text("For what you press or have chosen. Text stays black and white.", style = MaterialTheme.typography.bodyMedium, color = paper.muted)
+    Gap(8)
+    FlowRow(
+        Modifier.selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Accent.entries.forEach { a ->
+            val on = a == accent
+            val shape = MaterialTheme.shapes.extraSmall
+            Row(
+                Modifier
+                    .heightIn(min = 48.dp)
+                    .clip(shape)
+                    .background(if (on) paper.accentSoft else paper.page)
+                    .border(1.dp, paper.line, shape)
+                    .selectable(selected = on, role = Role.RadioButton, onClick = { onSelect(a) })
+                    .padding(horizontal = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.size(12.dp).background(a.accent(dark), shape))
+                Spacer(Modifier.width(8.dp))
+                Text(a.label, style = MaterialTheme.typography.labelLarge, color = paper.ink)
+            }
+        }
+    }
+}
+
 /** A setting with a few named choices, shown as chips under its title. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -223,7 +270,7 @@ fun WidgetTransparency(percent: Int, dark: Boolean, onChange: (Int) -> Unit) {
     var value by remember(percent) { mutableFloatStateOf(percent.toFloat()) }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text("Widget transparency", style = MaterialTheme.typography.titleMedium, color = paper.ink, modifier = Modifier.weight(1f))
-        Text("${value.roundToInt()} %", style = MaterialTheme.typography.bodyMedium, color = paper.muted)
+        Text("${value.roundToInt()} %", style = Meta, color = paper.muted)
     }
     Gap(4)
     Slider(
@@ -235,24 +282,24 @@ fun WidgetTransparency(percent: Int, dark: Boolean, onChange: (Int) -> Unit) {
         colors = SliderDefaults.colors(
             thumbColor = paper.accent,
             activeTrackColor = paper.accent,
-            inactiveTrackColor = paper.hairline,
+            inactiveTrackColor = paper.off,
             activeTickColor = paper.page.copy(alpha = 0.6f),
             inactiveTickColor = paper.muted.copy(alpha = 0.5f),
         ),
         modifier = Modifier.semantics { contentDescription = "Widget transparency" },
     )
     Gap(8)
-    // A stand-in for a wallpaper: a soft, neutral two-tone, so the transparency shows.
-    val wallpaper = if (dark) listOf(Color(0xFF3A3F46), Color(0xFF1B1D21)) else listOf(Color(0xFFC9CDD3), Color(0xFF9EA4AD))
+    // A stand-in for a wallpaper: a plain mid grey, so the transparency shows (no gradients).
+    val wallpaper = if (dark) Color(0xFF3A3A3A) else Color(0xFFA8A8A8)
     Box(
-        Modifier.fillMaxWidth().height(96.dp).clip(RoundedCornerShape(24.dp))
-            .background(Brush.linearGradient(wallpaper)).padding(14.dp),
+        Modifier.fillMaxWidth().height(96.dp).clip(MaterialTheme.shapes.large)
+            .background(wallpaper).padding(14.dp),
     ) {
         Column(
-            Modifier.fillMaxSize().clip(RoundedCornerShape(18.dp))
+            Modifier.fillMaxSize().clip(MaterialTheme.shapes.large)
                 .background(paper.page.copy(alpha = 1f - value / 100f)).padding(horizontal = 14.dp, vertical = 10.dp),
         ) {
-            Text("Lyceum", style = MaterialTheme.typography.labelMedium, color = paper.accent)
+            Text("Lyceum", style = MaterialTheme.typography.labelMedium, color = paper.ink)
             Gap(2)
             Text("What did you notice today?", style = MaterialTheme.typography.bodyMedium, color = paper.ink, maxLines = 1)
         }
