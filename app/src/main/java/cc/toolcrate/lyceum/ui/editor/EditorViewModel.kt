@@ -17,6 +17,7 @@ import cc.toolcrate.lyceum.stagira.PendingGoal
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -108,7 +109,15 @@ class EditorViewModel @Inject constructor(
                 .map { if (it.dirty) it.toDraft() else null }
                 .distinctUntilChanged()
                 .debounce(DRAFT_DELAY_MS)
-                .collect { draft -> withContext(NonCancellable) { if (draft != null) drafts.put(date, draft) else drafts.clear(date) } }
+                .collect { draft ->
+                    if (draft == null) {
+                        withContext(NonCancellable) { drafts.clear(date) }
+                    } else if (!writeIfCurrent(draft)) {
+                        // A temporary storage failure must not stop later edits being saved.
+                        delay(DRAFT_DELAY_MS)
+                        writeIfCurrent(draft)
+                    }
+                }
         }
         // A goal handed over by Stagira opens on today's page, ready to keep or remove.
         if (date == today) {
@@ -121,6 +130,13 @@ class EditorViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    /** Skip stale work, especially a retry after Save or Leave. */
+    private suspend fun writeIfCurrent(draft: Draft): Boolean {
+        val current = state.value
+        if (!current.dirty || current.saving || current.toDraft() != draft) return true
+        return withContext(NonCancellable) { drafts.put(date, draft) }
     }
 
     private fun keepDraft(s: EditorState) {

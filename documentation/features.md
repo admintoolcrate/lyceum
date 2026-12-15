@@ -26,8 +26,9 @@ What a person sees, screen by screen. Defaults are the values a fresh install st
 - *Tags · optional*: typed tags plus the ones used before. Tags are trimmed, lose a leading `#`, and
   are matched ignoring case (`domain/Tags.kt`).
 - *Goal* (only when Stagira is installed and the link is on): link the page to a Stagira goal.
-- Saving shows a short passage (see Quotations). An unsaved page is never lost: it survives Android stopping the app, the app being swiped away or
-  crashing, and the phone restarting, and comes back the next time that day is opened. A page still
+- Saving shows a short passage (see Quotations). After a short pause, the editor keeps a private draft.
+  Reopening a day after a restart restores the last complete draft. If storage remains
+  unavailable, recent edits may survive only in memory or Android saved state. A page still
   being written at midnight stays on its own day until it is saved or left. "Leave" without saving lets it go.
   Today rolls over to the new day after midnight, checked whenever the app comes back.
 
@@ -131,4 +132,4 @@ social features, AI analysis. See `CLAUDE.md`.
 - The lock screen and the PIN dialog scroll when large text or landscape doesn't fit, so Enter
   is always reachable (`ui/AccessibilityTest`).
 
-_Last checked against the code: 15 December 2026 (the approved copy)._
+_Last checked against the code: 15 December 2026._
