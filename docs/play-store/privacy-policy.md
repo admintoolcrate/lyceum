@@ -42,8 +42,8 @@ Google's handling of your Drive is covered by
 
 ## Export
 
-*Export to a file* writes your pages as a plain JSON file wherever you choose. That file is **not**
-encrypted. Keep it somewhere safe.
+*Export to a file* writes your pages as a plain JSON file, and *Export as plain text* as a text file,
+wherever you choose. These files are **not** encrypted. Keep them somewhere safe.
 
 ## Stagira
 

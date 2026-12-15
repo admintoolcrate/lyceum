@@ -76,6 +76,7 @@ In the family's section order:
 | | Hide in recent apps (always on while the lock is on) | off |
 | | Hide the widget while locked (it then says only "Locked") | off |
 | Your data | Export to a file (JSON) | |
+| | Export as plain text (every page in date order, for reading; not importable) | |
 | | Import from a file (merges day by day) | |
 | | Backup to Google Drive: Off · Manual · Weekly, with a passphrase | Off |
 | About | Version, privacy, licences, the other ToolCrate apps | |
@@ -92,6 +93,8 @@ PIN. While the lock is on, the app switcher preview is blank and screenshots are
 
 ### Export, import, backup
 - Export writes every page and prompt as plain JSON wherever the person chooses.
+- Export as plain text writes every page in date order with its prompt, mood, learned line, tags
+  and goal (`domain/PlainText.kt`): a copy to read in any app, for good. Only the JSON is imported.
 - Import adds pages from a Lyceum export; where a day exists in both, the newer page is kept.
   Nothing on the phone is deleted.
 - Drive backup is the only network use. It writes one encrypted file to the app's hidden folder in
