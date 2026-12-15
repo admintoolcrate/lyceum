@@ -38,7 +38,7 @@ jobs:
       - name: Unit tests, debug APK and lint
         run: ./gradlew testDebugUnitTest assembleDebug lintDebug
       - name: Lint findings
-        if: failure()
+        if: always()
         run: cat app/build/reports/lint-results-debug.txt || true
       - uses: actions/upload-artifact@v5
         with:
