@@ -11,9 +11,9 @@ _Last updated: 14 December 2026_
 - Everything is on `main`. Changes go through pull requests; CI (build, unit tests, Android lint,
   quotation check) must pass before merging. GitHub Pages publishes `docs/` from `main`.
 - **No release yet, by the owner's choice:** no Play uploads, releases or tags until asked.
-- **Design is on hold:** the family look is being reworked in `admintoolcrate/toolcrate-family`
-  (black-and-white with switchable accent themes). No colour, font or layout changes here until
-  that lands; shared files come only through its `tools/sync.py pr`.
+- **The new family look** ("precise and quiet": black and white, five accent themes, Geist) is on
+  `claude/new-look-lyceum`, in a pull request to `main` waiting for the owner. The shared files
+  came with lyceum#15 (merged). Shared files come only through toolcrate-family's `tools/sync.py pr`.
 
 ### Branches that look stale (the owner decides; sessions don't delete branches)
 
@@ -47,8 +47,8 @@ _Last updated: 14 December 2026_
 1. **Owner's Play steps** (`docs/play-store/RELEASE.md`, a table at the top says what's left):
    `tools/upload_key.sh ~/keys`, create the app and upload the first bundle by hand, App content
    and listing, Drive OAuth clients, internal testers and the on-device checklist.
-2. **After the family look lands:** sync the shared files, redraw screens, store screenshots and
-   graphics, and check the website's slide captions.
+2. **The new look:** merge its pull request (it publishes the website), then check it on a phone,
+   and upload the redrawn store screenshots and graphics with the first listing.
 
 ## Good to know
 

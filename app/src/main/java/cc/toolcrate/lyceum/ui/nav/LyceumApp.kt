@@ -18,6 +18,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
@@ -172,16 +180,26 @@ private fun BottomBar(nav: NavHostController, routes: Set<String>) {
                         }
                     },
                     icon = { Icon(tab.icon, contentDescription = null) },
-                    label = { Text(tab.label) },
+                    label = { NavLabel(tab.label, tab.route in routes) },
                     colors = NavigationBarItemDefaults.colors(
                         selectedIconColor = paper.ink,
                         selectedTextColor = paper.ink,
-                        indicatorColor = paper.accentSoft,
+                        indicatorColor = Color.Transparent,
                         unselectedIconColor = paper.muted,
                         unselectedTextColor = paper.muted,
                     ),
                 )
             }
         }
+    }
+}
+
+/** A navigation label: Geist 500 13 sp, with a 2 dp accent bar under it when chosen. */
+@Composable
+private fun NavLabel(text: String, selected: Boolean) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(text, style = MaterialTheme.typography.labelLarge)
+        Spacer(Modifier.height(4.dp))
+        Box(Modifier.width(24.dp).height(2.dp).background(if (selected) LyceumTheme.paper.accent else Color.Transparent))
     }
 }

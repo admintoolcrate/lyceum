@@ -1,6 +1,6 @@
 package cc.toolcrate.lyceum.ui.entry
 
-import cc.toolcrate.lyceum.ui.components.AccentPassage
+import cc.toolcrate.lyceum.ui.components.PassageLine
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,7 +32,7 @@ import cc.toolcrate.lyceum.ui.components.PageColumn
 import cc.toolcrate.lyceum.ui.components.SectionLabel
 import cc.toolcrate.lyceum.ui.components.long
 import cc.toolcrate.lyceum.ui.theme.LyceumTheme
-import cc.toolcrate.lyceum.ui.theme.QuoteStyle
+import cc.toolcrate.lyceum.ui.theme.PassageStyle
 import java.time.LocalDate
 
 /** One past page, to read. Edit and delete sit in the top bar; a deletion can be undone here. */
@@ -90,9 +90,9 @@ fun EntryScreen(
 @Composable
 private fun EntryBody(entry: Entry, onOpenGoal: ((GoalRef) -> Unit)?) {
     val paper = LyceumTheme.paper
-    AccentPassage { Text(entry.prompt, style = QuoteStyle, color = paper.ink) }
+    PassageLine { Text(entry.prompt, style = PassageStyle, color = paper.ink) }
     Gap(16)
-    Text(entry.body, style = MaterialTheme.typography.bodyLarge, color = paper.ink)
+    Text(entry.body, style = cc.toolcrate.lyceum.ui.theme.PageStyle, color = paper.ink)
     Gap(24)
     Hairline()
     entry.mood?.let { Detail("Mood", it.label) }

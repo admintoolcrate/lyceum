@@ -98,11 +98,11 @@ class RenderTest : DbTest() {
         }
     }
 
-    private fun shoot(name: String, mode: ThemeMode, content: @Composable () -> Unit) {
+    private fun shoot(name: String, mode: ThemeMode, accent: cc.toolcrate.lyceum.ui.theme.Accent = cc.toolcrate.lyceum.ui.theme.Accent.Mono, content: @Composable () -> Unit) {
         // The same approach as Stagira's screenshots: advance the clock by hand, then draw the window.
         compose.mainClock.autoAdvance = false
         compose.setContent {
-            LyceumTheme(mode) { Box(Modifier.fillMaxSize().background(LyceumTheme.paper.page)) { content() } }
+            LyceumTheme(mode, accent) { Box(Modifier.fillMaxSize().background(LyceumTheme.paper.page)) { content() } }
         }
         // Flows start once the screen subscribes; give Room's threads a moment, frame by frame.
         repeat(30) {
@@ -225,7 +225,25 @@ class RenderTest : DbTest() {
 
     @Test
     fun coverPage() {
-        shoot("cover", ThemeMode.Light) { cc.toolcrate.lyceum.ui.components.CoverPage(cc.toolcrate.lyceum.ui.components.LyceumCover) }
+        shoot("cover", ThemeMode.Light) { cc.toolcrate.lyceum.ui.components.CoverPage(cc.toolcrate.lyceum.ui.components.LyceumIdentity) }
+    }
+
+    @Test
+    fun todayTideDark() {
+        val (entries, prompts) = seed()
+        val vm = EditorViewModel(SavedStateHandle(), entries, prompts, PendingGoal(), TodayWidgets(ApplicationProvider.getApplicationContext()), cc.toolcrate.lyceum.data.drafts.DraftStore(java.nio.file.Files.createTempDirectory("drafts").toFile()), clock)
+        pumpUntil { vm.state.value.loaded }
+        vm.setBody("A few lines.")
+        shoot("today-tide-dark", ThemeMode.Dark, cc.toolcrate.lyceum.ui.theme.Accent.Tide) { EditorScreen(onBack = null, onOpenSettings = {}, viewModel = vm) }
+    }
+
+    @Test
+    fun todaySlateLight() {
+        val (entries, prompts) = seed()
+        val vm = EditorViewModel(SavedStateHandle(), entries, prompts, PendingGoal(), TodayWidgets(ApplicationProvider.getApplicationContext()), cc.toolcrate.lyceum.data.drafts.DraftStore(java.nio.file.Files.createTempDirectory("drafts").toFile()), clock)
+        pumpUntil { vm.state.value.loaded }
+        vm.setBody("A few lines.")
+        shoot("today-slate-light", ThemeMode.Light, cc.toolcrate.lyceum.ui.theme.Accent.Slate) { EditorScreen(onBack = null, onOpenSettings = {}, viewModel = vm) }
     }
 
     @Test

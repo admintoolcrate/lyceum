@@ -50,8 +50,7 @@ import cc.toolcrate.lyceum.ui.journal.JournalScreen
 import cc.toolcrate.lyceum.ui.journal.JournalViewModel
 import cc.toolcrate.lyceum.ui.search.SearchScreen
 import cc.toolcrate.lyceum.ui.search.SearchViewModel
-import cc.toolcrate.lyceum.ui.theme.Garamond
-import cc.toolcrate.lyceum.ui.theme.Inter
+import cc.toolcrate.lyceum.ui.theme.Accent
 import cc.toolcrate.lyceum.ui.theme.LyceumTheme
 import cc.toolcrate.lyceum.ui.theme.ThemeMode
 import cc.toolcrate.lyceum.ui.week.WeekScreen
@@ -72,7 +71,7 @@ import java.time.ZoneOffset
 
 /**
  * The Play Store icon, feature graphic and phone screenshots, drawn from the real app with
- * made-up pages. Run with: ./gradlew testDebugUnitTest -Pstore=true
+ * made-up pages. Dark comes first (docs/family-look.md, "Dark first"). Run with: ./gradlew testDebugUnitTest -Pstore=true
  * Output: app/build/store/ (copy what you want into docs/play-store/).
  */
 @RunWith(RobolectricTestRunner::class)
@@ -107,10 +106,10 @@ class StoreGraphics : DbTest() {
         entries to prompts
     }
 
-    private fun shoot(name: String, mode: ThemeMode = ThemeMode.Light, content: @Composable () -> Unit) {
+    private fun shoot(name: String, mode: ThemeMode = ThemeMode.Light, accent: Accent = Accent.Mono, content: @Composable () -> Unit) {
         compose.mainClock.autoAdvance = false
         compose.setContent {
-            LyceumTheme(mode) { Box(Modifier.fillMaxSize().background(LyceumTheme.paper.page)) { content() } }
+            LyceumTheme(mode, accent) { Box(Modifier.fillMaxSize().background(LyceumTheme.paper.page)) { content() } }
         }
         repeat(30) {
             compose.mainClock.advanceTimeBy(100)
@@ -131,7 +130,7 @@ class StoreGraphics : DbTest() {
         vm.setBody("Finished the hard conversation I had been putting off. My voice shook, but I said what I meant.")
         vm.toggleMood(Mood.Good)
         vm.setLearned("The dread is bigger than the thing")
-        shoot("1-today") { EditorScreen(onBack = null, onOpenSettings = {}, viewModel = vm) }
+        shoot("1-today", ThemeMode.Dark) { EditorScreen(onBack = null, onOpenSettings = {}, viewModel = vm) }
     }
 
     @Test
@@ -148,7 +147,7 @@ class StoreGraphics : DbTest() {
                 Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.32f)))
                 Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Bottom) {
                     Box(
-                        Modifier.background(LyceumTheme.paper.card, RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+                        Modifier.background(LyceumTheme.paper.card, RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
                             .padding(top = 36.dp, bottom = 24.dp),
                     ) { QuoteContent(QuoteChooser.choose(saved)) {} }
                 }
@@ -160,7 +159,7 @@ class StoreGraphics : DbTest() {
     fun s3_journal() {
         val (entries, _) = seed()
         val vm = JournalViewModel(entries, clock)
-        shoot("3-journal") { JournalScreen(onOpen = {}, onWrite = {}, onOpenSettings = {}, viewModel = vm) }
+        shoot("3-journal", accent = Accent.Sage) { JournalScreen(onOpen = {}, onWrite = {}, onOpenSettings = {}, viewModel = vm) }
     }
 
     @Test
@@ -178,5 +177,5 @@ class StoreGraphics : DbTest() {
     }
 
     // The Play icon and feature graphic are drawn by tools/family_graphics.py, shared by all
-    // four ToolCrate apps (docs/family-look.md), so they match Stagira's exactly.
+    // five ToolCrate apps (docs/family-look.md), so they match Stagira's exactly.
 }

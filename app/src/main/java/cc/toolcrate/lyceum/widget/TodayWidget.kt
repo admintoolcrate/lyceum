@@ -25,7 +25,7 @@ import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.semantics.contentDescription
 import androidx.glance.semantics.semantics
-import androidx.glance.text.FontFamily
+import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
@@ -53,7 +53,7 @@ import androidx.glance.color.ColorProvider as DayNight
 
 /**
  * Today's prompt on the home screen; a tap opens today's page. Drawn the family way
- * (docs/family-look.md): the theme's page colour as see-through as Settings says, the name on the first line, plain
+ * (docs/family-look.md): the system sans (widgets can't load Geist), the theme's page colour as see-through as Settings says, the name on the first line, plain
  * words, nothing that counts days. With the lock on and "Hide the widget while locked" set, it
  * says only "Locked".
  */
@@ -83,17 +83,17 @@ class TodayWidget : GlanceAppWidget() {
         val date = today.format(DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.getDefault()))
         provideContent {
             Column(
-                GlanceModifier.fillMaxSize().background(colours.background).cornerRadius(24.dp).padding(16.dp)
+                GlanceModifier.fillMaxSize().background(colours.background).cornerRadius(14.dp).padding(16.dp)
                     .clickable(actionStartActivity(open))
                     .semantics { contentDescription = if (prompt == null) "Lyceum, locked" else "Lyceum, today's prompt: $prompt" },
                 verticalAlignment = Alignment.Top,
             ) {
-                Text("Lyceum", style = TextStyle(color = colours.accent, fontSize = 13.sp))
+                Text("Lyceum", style = TextStyle(color = colours.ink, fontSize = 13.sp, fontWeight = FontWeight.Medium))
                 Spacer(GlanceModifier.height(6.dp))
                 if (prompt == null) {
                     Text("Locked", style = TextStyle(color = colours.ink, fontSize = 17.sp))
                 } else {
-                    Text(prompt, style = TextStyle(color = colours.ink, fontSize = 19.sp, fontFamily = FontFamily.Serif), maxLines = 4)
+                    Text(prompt, style = TextStyle(color = colours.ink, fontSize = 17.sp), maxLines = 4)
                     Spacer(GlanceModifier.height(8.dp))
                     Text(
                         if (written) "$date · written" else date,
@@ -107,13 +107,12 @@ class TodayWidget : GlanceAppWidget() {
 
 /**
  * The widget's colours: the theme's page colour, made as see-through as the widget transparency
- * slider says, with ink text and Lyceum's accent for its name.
+ * slider says, with ink text. The widget has no button, so nothing in it takes the accent.
  */
 internal class WidgetColours(
     val background: ColorProvider,
     val ink: ColorProvider,
     val muted: ColorProvider,
-    val accent: ColorProvider,
 ) {
     companion object {
         fun of(transparencyPercent: Int, theme: ThemeMode): WidgetColours {
@@ -129,7 +128,6 @@ internal class WidgetColours(
                 background = follow(light.page.copy(alpha = opacity), dark.page.copy(alpha = opacity)),
                 ink = follow(light.ink, dark.ink),
                 muted = follow(light.muted, dark.muted),
-                accent = follow(light.accent, dark.accent),
             )
         }
     }

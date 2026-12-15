@@ -6,6 +6,7 @@ import cc.toolcrate.lyceum.data.settings.Settings
 import cc.toolcrate.lyceum.data.settings.SettingsStore
 import cc.toolcrate.lyceum.data.settings.LockAfter
 import cc.toolcrate.lyceum.widget.TodayWidgets
+import cc.toolcrate.lyceum.ui.theme.Accent
 import cc.toolcrate.lyceum.reminder.ReminderScheduler
 import cc.toolcrate.lyceum.backup.DocumentIo
 import cc.toolcrate.lyceum.backup.JournalCodec
@@ -39,6 +40,11 @@ class SettingsViewModel @Inject constructor(
 
     fun setTheme(mode: ThemeMode) = viewModelScope.launch {
         store.setTheme(mode)
+        widgets.refresh()
+    }
+
+    fun setAccent(accent: Accent) = viewModelScope.launch {
+        store.setAccent(accent)
         widgets.refresh()
     }
 
