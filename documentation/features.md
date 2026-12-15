@@ -104,7 +104,9 @@ PIN. While the lock is on, the app switcher preview is blank and screenshots are
 - Import adds pages from a Lyceum export; where a day exists in both, the newer page is kept.
   Nothing on the phone is deleted.
 - Drive backup is the only network use. It writes one encrypted file to the app's hidden folder in
-  the person's own Drive: on demand (Manual) or weekly on Wi-Fi with battery not low (Weekly).
+  the person's own Drive: on demand (Manual) or weekly on Wi-Fi with battery not low (Weekly). If the weekly backup
+  meets a passing problem (no connection, Google busy), it tries again up to three times over the
+  next hours before leaving a note in Settings.
   Restore merges like import. See [data.md](data.md) and `docs/drive-setup.md`.
 
 ## The widget

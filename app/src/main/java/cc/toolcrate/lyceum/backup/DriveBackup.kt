@@ -1,5 +1,6 @@
 package cc.toolcrate.lyceum.backup
 
+import androidx.work.BackoffPolicy
 import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.NetworkType
@@ -9,6 +10,7 @@ import cc.toolcrate.lyceum.backup.drive.DriveClient
 import cc.toolcrate.lyceum.backup.drive.DriveException
 import cc.toolcrate.lyceum.data.settings.BackupMode
 import cc.toolcrate.lyceum.data.settings.SettingsStore
+import cc.toolcrate.lyceum.domain.BackupRetry
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import java.time.Clock
@@ -17,7 +19,12 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /** What happened, in words for the user. */
-data class Outcome(val ok: Boolean, val message: String)
+data class Outcome(
+    val ok: Boolean,
+    val message: String,
+    /** A passing problem (no connection, Google busy), worth trying again soon. */
+    val passing: Boolean = false,
+)
 
 /** Sealed backups to, and restores from, the user's own Google Drive. */
 @Singleton
@@ -54,6 +61,8 @@ class DriveBackup @Inject constructor(
             vault.save(requireNotNull(weeklyKey))
             val request = PeriodicWorkRequestBuilder<BackupWorker>(7, TimeUnit.DAYS)
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.UNMETERED).setRequiresBatteryNotLow(true).build())
+                // A passing problem is tried again from half an hour later (BackupRetry).
+                .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.MINUTES)
                 .build()
             workManager.enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.UPDATE, request)
         } else {
@@ -79,9 +88,10 @@ class DriveBackup @Inject constructor(
             false,
             if (e.code == 401 || e.code == 403) "Google Drive refused access. Try connecting again."
             else "Google Drive had a problem (${e.code}). Try again later.",
+            passing = BackupRetry.isPassing(e.code),
         )
     } catch (e: IOException) {
-        Outcome(false, "Google Drive couldn't be reached. Check the connection and try again.")
+        Outcome(false, "Google Drive couldn't be reached. Check the connection and try again.", passing = BackupRetry.isPassing(null))
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
