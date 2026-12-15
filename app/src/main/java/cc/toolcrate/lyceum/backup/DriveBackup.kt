@@ -10,6 +10,7 @@ import cc.toolcrate.lyceum.backup.drive.DriveException
 import cc.toolcrate.lyceum.data.settings.BackupMode
 import cc.toolcrate.lyceum.data.settings.SettingsStore
 import java.io.IOException
+import kotlinx.coroutines.CancellationException
 import java.time.Clock
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
@@ -81,6 +82,12 @@ class DriveBackup @Inject constructor(
         )
     } catch (e: IOException) {
         Outcome(false, "Google Drive couldn't be reached. Check the connection and try again.")
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        // Anything else is a fault, not the person's: say so plainly rather than close the app.
+        // A restore writes all of its pages or none, so the journal is as it was.
+        Outcome(false, "That didn't work, and nothing on this phone was changed. Try again later.")
     }
 
     companion object {
