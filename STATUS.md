@@ -8,10 +8,12 @@ _Last updated: 15 December 2026_
 
 ## Where the work is
 
-- Today margin on `android/today-margin` from `main` at `cd05e89` (#25). The date
+- Today margin in #26 on `android/today-margin` from `main` at `cd05e89` (#25). The date
   and live body word count move above the prompt for narrow layouts and larger text.
   See PageWordsTest and RenderTest for count, TalkBack semantics, text entry and Save
-  at 320 dp with double text. Check the branch Build workflow for results and renders.
+  at 320 dp with double text. Build #70 passed unit tests, debug APK, lint and all 43
+  quotation checks at `f062321`. Reviewed light, dark and narrow renders and refreshed
+  the Today images in `docs/screens/`. Local Gradle could not resolve the Android plugin.
 - Draft recovery #25 merged after CI passed. If storage remains unavailable after a
   retry, recent edits can still be lost after a restart.
 - Website opening #24 and instructions #23 merged. The Jekyll build and Chromium checks
