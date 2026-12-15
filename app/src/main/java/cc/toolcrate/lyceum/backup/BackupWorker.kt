@@ -8,6 +8,7 @@ import cc.toolcrate.lyceum.backup.drive.DriveAccess
 import cc.toolcrate.lyceum.backup.drive.DriveAuth
 import cc.toolcrate.lyceum.data.settings.BackupMode
 import cc.toolcrate.lyceum.data.settings.SettingsStore
+import cc.toolcrate.lyceum.domain.BackupRetry
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 
@@ -30,8 +31,11 @@ class BackupWorker @AssistedInject constructor(
         return when (val access = auth.authorizeSilently()) {
             is DriveAccess.Granted -> {
                 val outcome = backup.backUp(access.token, key)
-                if (!outcome.ok) settings.setBackupNote(outcome.message)
-                Result.success()
+                when (BackupRetry.next(outcome.ok, outcome.passing, runAttemptCount)) {
+                    BackupRetry.Next.Done -> Result.success()
+                    BackupRetry.Next.TryAgain -> Result.retry()
+                    BackupRetry.Next.LeaveNote -> { settings.setBackupNote(outcome.message); Result.success() }
+                }
             }
             is DriveAccess.Failed -> { settings.setBackupNote(access.reason); Result.success() }
             is DriveAccess.NeedsUser -> Result.success()
