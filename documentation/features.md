@@ -36,11 +36,13 @@ What a person sees, screen by screen. Defaults are the values a fresh install st
 - The pages beneath it, newest first, each with its mood word, learned line and tags.
 - Tapping a day opens its page, or a blank page for that day if there is none; past days can be
   written.
+- A month with no pages says "No pages this month. The calendar keeps no score."
 
 ### Search
 - Matches words in the page and the learned line as prefixes ("kind wor" finds "kindness" and
   "words"), and tags too (`domain/SearchQuery.kt`). Tags already used are offered as chips.
-- Results show an excerpt around the first match.
+- Results show an excerpt around the first match. With none: "Nothing matches that. Try a single
+  word or a tag."
 
 ### Week
 - Monday to Sunday, with arrows for earlier weeks. Gathers *What you learned*, *How the days felt*
@@ -78,7 +80,7 @@ In the family's section order:
 | Your data | Export to a file (JSON) | |
 | | Import from a file (merges day by day) | |
 | | Backup to Google Drive: Off · Manual · Weekly, with a passphrase | Off |
-| About | Version, privacy, licences, the other ToolCrate apps | |
+| About | Version, privacy, licences, and the other ToolCrate apps, each with its one-line promise (the same lines as `family:` in `docs/_config.yml`) | |
 
 ### Reminder
 One gentle notification at the chosen time, only on days with no page yet; never mentions missed
@@ -126,4 +128,4 @@ social features, AI analysis. See `CLAUDE.md`.
 - The lock screen and the PIN dialog scroll when large text or landscape doesn't fit, so Enter
   is always reachable (`ui/AccessibilityTest`).
 
-_Last checked against the code: 14 December 2026 (the new family look)._
+_Last checked against the code: 15 December 2026 (the approved copy)._

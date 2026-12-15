@@ -59,4 +59,8 @@ cd docs && jekyll serve
 
 Look at the home page in light, dark and at phone width (390 px), and check the console is clean.
 
-_Last checked against the site: 14 December 2026._
+The words on the home page, the footer blurb, the family lines and the store listing are the
+approved ones in toolcrate-family's `design/copy.md` (section "Lyceum" and "The family row").
+Change them there first.
+
+_Last checked against the site: 15 December 2026._

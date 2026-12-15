@@ -107,7 +107,7 @@ fun JournalScreen(
             Gap(20)
             Hairline()
             if (state.entries.isEmpty()) {
-                EmptyNote("No pages this month.")
+                EmptyNote("No pages this month. The calendar keeps no score.")
             } else {
                 state.entries.asReversed().forEach { entry ->
                     EntryCard(entry, state.today, onClick = { onOpen(entry.date) })
