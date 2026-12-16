@@ -76,4 +76,4 @@ The words on the home page, the footer blurb, the family lines and the store lis
 approved ones in toolcrate-family's `design/copy.md` (section "Lyceum" and "The family row").
 Change them there first.
 
-_Last checked against the site: 15 December 2026._
+_Last checked against the site: 16 December 2026._
