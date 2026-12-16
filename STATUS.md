@@ -8,7 +8,7 @@ _Last updated: 16 December 2026_
 
 ## Where the work is
 
-- **Lyceum's identity** (`claude/lyceum-keep-page`, in a pull request): "Keep this page" (the
+- **Lyceum's identity** (merged to `main` in #30): "Keep this page" (the
   words step back, a hairline draws, the passage answers below; 200 ms, instant with animations
   off) replaces the bottom sheet; the week lives in the margin (each day in mono, the first words
   of its page and its word count); Sage is the home accent; the store screenshots lead with
