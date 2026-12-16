@@ -70,12 +70,12 @@ fun AboutScreen(onBack: () -> Unit) {
             SectionLabel("Quotations")
             Gap(8)
             Text(
-                "Passages from Aristotle (Nicomachean Ethics, tr. H. Rackham, 1926; Rhetoric, tr. J. H. Freese, 1926) " +
-                    "and Plato (Apology, Crito and Phaedrus, tr. H. N. Fowler, 1914; Theaetetus, tr. Fowler, 1921; " +
-                    "Gorgias, tr. W. R. M. Lamb, 1925; Laws, tr. R. G. Bury, 1926; Republic I–V, tr. P. Shorey, 1930), " +
-                    "as published by the Perseus Digital Library under CC BY-SA 4.0. Socrates wrote nothing: " +
-                    "his words are quoted as he speaks in Plato's dialogues. Each passage is the translator's " +
-                    "words, shown as a whole sentence and checked against the translation it cites.",
+                "Passages from Aristotle, Plato, Xenophon, Isocrates, Epictetus, Epicurus (in Diogenes " +
+                    "Laertius), Cicero and Plutarch, in translations published between 1874 and 1930 (Rackham, " +
+                    "Freese, Fowler, Lamb, Bury, Shorey, Marchant, Miller, Norlin, Long, Hicks, Falconer, Babbitt, " +
+                    "and Goodwin's revised Morals), as published by the Perseus Digital Library under CC BY-SA 4.0. " +
+                    "Socrates wrote nothing: his words are quoted as he speaks in Plato's dialogues. Each passage " +
+                    "is the translator's words, shown as a whole sentence and checked against the translation it cites.",
                 style = MaterialTheme.typography.bodyMedium, color = paper.ink,
             )
             Gap(24)

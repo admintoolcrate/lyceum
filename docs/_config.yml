@@ -8,7 +8,7 @@ description: A quiet daily reflection journal for Android.
 repo: "https://github.com/admintoolcrate/lyceum"
 footer_blurb: One question a day. Free, private, no ads, no account.
 og_alt: "Lyceum: One quiet page a day. A daily journal for Android."
-credits: "Quotations from Aristotle and Plato in public-domain translations (Rackham, Freese, Fowler, Lamb, Bury, Shorey), via the Perseus Digital Library (CC BY-SA 4.0)."
+credits: "Quotations from Aristotle, Plato, Xenophon, Isocrates, Epictetus, Epicurus, Cicero and Plutarch in public-domain translations, via the Perseus Digital Library (CC BY-SA 4.0)."
 plugins:
   - jekyll-redirect-from
   # Writes /sitemap.xml for search engines (supported by GitHub Pages).

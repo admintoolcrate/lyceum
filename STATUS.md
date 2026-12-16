@@ -60,8 +60,12 @@ _Last updated: 16 December 2026_
   holds every theme to WCAG AA for text. Not covered by it: field and chip outlines (`line`) are
   about 1.5:1 against the page, below the 3:1 WCAG asks of component boundaries; a family-look
   decision.
-- **Quotations:** 43 passages from Aristotle and Plato in `app/src/main/resources/quotes.json`;
-  `tools/verify_quotes.py` checks each at its cited page and speaker, and CI runs it.
+- **Quotations:** 517 passages in `app/src/main/resources/quotes.json` (the owner asked for at
+  least 500, Stoics included): Aristotle, Plato, Epictetus, Epicurus (via Diogenes Laertius),
+  Cicero, Plutarch, Isocrates and Xenophon, all 1874–1930 translations on Perseus.
+  `tools/verify_quotes.py` checks each at its cited place and speaker, and that the work's year
+  is the Perseus file's own edition; CI runs it. Marcus Aurelius and Seneca have no English text
+  on Perseus, so they can't be verified and aren't used.
 - **Tests:** about 135 unit and Robolectric tests, run by CI on every push.
 - **Never run on a real phone or emulator.** Screens were checked only as Robolectric renders.
 

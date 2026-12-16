@@ -74,6 +74,385 @@
       "year": 1926,
       "refs": "stephanus",
       "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg034/tlg0059.tlg034.perseus-eng2.xml"
+    },
+    "philebus": {
+      "author": "Plato",
+      "title": "Philebus",
+      "translator": "H. N. Fowler",
+      "year": 1925,
+      "refs": "stephanus",
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg010/tlg0059.tlg010.perseus-eng2.xml"
+    },
+    "symposium": {
+      "author": "Plato",
+      "title": "Symposium",
+      "translator": "W. R. M. Lamb",
+      "year": 1925,
+      "refs": "stephanus",
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg011/tlg0059.tlg011.perseus-eng2.xml"
+    },
+    "laches": {
+      "author": "Plato",
+      "title": "Laches",
+      "translator": "W. R. M. Lamb",
+      "year": 1924,
+      "refs": "stephanus",
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg019/tlg0059.tlg019.perseus-eng2.xml"
+    },
+    "euthydemus": {
+      "author": "Plato",
+      "title": "Euthydemus",
+      "translator": "W. R. M. Lamb",
+      "year": 1924,
+      "refs": "stephanus",
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0059/tlg021/tlg0059.tlg021.perseus-eng2.xml"
+    },
+    "discourses": {
+      "author": "Epictetus",
+      "title": "Discourses",
+      "translator": "G. Long",
+      "year": 1890,
+      "refs": "parts",
+      "cite": [
+        "div:book",
+        "div:chapter"
+      ],
+      "roman": true,
+      "note": "Arrian's record of Epictetus's teaching. Words in an unnamed <said> are an interlocutor's or a quotation, and are not used.",
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0557/tlg001/tlg0557.tlg001.perseus-eng3.xml"
+    },
+    "enchiridion": {
+      "author": "Epictetus",
+      "title": "Enchiridion",
+      "translator": "G. Long",
+      "year": 1890,
+      "refs": "parts",
+      "cite": [
+        "div:chapter"
+      ],
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0557/tlg002/tlg0557.tlg002.perseus-eng3.xml"
+    },
+    "memorabilia": {
+      "author": "Xenophon",
+      "title": "Memorabilia",
+      "translator": "E. C. Marchant",
+      "year": 1923,
+      "refs": "parts",
+      "cite": [
+        "div:book",
+        "div:chapter",
+        "div:section"
+      ],
+      "roman": true,
+      "note": "Speech is not marked by speaker here, so only Xenophon's own narration is used.",
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0032/tlg002/tlg0032.tlg002.perseus-eng2.xml"
+    },
+    "lives": {
+      "author": "Diogenes Laertius",
+      "title": "Lives of Eminent Philosophers",
+      "translator": "R. D. Hicks",
+      "year": 1925,
+      "refs": "parts",
+      "cite": [
+        "div:book",
+        "div:section"
+      ],
+      "roman": true,
+      "speaker": "Epicurus",
+      "onlySections": [
+        [
+          "10",
+          35,
+          116
+        ],
+        [
+          "10",
+          122,
+          135
+        ],
+        [
+          "10",
+          139,
+          154
+        ]
+      ],
+      "note": "Only Epicurus's own words as Diogenes gives them whole: the letters to Herodotus (X.35–83), Pythocles (X.84–116) and Menoeceus (X.122–135), and the Principal Doctrines (X.139–154).",
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml"
+    },
+    "duties": {
+      "author": "Cicero",
+      "title": "On Duties",
+      "translator": "W. Miller",
+      "year": 1913,
+      "refs": "parts",
+      "cite": [
+        "div:book",
+        "ms:section"
+      ],
+      "roman": true,
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/phi055/phi0474.phi055.perseus-eng1.xml"
+    },
+    "oldage": {
+      "author": "Cicero",
+      "title": "On Old Age",
+      "translator": "W. A. Falconer",
+      "year": 1923,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "speakerNames": {
+        "Marcus_Porcius_Cato": "Cato",
+        "Gaius_Laelius": "Laelius",
+        "Scipio_Aemilianus": "Scipio"
+      },
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/phi051/phi0474.phi051.perseus-eng2.xml"
+    },
+    "friendship": {
+      "author": "Cicero",
+      "title": "On Friendship",
+      "translator": "W. A. Falconer",
+      "year": 1923,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "speakerNames": {
+        "Gaius_Laelius": "Laelius",
+        "Quintus_Mucius_Scaevola": "Scaevola",
+        "Gaius_Fannius": "Fannius"
+      },
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/phi052/phi0474.phi052.perseus-eng2.xml"
+    },
+    "children": {
+      "author": "Plutarch",
+      "title": "The Education of Children",
+      "translator": "F. C. Babbitt",
+      "year": 1927,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg067/tlg0007.tlg067.perseus-eng3.xml"
+    },
+    "listening": {
+      "author": "Plutarch",
+      "title": "On Listening to Lectures",
+      "translator": "F. C. Babbitt",
+      "year": 1927,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg069/tlg0007.tlg069.perseus-eng3.xml"
+    },
+    "flatterer": {
+      "author": "Plutarch",
+      "title": "How to Tell a Flatterer from a Friend",
+      "translator": "F. C. Babbitt",
+      "year": 1927,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg070/tlg0007.tlg070.perseus-eng3.xml"
+    },
+    "progress": {
+      "author": "Plutarch",
+      "title": "On Progress in Virtue",
+      "translator": "F. C. Babbitt",
+      "year": 1927,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg071/tlg0007.tlg071.perseus-eng3.xml"
+    },
+    "enemies": {
+      "author": "Plutarch",
+      "title": "How to Profit by One's Enemies",
+      "translator": "F. C. Babbitt",
+      "year": 1928,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg072/tlg0007.tlg072.perseus-eng3.xml"
+    },
+    "manyfriends": {
+      "author": "Plutarch",
+      "title": "On Having Many Friends",
+      "translator": "F. C. Babbitt",
+      "year": 1928,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg073/tlg0007.tlg073.perseus-eng3.xml"
+    },
+    "virtuevice": {
+      "author": "Plutarch",
+      "title": "Virtue and Vice",
+      "translator": "F. C. Babbitt",
+      "year": 1928,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg075/tlg0007.tlg075.perseus-eng3.xml"
+    },
+    "apollonius": {
+      "author": "Plutarch",
+      "title": "A Letter of Condolence to Apollonius",
+      "translator": "F. C. Babbitt",
+      "year": 1928,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg076/tlg0007.tlg076.perseus-eng3.xml"
+    },
+    "keepingwell": {
+      "author": "Plutarch",
+      "title": "Advice About Keeping Well",
+      "translator": "F. C. Babbitt",
+      "year": 1928,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg077/tlg0007.tlg077.perseus-eng3.xml"
+    },
+    "demonicus": {
+      "author": "Isocrates",
+      "title": "To Demonicus",
+      "translator": "G. Norlin",
+      "year": 1928,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0010/tlg007/tlg0010.tlg007.perseus-eng2.xml"
+    },
+    "nicocles": {
+      "author": "Isocrates",
+      "title": "To Nicocles",
+      "translator": "G. Norlin",
+      "year": 1928,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0010/tlg013/tlg0010.tlg013.perseus-eng2.xml"
+    },
+    "poetry": {
+      "author": "Plutarch",
+      "title": "How the Young Man Should Study Poetry",
+      "translator": "F. C. Babbitt",
+      "year": 1927,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg068/tlg0007.tlg068.perseus-eng3.xml"
+    },
+    "anger": {
+      "author": "Plutarch",
+      "title": "On the Cure of Anger",
+      "translator": "W. Dillingham, rev. W. W. Goodwin",
+      "year": 1874,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "speakerNames": {
+        "Fundanus": "Fundanus",
+        "Sylla": "Sylla"
+      },
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg095/tlg0007.tlg095.perseus-eng4.xml"
+    },
+    "tranquillity": {
+      "author": "Plutarch",
+      "title": "On the Tranquillity of the Mind",
+      "translator": "M. Morgan, rev. W. W. Goodwin",
+      "year": 1874,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg096/tlg0007.tlg096.perseus-eng4.xml"
+    },
+    "brotherly": {
+      "author": "Plutarch",
+      "title": "On Brotherly Love",
+      "translator": "J. Thomson, rev. W. W. Goodwin",
+      "year": 1874,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg097/tlg0007.tlg097.perseus-eng4.xml"
+    },
+    "talkativeness": {
+      "author": "Plutarch",
+      "title": "On Talkativeness",
+      "translator": "J. Philips, rev. W. W. Goodwin",
+      "year": 1874,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0007/tlg101/tlg0007.tlg101.perseus-eng4.xml"
+    },
+    "cyprians": {
+      "author": "Isocrates",
+      "title": "Nicocles or the Cyprians",
+      "translator": "G. Norlin",
+      "year": 1928,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0010/tlg014/tlg0010.tlg014.perseus-eng2.xml"
+    },
+    "antidosis": {
+      "author": "Isocrates",
+      "title": "Antidosis",
+      "translator": "G. Norlin",
+      "year": 1928,
+      "refs": "parts",
+      "cite": [
+        "div:section"
+      ],
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0010/tlg019/tlg0010.tlg019.perseus-eng2.xml"
+    },
+    "agesilaus": {
+      "author": "Xenophon",
+      "title": "Agesilaus",
+      "translator": "E. C. Marchant",
+      "year": 1925,
+      "refs": "parts",
+      "cite": [
+        "div:chapter",
+        "div:section"
+      ],
+      "note": "Speech is not marked by speaker here, so only Xenophon's own narration is used.",
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0032/tlg009/tlg0032.tlg009.perseus-eng2.xml"
+    },
+    "cyropaedia": {
+      "author": "Xenophon",
+      "title": "Cyropaedia",
+      "translator": "W. Miller",
+      "year": 1914,
+      "refs": "parts",
+      "cite": [
+        "div:book",
+        "div:chapter",
+        "div:section"
+      ],
+      "roman": true,
+      "note": "Speech is not marked by speaker here, so only Xenophon's own narration is used.",
+      "source": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0032/tlg007/tlg0032.tlg007.perseus-eng2.xml"
     }
   },
   "quotes": [
@@ -344,6 +723,2933 @@
       "ref": "155d",
       "speaker": "Socrates",
       "theme": "Practice"
+    },
+    {
+      "text": "If you choose, you are free; if you choose, you will blame no one: you will charge no one.",
+      "work": "discourses",
+      "ref": "I.17",
+      "theme": "Choice"
+    },
+    {
+      "text": "Only show that you know this, how never to be disappointed in your desire and how never to fall into that which you would avoid.",
+      "work": "discourses",
+      "ref": "II.1",
+      "theme": "Balance"
+    },
+    {
+      "text": "Show me a man who is sick and happy, in danger and happy, dying and happy, in exile and happy, in disgrace and happy.",
+      "work": "discourses",
+      "ref": "II.19",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Generally then if you would make any thing a habit, do it; if you would not make it a habit, do not do it, but accustom yourself to do something else in place of it.",
+      "work": "discourses",
+      "ref": "II.18",
+      "theme": "Habit"
+    },
+    {
+      "text": "It is even sufficient if you resort to the society of noble and just men, and compare yourself with them, whether you find one who is living or dead.",
+      "work": "discourses",
+      "ref": "II.18",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Every habit and faculty is maintained and increased by the corresponding actions: the habit of walking by walking, the habit of running by running.",
+      "work": "discourses",
+      "ref": "II.18",
+      "theme": "Habit"
+    },
+    {
+      "text": "The physician will hinder you from drinking; but he cannot prevent you from bearing thirst well: and he will hinder you from eating; but he cannot prevent you from bearing hunger well.",
+      "work": "discourses",
+      "ref": "III.10",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Man, if you are anything, both walk alone and talk to yourself, and do not hide yourself in the chorus.",
+      "work": "discourses",
+      "ref": "III.14",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Practise, man, if you are irritable, to endure if you are abused, not to be vexed if you are treated with dishonour.",
+      "work": "discourses",
+      "ref": "III.12",
+      "theme": "Practice"
+    },
+    {
+      "text": "Only do not make a proud display of it, nor boast of it; but shew it by your acts; and if no man perceives it, be satisfied that you are yourself in a healthy state and happy.",
+      "work": "discourses",
+      "ref": "III.24",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Keep by every means what is your own; do not desire what belongs to others.",
+      "work": "discourses",
+      "ref": "I.25",
+      "theme": "Balance"
+    },
+    {
+      "text": "Always remember what is your own, and what belongs to another; and you will not be disturbed.",
+      "work": "discourses",
+      "ref": "II.6",
+      "theme": "Balance"
+    },
+    {
+      "text": "A tribunal and a prison are each a place, one high and the other low; but the will can be maintained equal, if you choose to maintain it equal in each.",
+      "work": "discourses",
+      "ref": "II.6",
+      "theme": "Endurance"
+    },
+    {
+      "text": "If then we shall not also put in practice right opinions, we shall be nothing more than the expositors of the opinions of others.",
+      "work": "discourses",
+      "ref": "II.9",
+      "theme": "Practice"
+    },
+    {
+      "text": "I used to be in passion every day; now every second day; then every third, then every fourth.",
+      "work": "discourses",
+      "ref": "II.18",
+      "theme": "Habit"
+    },
+    {
+      "text": "Observe yourselves thus in your actions, and you will find to what sect you belong.",
+      "work": "discourses",
+      "ref": "II.19",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Practise sometimes a way of living like a person out of health that you may at some time live like a man in health.",
+      "work": "discourses",
+      "ref": "III.13",
+      "theme": "Practice"
+    },
+    {
+      "text": "Examine a little at last, look around, stir yourself up, that you may know who you are.",
+      "work": "discourses",
+      "ref": "III.14",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Do you also introduce other habits than those which you have: fix your opinions and exercise yourselves in them.",
+      "work": "discourses",
+      "ref": "III.16",
+      "theme": "Habit"
+    },
+    {
+      "text": "When any thing shall be reported to you which is of a nature to disturb, have this principle in readiness, that the news is about nothing which is within the power of your will.",
+      "work": "discourses",
+      "ref": "III.18",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Let not that which in another is contrary to nature be an evil to you: for you are not formed by nature to be depressed with others nor to be unhappy with others, but to be happy with them.",
+      "work": "discourses",
+      "ref": "III.24",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Sufferings then of the trying character are useful to us, whether we choose or not.",
+      "work": "discourses",
+      "ref": "III.25",
+      "theme": "Endurance"
+    },
+    {
+      "text": "If then you wish not to be of an angry temper, do not feed the habit: throw nothing on it which will increase it: at first keep quiet, and count the days on which you have not been angry.",
+      "work": "discourses",
+      "ref": "II.18",
+      "theme": "Habit"
+    },
+    {
+      "text": "You may fetter my leg, but my will not even Zeus himself can overpower.",
+      "work": "discourses",
+      "ref": "I.1",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Never then look for the matter itself in one place, and progress towards it in another.",
+      "work": "discourses",
+      "ref": "I.4",
+      "theme": "Practice"
+    },
+    {
+      "text": "Know you not how small apart you are compared with the whole.",
+      "work": "discourses",
+      "ref": "I.12",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Do not admire your clothes, and then you will not be angry with the thief.",
+      "work": "discourses",
+      "ref": "I.18",
+      "theme": "Balance"
+    },
+    {
+      "text": "When a man holds his proper station in life, he does not gape after things beyond it.",
+      "work": "discourses",
+      "ref": "I.21",
+      "theme": "Balance"
+    },
+    {
+      "text": "I have learned to see that every thing which happens, if it be independent of my will, is nothing to me.",
+      "work": "discourses",
+      "ref": "I.29",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Where I can be hindered and compelled, the obtaining of those things is not in my power, nor is it good or bad; but the use is either bad or good, and the use is in my power.",
+      "work": "discourses",
+      "ref": "II.5",
+      "theme": "Choice"
+    },
+    {
+      "text": "No one cares about the ball as being good or bad, but about throwing and catching it.",
+      "work": "discourses",
+      "ref": "II.5",
+      "theme": "Joy"
+    },
+    {
+      "text": "Great is the combat, divine is the work; it is for kingship, for freedom, for happiness, for freedom from perturbation.",
+      "work": "discourses",
+      "ref": "II.18",
+      "theme": "Endurance"
+    },
+    {
+      "text": "What a man applies himself to earnestly, that he naturally loves.",
+      "work": "discourses",
+      "ref": "II.22",
+      "theme": "Joy"
+    },
+    {
+      "text": "Men generally act as a traveller would do on his way to his own country, when he enters a good inn, and being pleased with it should remain there.",
+      "work": "discourses",
+      "ref": "II.23",
+      "theme": "Reflection"
+    },
+    {
+      "text": "You possess the rational faculty as a peculiar thing: adorn and beautify this; but leave your hair to him who made it as he chose.",
+      "work": "discourses",
+      "ref": "III.1",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Do not then mix things which are different, and do not expect, when you are labouring at one thing to make progress in another.",
+      "work": "discourses",
+      "ref": "III.6",
+      "theme": "Practice"
+    },
+    {
+      "text": "The good man is invincible, for he does not enter the contest where he is not stronger.",
+      "work": "discourses",
+      "ref": "III.6",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Turn your thoughts into yourselves: observe the preconceptions which you have.",
+      "work": "discourses",
+      "ref": "III.22",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Seek, and you will find; for you have aids from nature for the discovery of truth.",
+      "work": "discourses",
+      "ref": "IV.1",
+      "theme": "Practice"
+    },
+    {
+      "text": "Remember that not only the desire of power and of riches makes us mean and subject to others, but even the desire of tranquillity, and of leisure, and of travelling abroad, and of learning.",
+      "work": "discourses",
+      "ref": "IV.4",
+      "theme": "Balance"
+    },
+    {
+      "text": "If you fall into a crowd, call it a celebration of games, a panegyris, a festival: try to enjoy the festival with other men.",
+      "work": "discourses",
+      "ref": "IV.4",
+      "theme": "Joy"
+    },
+    {
+      "text": "Make trial of your power, and you will know how far it reaches.",
+      "work": "discourses",
+      "ref": "IV.7",
+      "theme": "Practice"
+    },
+    {
+      "text": "Fight with yourself, restore yourself to decency, to modesty, to liberty.",
+      "work": "discourses",
+      "ref": "IV.9",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Men, if you will attend to me, wherever you are, whatever you are doing, you will not feel sorrow, nor anger, nor compulsion, nor hindrance, but you will pass your time without perturbations and free from every thing.",
+      "work": "discourses",
+      "ref": "III.13",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Never to be disobedient, never to make any charges, never to find fault with any thing that he has given, and never unwillingly to do or to suffer any thing that is necessary.",
+      "work": "discourses",
+      "ref": "I.14",
+      "theme": "Endurance"
+    },
+    {
+      "text": "The wise and good man neither himself fights with any person, nor does he allow another, so far as he can prevent it.",
+      "work": "discourses",
+      "ref": "IV.5",
+      "theme": "Friendship"
+    },
+    {
+      "text": "We indeed are able to write and to read these things, and to praise them when they are read, but we do not even come near to being convinced of them.",
+      "work": "discourses",
+      "ref": "IV.5",
+      "theme": "Practice"
+    },
+    {
+      "text": "You cannot have both external things after bestowing care on them and your own ruling faculty: but if you would have those, give up this.",
+      "work": "discourses",
+      "ref": "IV.10",
+      "theme": "Choice"
+    },
+    {
+      "text": "We shall not care for that which they can do; and what we do care for, that they cannot do.",
+      "work": "discourses",
+      "ref": "I.9",
+      "theme": "Endurance"
+    },
+    {
+      "text": "The philosopher's school, ye men, is a surgery: you ought not to go out of it with pleasure, but with pain.",
+      "work": "discourses",
+      "ref": "III.23",
+      "theme": "Practice"
+    },
+    {
+      "text": "No man then has the power either to procure for me any good or to involve me in any evil, but I alone myself over myself have power in these things.",
+      "work": "discourses",
+      "ref": "IV.12",
+      "theme": "Endurance"
+    },
+    {
+      "text": "We must make the best use that we can of the things which are in our power, and use the rest according to their nature.",
+      "work": "discourses",
+      "ref": "I.1",
+      "theme": "Choice"
+    },
+    {
+      "text": "If it is habit which annoys us, we must try to seek aid against habit.",
+      "work": "discourses",
+      "ref": "I.27",
+      "theme": "Habit"
+    },
+    {
+      "text": "No one then who is in a state of fear or sorrow or perturbation is free; but whoever is delivered from sorrows and fears and perturbations, he is at the same time also delivered from servitude.",
+      "work": "discourses",
+      "ref": "II.1",
+      "theme": "Endurance"
+    },
+    {
+      "text": "It is not possible that what is by nature free can be disturbed by anything else, or hindered by any other thing than by itself.",
+      "work": "discourses",
+      "ref": "I.19",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Each man is improved and preserved by corresponding acts, the carpenter by acts of carpentry, the grammarian by acts of grammar.",
+      "work": "discourses",
+      "ref": "II.9",
+      "theme": "Habit"
+    },
+    {
+      "text": "If you would be a good reader, read; if a writer, write.",
+      "work": "discourses",
+      "ref": "II.18",
+      "theme": "Practice"
+    },
+    {
+      "text": "Your desire is insatiable: mine is satisfied.",
+      "work": "discourses",
+      "ref": "III.9",
+      "theme": "Balance"
+    },
+    {
+      "text": "In every act consider what precedes and what follows, and then proceed to the act.",
+      "work": "discourses",
+      "ref": "III.15",
+      "theme": "Choice"
+    },
+    {
+      "text": "If a man has frequent intercourse with others either for talk, or drinking together, or generally for social purposes, he must either become like them, or change them to his own fashion.",
+      "work": "discourses",
+      "ref": "III.16",
+      "theme": "Friendship"
+    },
+    {
+      "text": "If means of living according to nature be allowed to me, I will seek no other place than that in which I am, or other men than those among whom I am.",
+      "work": "discourses",
+      "ref": "III.24",
+      "theme": "Joy"
+    },
+    {
+      "text": "No; but to do good, to co-operate with others, to wish them well.",
+      "work": "discourses",
+      "ref": "IV.1",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Fruit grows thus: the seed must be buried for some time, hid, grow slowly in order that it may come to perfection.",
+      "work": "discourses",
+      "ref": "IV.8",
+      "theme": "Practice"
+    },
+    {
+      "text": "The difficulties of all men are about external things, their helplessness is about externals.",
+      "work": "discourses",
+      "ref": "IV.10",
+      "theme": "Endurance"
+    },
+    {
+      "text": "I for my part would wish to be found doing something which belongs to a man, beneficent, suitable to the general interest, noble.",
+      "work": "discourses",
+      "ref": "IV.10",
+      "theme": "Reflection"
+    },
+    {
+      "text": "It is not possible; but this is possible, to direct your efforts incessantly to being faultless.",
+      "work": "discourses",
+      "ref": "IV.12",
+      "theme": "Practice"
+    },
+    {
+      "text": "Learn my opinions: show me yours; and then say that you have visited me.",
+      "work": "discourses",
+      "ref": "III.9",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Let us examine one another: if I have any bad opinion, take it away: if you have any, show it.",
+      "work": "discourses",
+      "ref": "III.9",
+      "theme": "Friendship"
+    },
+    {
+      "text": "We must not be like a sheep, though gentle; nor mischievous, like a wild beast.",
+      "work": "discourses",
+      "ref": "III.23",
+      "theme": "Balance"
+    },
+    {
+      "text": "Be willing at length to be approved by yourself, be willing to appear beautiful to God, desire to be in purity with your own pure self and with God.",
+      "work": "discourses",
+      "ref": "II.18",
+      "theme": "Reflection"
+    },
+    {
+      "text": "When the need of each opinion comes, we ought to have it in readiness: on the occasion of breakfast, such opinions as relate to breakfast; in the bath, those that concern the bath; in bed, those that concern bed.",
+      "work": "discourses",
+      "ref": "III.10",
+      "theme": "Habit"
+    },
+    {
+      "text": "The thing is in your own power: be assured: do not be precipitate in assenting before you apply the natural rule.",
+      "work": "discourses",
+      "ref": "IV.10",
+      "theme": "Choice"
+    },
+    {
+      "text": "If you would have your children and your wife and your friends to live for ever, you are silly; for you would have the things which are not in your power to be in your power, and the things which belong to others to be yours.",
+      "work": "enchiridion",
+      "ref": "14",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Let death and exile and every other thing which appears dreadful be daily before your eyes; but most of all death: and you will never think of any thing mean nor will you desire any thing extravagantly.",
+      "work": "enchiridion",
+      "ref": "21",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Immediately prescribe some character and some form to yourself, which you shall observe both when you are alone and when you meet with men.",
+      "work": "enchiridion",
+      "ref": "33",
+      "theme": "Choice"
+    },
+    {
+      "text": "Death, therefore, the most awful of evils, is nothing to us, seeing that, when we are, death is not come, and, when death is come, we are not.",
+      "work": "lives",
+      "ref": "X.125",
+      "theme": "Endurance",
+      "speaker": "Epicurus"
+    },
+    {
+      "text": "When then a man irritates you, you must know that it is your own opinion which has irritated you.",
+      "work": "enchiridion",
+      "ref": "20",
+      "theme": "Reflection"
+    },
+    {
+      "text": "If it should ever happen to you to be turned to externals in order to please some person, you must know that you have lost your purpose in life.",
+      "work": "enchiridion",
+      "ref": "23",
+      "theme": "Reflection"
+    },
+    {
+      "text": "The wise man does not deprecate life nor does he fear the cessation of life.",
+      "work": "lives",
+      "ref": "X.126",
+      "theme": "Reflection",
+      "speaker": "Epicurus"
+    },
+    {
+      "text": "Remember that it is not he who reviles you or strikes you, who insults you, but it is your opinion about these things as being insulting.",
+      "work": "enchiridion",
+      "ref": "20",
+      "theme": "Reflection"
+    },
+    {
+      "text": "It is the act of an ill- instructed man to blame others for his own bad condition; it is the act of one who has begun to be instructed, to lay the blame on himself; and of one whose instruction is completed, neither to blame another, nor himself.",
+      "work": "enchiridion",
+      "ref": "5",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Seek not that the things which happen should happen as you wish; but wish the things which happen to be as they are, and you will have a tranquil flow of life.",
+      "work": "enchiridion",
+      "ref": "8",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Wish to be considered to know nothing: and if you shall seem to some to be a person of importance, distrust yourself.",
+      "work": "enchiridion",
+      "ref": "13",
+      "theme": "Balance"
+    },
+    {
+      "text": "You can be invincible, if you enter into no contest in which it is not in your power to conquer.",
+      "work": "enchiridion",
+      "ref": "19",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Foolish, therefore, is the man who says that he fears death, not because it will pain when it comes, but because it pains in the prospect.",
+      "work": "lives",
+      "ref": "X.125",
+      "theme": "Endurance",
+      "speaker": "Epicurus"
+    },
+    {
+      "text": "Continuous pain does not last long in the flesh; on the contrary, pain, if extreme, is present a very short time, and even that degree of pain which barely outweighs pleasure in the flesh does not last for many days together.",
+      "work": "lives",
+      "ref": "X.140",
+      "theme": "Endurance",
+      "speaker": "Epicurus"
+    },
+    {
+      "text": "When at a small cost you are supplied with every thing for the body, do not be proud of this; nor, if you drink water, say on every occasion, I drink water.",
+      "work": "enchiridion",
+      "ref": "47",
+      "theme": "Balance"
+    },
+    {
+      "text": "Do not however be disagreeable to those who indulge in these pleasures, or reprove them; and do not often boast that you do not indulge in them yourself.",
+      "work": "enchiridion",
+      "ref": "33",
+      "theme": "Friendship"
+    },
+    {
+      "text": "When you have decided that a thing ought to be done and are doing it, never avoid being seen doing it, though the many shall form an unfavourable opinion about it.",
+      "work": "enchiridion",
+      "ref": "35",
+      "theme": "Choice"
+    },
+    {
+      "text": "When any person treats you ill or speaks ill of you, remember that he does this or says this because he thinks that it is his duty.",
+      "work": "enchiridion",
+      "ref": "42",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Every thing has two handles, the one by which it may be borne, the other by which it may not.",
+      "work": "enchiridion",
+      "ref": "43",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Do you also show not your theorems to the uninstructed, but show the acts which come from their digestion.",
+      "work": "enchiridion",
+      "ref": "46",
+      "theme": "Practice"
+    },
+    {
+      "text": "Let no one be slow to seek wisdom when he is young nor weary in the search thereof when he is grown old.",
+      "work": "lives",
+      "ref": "X.122",
+      "theme": "Practice",
+      "speaker": "Epicurus"
+    },
+    {
+      "text": "The thought of life is no offence to him, nor is the cessation of life regarded as an evil.",
+      "work": "lives",
+      "ref": "X.126",
+      "theme": "Reflection",
+      "speaker": "Epicurus"
+    },
+    {
+      "text": "Plain fare gives as much pleasure as a costly diet, when once the pain of want has been removed, while bread and water confer the highest possible pleasure when they are brought to hungry lips.",
+      "work": "lives",
+      "ref": "X.130",
+      "theme": "Joy",
+      "speaker": "Epicurus"
+    },
+    {
+      "text": "If you would improve, submit to be considered without sense and foolish with respect to externals.",
+      "work": "enchiridion",
+      "ref": "13",
+      "theme": "Practice"
+    },
+    {
+      "text": "Remember that in life you ought to behave as at a banquet.",
+      "work": "enchiridion",
+      "ref": "15",
+      "theme": "Balance"
+    },
+    {
+      "text": "Let not these thoughts afflict you, I shall live unhonoured and be nobody nowhere.",
+      "work": "enchiridion",
+      "ref": "24",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Let not your laughter be much, nor on many occasions, nor excessive.",
+      "work": "enchiridion",
+      "ref": "33",
+      "theme": "Balance"
+    },
+    {
+      "text": "The condition and characteristic of a philosopher is this: he expects all advantage and all harm from himself.",
+      "work": "enchiridion",
+      "ref": "48",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Whatsoever causes no annoyance when it is present, causes only a groundless pain in the expectation.",
+      "work": "lives",
+      "ref": "X.125",
+      "theme": "Endurance",
+      "speaker": "Epicurus"
+    },
+    {
+      "text": "It is impossible to live a pleasant life without living wisely and well and justly, and it is impossible to live wisely and well and justly without living pleasantly.",
+      "work": "lives",
+      "ref": "X.140",
+      "theme": "Joy",
+      "speaker": "Epicurus"
+    },
+    {
+      "text": "When you are going to take in hand any act, remind yourself what kind of an act it is.",
+      "work": "enchiridion",
+      "ref": "4",
+      "theme": "Choice"
+    },
+    {
+      "text": "When then we are impeded or disturbed or grieved, let us never blame others, but ourselves, that is, our opinions.",
+      "work": "enchiridion",
+      "ref": "5",
+      "theme": "Reflection"
+    },
+    {
+      "text": "We must remember that the future is neither wholly ours nor wholly not ours, so that neither must we count upon it as quite certain to come nor despair of it as quite certain not to come.",
+      "work": "lives",
+      "ref": "X.127",
+      "theme": "Balance",
+      "speaker": "Epicurus"
+    },
+    {
+      "text": "Disease is an impediment to the body, but not to the will, unless the will itself chooses.",
+      "work": "enchiridion",
+      "ref": "9",
+      "theme": "Endurance"
+    },
+    {
+      "text": "We praise those who love their friends, and it is counted a noble thing to have many friends; and some people think that a true friend must be a good man.",
+      "work": "ne",
+      "ref": "VIII.1, 1155a",
+      "theme": "Friendship"
+    },
+    {
+      "text": "The man who runs away from everything in fear and never endures anything becomes a coward; the man who fears nothing whatsoever but encounters everything becomes rash.",
+      "work": "ne",
+      "ref": "II.2, 1104a",
+      "theme": "Balance"
+    },
+    {
+      "text": "We become temperate by abstaining from pleasures, and at the same time we are best able to abstain from pleasures when we have become temperate.",
+      "work": "ne",
+      "ref": "II.2, 1104a",
+      "theme": "Habit"
+    },
+    {
+      "text": "It is by taking part in transactions with our fellow-men that some of us become just and others unjust; by acting in dangerous situations and forming a habit of fear or of confidence we become courageous or cowardly.",
+      "work": "ne",
+      "ref": "II.1, 1103b",
+      "theme": "Habit"
+    },
+    {
+      "text": "When you have thrown a stone, you cannot afterwards bring it back again, but nevertheless you are responsible for having taken up the stone and flung it, for the origin of the act was within you.",
+      "work": "ne",
+      "ref": "III.5, 1114a",
+      "theme": "Choice"
+    },
+    {
+      "text": "A man needs to be born with moral vision, so to speak, whereby to discern correctly and choose what is truly good.",
+      "work": "ne",
+      "ref": "III.5, 1114b",
+      "theme": "Choice"
+    },
+    {
+      "text": "Bitterness is the most trouble some form of bad temper both to a man himself and to his nearest friends.",
+      "work": "ne",
+      "ref": "IV.5, 1126a",
+      "theme": "Balance"
+    },
+    {
+      "text": "The young do desire to pass their time in their friend's company, for that is how they get the enjoyment of their friendship.",
+      "work": "ne",
+      "ref": "VIII.3, 1156b",
+      "theme": "Friendship"
+    },
+    {
+      "text": "It is sufficient then if moderate resources are forthcoming; for a life of virtuous activity will be essentially a happy life.",
+      "work": "ne",
+      "ref": "X.8, 1179a",
+      "theme": "Joy"
+    },
+    {
+      "text": "The term self-sufficient, however, we employ with reference not to oneself alone, living a life of isolation, but also to one's parents and children and wife, and one's friends and fellow citizens in general, since man is by nature a social being.",
+      "work": "ne",
+      "ref": "I.7, 1097b",
+      "theme": "Friendship"
+    },
+    {
+      "text": "It is therefore not of small moment whether we are trained from childhood in one set of habits or another; on the contrary it is of very great, or rather of supreme, importance.",
+      "work": "ne",
+      "ref": "II.1, 1103b",
+      "theme": "Habit"
+    },
+    {
+      "text": "An index of our dispositions is afforded by the pleasure or pain that accompanies our actions.",
+      "work": "ne",
+      "ref": "II.3, 1104b",
+      "theme": "Reflection"
+    },
+    {
+      "text": "A friendship based on utility dissolves as soon as its profit ceases; for the friends did not love each other, but what they got out of each other.",
+      "work": "ne",
+      "ref": "VIII.4, 1157a",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Morose and elderly people rarely make friends, as they are inclined to be surly, and do not take much pleasure in society; good temper and sociability appear to be the chief constituents or causes of friendship.",
+      "work": "ne",
+      "ref": "VIII.6, 1158a",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Affection on the other hand men like for its own sake; from which we infer that it is more valuable than honor, and that friendship is desirable in itself.",
+      "work": "ne",
+      "ref": "VIII.8, 1159a",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Goodwill seems therefore to be the beginning of friendship, just as the pleasure of the eye is the beginning of love.",
+      "work": "ne",
+      "ref": "IX.5, 1167a",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Love means friendship in the superlative degree, and that must be with one person only; so also warm friendship is only possible with a few.",
+      "work": "ne",
+      "ref": "IX.10, 1171a",
+      "theme": "Friendship"
+    },
+    {
+      "text": "The virtues therefore are engendered in us neither by nature nor yet in violation of nature; nature gives us the capacity to receive them, and this capacity is brought to maturity by habit.",
+      "work": "ne",
+      "ref": "II.1, 1103a",
+      "theme": "Habit"
+    },
+    {
+      "text": "Thirdly, we must in everything be most of all on our guard against what is pleasant and against pleasure; for when pleasure is on her trial we are not impartial judges.",
+      "work": "ne",
+      "ref": "II.9, 1109b",
+      "theme": "Balance"
+    },
+    {
+      "text": "It follows that we do not deliberate about ends, but about means.",
+      "work": "ne",
+      "ref": "III.3, 1112b",
+      "theme": "Choice"
+    },
+    {
+      "text": "Acts of virtue are noble, and are performed for the sake of their nobility; the liberal man therefore will give for the nobility of giving.",
+      "work": "ne",
+      "ref": "IV.1, 1120a",
+      "theme": "Joy"
+    },
+    {
+      "text": "Gentleness is the observance of the mean in relation to anger.",
+      "work": "ne",
+      "ref": "IV.5, 1125b",
+      "theme": "Balance"
+    },
+    {
+      "text": "It is clear therefore that we should strive to attain the middle disposition.",
+      "work": "ne",
+      "ref": "IV.5, 1126b",
+      "theme": "Balance"
+    },
+    {
+      "text": "Opposed to the unrestrained man is another, who stands firm by his choice, and does not abandon it under the mere impulse of passion.",
+      "work": "ne",
+      "ref": "VII.8, 1151a",
+      "theme": "Choice"
+    },
+    {
+      "text": "People who enter into friendly relations quickly have the wish to be friends, but cannot really be friends without being worthy of friendship, and also knowing each other to be so; the wish to be friends is a quick growth, but friendship is not.",
+      "work": "ne",
+      "ref": "VIII.3, 1156b",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Towards comrades and brothers on the other hand we should use frankness of speech, and share all our possessions with them.",
+      "work": "ne",
+      "ref": "IX.2, 1165a",
+      "theme": "Friendship"
+    },
+    {
+      "text": "We may be glad to find even a few friends of this sort.",
+      "work": "ne",
+      "ref": "IX.10, 1171a",
+      "theme": "Friendship"
+    },
+    {
+      "text": "It appears therefore that the company of friends is desirable in all circumstances.",
+      "work": "ne",
+      "ref": "IX.11, 1171b",
+      "theme": "Friendship"
+    },
+    {
+      "text": "The same things delight some men and annoy others, and things painful and disgusting to some are pleasant and attractive to others.",
+      "work": "ne",
+      "ref": "X.5, 1176a",
+      "theme": "Joy"
+    },
+    {
+      "text": "The virtues on the other hand we acquire by first having actually practised them, just as we do the arts.",
+      "work": "ne",
+      "ref": "II.1, 1103a",
+      "theme": "Practice"
+    },
+    {
+      "text": "It is correct therefore to say that a man becomes just by doing just actions and temperate by doing temperate actions; and no one can have the remotest chance of becoming good without doing them.",
+      "work": "ne",
+      "ref": "II.4, 1105b",
+      "theme": "Habit"
+    },
+    {
+      "text": "The boor is of no use in playful conversation: he contributes nothing and takes offence at everything; yet relaxation and amusement seem to be a necessary element in life.",
+      "work": "ne",
+      "ref": "IV.8, 1128b",
+      "theme": "Joy"
+    },
+    {
+      "text": "If so, to know what virtue is is not enough; we must endeavor to possess and to practice it, or in some other manner actually ourselves to become good.",
+      "work": "ne",
+      "ref": "X.9, 1179b",
+      "theme": "Practice"
+    },
+    {
+      "text": "We do not see men becoming expert physicians from a study of medical handbooks.",
+      "work": "ne",
+      "ref": "X.9, 1181b",
+      "theme": "Practice"
+    },
+    {
+      "text": "Friendship between brothers is like that between members of a comradeship: the two parties are equal in station and age, and this usually implies identity of feelings and of character.",
+      "work": "ne",
+      "ref": "VIII.11, 1161a",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Benefactors seem to love those whom they benefit more than those who have received benefits love those who have conferred them; and it is asked why this is so, as it seems to be unreasonable.",
+      "work": "ne",
+      "ref": "IX.7, 1167b",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Philosophy, therefore, can never be praised as much as she deserves, since she enables the man who is obedient to her precepts to pass every season of life free from worry.",
+      "work": "oldage",
+      "ref": "2",
+      "theme": "Joy"
+    },
+    {
+      "text": "Work out your own ideas and sift your thoughts so as to see what conception and idea of a good man they contain.",
+      "work": "duties",
+      "ref": "I.81",
+      "theme": "Reflection"
+    },
+    {
+      "text": "I come now to the pleasures of agriculture in which I find incredible delight; they are not one whit checked by old age, and are, it seems to me, in the highest degree suited to the life of the wise man.",
+      "work": "oldage",
+      "ref": "51",
+      "theme": "Joy",
+      "speaker": "Cato"
+    },
+    {
+      "text": "We may seem angry, but anger should be far from us; for in anger nothing right or judicious can be done.",
+      "work": "duties",
+      "ref": "I.136",
+      "theme": "Balance"
+    },
+    {
+      "text": "I think, therefore, that kindness to the good is a better investment than kindness to the favourites of fortune.",
+      "work": "duties",
+      "ref": "II.71",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Hours and days, and months and years, go by; the past returns no more, and what is to be we cannot know; but whatever the time given us in which to live, we should therewith be content.",
+      "work": "oldage",
+      "ref": "69",
+      "theme": "Endurance",
+      "speaker": "Cato"
+    },
+    {
+      "text": "We may, of course, indulge in sport and jest, but in the same way as we enjoy sleep or other relaxations, and only when we have satisfied the claims of our earnest, serious tasks.",
+      "work": "duties",
+      "ref": "I.103",
+      "theme": "Balance"
+    },
+    {
+      "text": "We shall, therefore, work to the best advantage in that rôle to which we are best adapted.",
+      "work": "duties",
+      "ref": "I.114",
+      "theme": "Practice"
+    },
+    {
+      "text": "Old men retain their mental faculties, provided their interest and application continue; and this is true, not only of men in exalted public station, but likewise of those in the quiet of private life.",
+      "work": "oldage",
+      "ref": "22",
+      "theme": "Practice",
+      "speaker": "Cato"
+    },
+    {
+      "text": "Only let every man make a proper use of his strength and strive to his utmost, then assuredly he will have no regret for his want of strength.",
+      "work": "oldage",
+      "ref": "33",
+      "theme": "Endurance",
+      "speaker": "Cato"
+    },
+    {
+      "text": "It is possible, therefore, for a man by exercise and self-control, even in old age, to preserve some of his original vigour.",
+      "work": "oldage",
+      "ref": "34",
+      "theme": "Habit",
+      "speaker": "Cato"
+    },
+    {
+      "text": "The greater our prosperity, moreover, the more should we seek the counsel of friends, and the greater the heed that should be given to their advice.",
+      "work": "duties",
+      "ref": "I.91",
+      "theme": "Friendship"
+    },
+    {
+      "text": "One's physical comforts and wants, therefore, should be ordered according to the demands of health and strength, not according to the calls of pleasure.",
+      "work": "duties",
+      "ref": "I.106",
+      "theme": "Balance"
+    },
+    {
+      "text": "If there is any such thing as propriety at all, it can be nothing more than uniform consistency in the course of our life as a whole and all its individual actions.",
+      "work": "duties",
+      "ref": "I.111",
+      "theme": "Habit"
+    },
+    {
+      "text": "It is in the case of friendships, however, that men's conceptions of duty are most confused; for it is a breach of duty either to fail to do for a friend what one rightly can do, or to do for him what is not right.",
+      "work": "duties",
+      "ref": "I.43",
+      "theme": "Friendship"
+    },
+    {
+      "text": "I venture to lay it down that learners get nothing from a teacher with whom they are out of sympathy.",
+      "work": "memorabilia",
+      "ref": "I.2.39",
+      "theme": "Practice"
+    },
+    {
+      "text": "It is not by muscle, speed, or physical dexterity that great things are achieved, but by reflection, force of character, and judgement; in these qualities old age is usually not only not poorer, but is even richer.",
+      "work": "oldage",
+      "ref": "17",
+      "theme": "Endurance",
+      "speaker": "Cato"
+    },
+    {
+      "text": "Old age lacks the heavy banquet, the loaded table, and the oft-filled cup; therefore it also lacks drunkenness, indigestion, and loss of sleep.",
+      "work": "oldage",
+      "ref": "44",
+      "theme": "Balance",
+      "speaker": "Cato"
+    },
+    {
+      "text": "I do not mean to complain of life as many men, and they learned ones, have often done; nor do I regret that I have lived, since I have so lived that I think I was not born in vain, and I quit life as if it were an inn, not a home.",
+      "work": "oldage",
+      "ref": "84",
+      "theme": "Reflection",
+      "speaker": "Cato"
+    },
+    {
+      "text": "Although many and great advantages did ensue from our friendship, still the beginnings of our love did not spring from the hope of gain.",
+      "work": "friendship",
+      "ref": "30",
+      "theme": "Friendship",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "The appetites, moreover, must be made to obey the reins of reason and neither allowed to run ahead of it nor from listlessness or indolence to lag behind; but people should enjoy calm of soul and be free from every sort of passion.",
+      "work": "duties",
+      "ref": "I.102",
+      "theme": "Balance"
+    },
+    {
+      "text": "The truth is, a man's dignity may be enhanced by the house he lives in, but not wholly secured by it; the owner should bring honour to his house, not the house to its owner.",
+      "work": "duties",
+      "ref": "I.139",
+      "theme": "Reflection"
+    },
+    {
+      "text": "One's purse, then, should not be closed so tightly that a generous impulse cannot open it, nor yet so loosely held as to be open to everybody.",
+      "work": "duties",
+      "ref": "II.55",
+      "theme": "Balance"
+    },
+    {
+      "text": "Everyone, therefore, should make a proper estimate of his own natural ability and show himself a critical judge of his own merits and defects; in this respect we should not let actors display more practical wisdom than we have.",
+      "work": "duties",
+      "ref": "I.114",
+      "theme": "Reflection"
+    },
+    {
+      "text": "We must also take the greatest care to show courtesy and consideration toward those with whom we converse.",
+      "work": "duties",
+      "ref": "I.136",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Good-will is won principally through kind services; next to that, it is elicited by the will to do a kind service, even though nothing happen to come of it.",
+      "work": "duties",
+      "ref": "II.32",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Appius, though he was both blind and old, managed four sturdy sons, five daughters, a great household, and many dependents; for he did not languidly succumb to old age, but kept his mind ever taut, like a well-strung bow.",
+      "work": "oldage",
+      "ref": "37",
+      "theme": "Endurance",
+      "speaker": "Cato"
+    },
+    {
+      "text": "I approve of some austerity in the old, but I want it, as I do everything else, in moderation.",
+      "work": "oldage",
+      "ref": "65",
+      "theme": "Balance",
+      "speaker": "Cato"
+    },
+    {
+      "text": "It is not the case, therefore, that friendship attends upon advantage, but, on the contrary, that advantage attends upon friendship.",
+      "work": "friendship",
+      "ref": "51",
+      "theme": "Friendship",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "It surely is calling friendship to a very close and petty accounting to require it to keep an exact balance of credits and debits.",
+      "work": "friendship",
+      "ref": "58",
+      "theme": "Friendship",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "Adversity would indeed be hard to bear, without him to whom the burden would be heavier even than to yourself.",
+      "work": "friendship",
+      "ref": "22",
+      "theme": "Friendship",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "It is, therefore, characteristic of the well-ordered mind both to rejoice at good deeds and to be pained at the reverse.",
+      "work": "friendship",
+      "ref": "47",
+      "theme": "Joy",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "The distresses of his friends that arose from ignorance he tried to cure by advice, those that were due to want by telling them how to help one another according to their power.",
+      "work": "memorabilia",
+      "ref": "II.7.1",
+      "theme": "Friendship"
+    },
+    {
+      "text": "The very recollection of him in absence brought no small good to his constant companions and followers; for even in his light moods they gained no less from his society than when he was serious.",
+      "work": "memorabilia",
+      "ref": "IV.1.1",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Whatever it befits a gentleman to know he taught most zealously, so far as his own knowledge extended; if he was not entirely familiar with a subject, he took them to those who knew.",
+      "work": "memorabilia",
+      "ref": "IV.7.1",
+      "theme": "Practice"
+    },
+    {
+      "text": "The denial comes from those virtues, for it is characteristic of them to await nothing with fear, to rise superior to all the vicissitudes of earthly life, and to count nothing intolerable that can befall a human being.",
+      "work": "duties",
+      "ref": "I.100",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Let there be no wisdom in the life of pleasure and no pleasure in the life of wisdom.",
+      "work": "philebus",
+      "ref": "20e",
+      "theme": "Balance",
+      "speaker": "Socrates"
+    },
+    {
+      "text": "I have often thought throughout your life hitherto that you were of a happy disposition, and I think so more than ever in this present misfortune, since you bear it so easily and calmly.",
+      "work": "crito",
+      "ref": "43b",
+      "theme": "Endurance",
+      "speaker": "Crito"
+    },
+    {
+      "text": "Wait with me so long, my friends; for nothing prevents our chatting with each other while there is time.",
+      "work": "apology",
+      "ref": "39e",
+      "theme": "Friendship",
+      "speaker": "Socrates"
+    },
+    {
+      "text": "One man is naturally fitted for one task, and another for another.",
+      "work": "republic",
+      "ref": "370b",
+      "theme": "Practice",
+      "speaker": "Socrates"
+    },
+    {
+      "text": "Because one is relieved of a great evil, and hence it is worth while to endure the pain and be well.",
+      "work": "gorgias",
+      "ref": "478c",
+      "theme": "Endurance",
+      "speaker": "Socrates"
+    },
+    {
+      "text": "The man who does not feel himself defective has no desire for that whereof he feels no defect.",
+      "work": "symposium",
+      "ref": "204a",
+      "theme": "Reflection",
+      "speaker": "Socrates"
+    },
+    {
+      "text": "We hold that the dreadful are things that cause fear, and the safely ventured are those that do not; and fear is caused not by past or present, but by expected evils: for fear is expectation of coming evil.",
+      "work": "laches",
+      "ref": "198b",
+      "theme": "Endurance",
+      "speaker": "Socrates"
+    },
+    {
+      "text": "Care neither for your children nor for life nor for anything else more than for the right, that when you come to the home of the dead, you may have all these things to say in your own defence.",
+      "work": "crito",
+      "ref": "54b",
+      "theme": "Choice",
+      "speaker": "Socrates"
+    },
+    {
+      "text": "If you are naturally rhetorical, you will become a notable orator, when to your natural endowments you have added knowledge and practice; at whatever point you are deficient in these, you will be incomplete.",
+      "work": "phaedrus",
+      "ref": "269d",
+      "theme": "Practice",
+      "speaker": "Socrates"
+    },
+    {
+      "text": "We must observe that in each one of us there are two ruling and leading principles, which we follow whithersoever they lead; one is the innate desire for pleasures, the other an acquired opinion which strives for the best.",
+      "work": "phaedrus",
+      "ref": "237d",
+      "theme": "Choice",
+      "speaker": "Socrates"
+    },
+    {
+      "text": "I myself know nothing, except just a little, enough to extract an argument from another man who is wise and to receive it fairly.",
+      "work": "theaetetus",
+      "ref": "161b",
+      "theme": "Practice",
+      "speaker": "Socrates"
+    },
+    {
+      "text": "It seems to me that the closest possible friendship between man and man is that mentioned by the sages of old time as like to like.",
+      "work": "gorgias",
+      "ref": "510b",
+      "theme": "Friendship",
+      "speaker": "Socrates"
+    },
+    {
+      "text": "One must know what the counsel is about, or it is sure to be utterly futile, but most people are ignorant of the fact that they do not know the nature of things.",
+      "work": "phaedrus",
+      "ref": "237c",
+      "theme": "Reflection",
+      "speaker": "Socrates"
+    },
+    {
+      "text": "If a man does something for an object, he does not wish the thing that he does, but the thing for which he does it.",
+      "work": "gorgias",
+      "ref": "467d",
+      "theme": "Choice",
+      "speaker": "Socrates"
+    },
+    {
+      "text": "Because we ought not to envy either the unenviable or the wretched, but pity them.",
+      "work": "gorgias",
+      "ref": "469a",
+      "theme": "Friendship",
+      "speaker": "Socrates"
+    },
+    {
+      "text": "Virtue, then, as it seems, would be a kind of health and beauty and good condition of the soul, and vice would be disease, ugliness, and weakness.",
+      "work": "republic",
+      "ref": "444d",
+      "theme": "Reflection",
+      "speaker": "Socrates"
+    },
+    {
+      "text": "No, we were in a most ridiculous state; like children who run after crested larks, we kept on believing each moment we were just going to catch this or that one of the knowledges, while they as often slipped from our grasp.",
+      "work": "euthydemus",
+      "ref": "291b",
+      "theme": "Practice",
+      "speaker": "Socrates"
+    },
+    {
+      "text": "A happy old age is one that comes slowly with freedom from pain; for neither one who rapidly grows old nor one who grows old insensibly but with pain enjoys a happy old age.",
+      "work": "rhetoric",
+      "ref": "I.5, 1361b",
+      "theme": "Joy"
+    },
+    {
+      "text": "Anger is curable by time, hatred not; the aim of anger is pain, of hatred evil; for the angry man wishes to see what happens; to one who hates it does not matter.",
+      "work": "rhetoric",
+      "ref": "II.4, 1382a",
+      "theme": "Balance"
+    },
+    {
+      "text": "A friend is one who exerts himself to do for the sake of another what he thinks is advantageous to him.",
+      "work": "rhetoric",
+      "ref": "I.5, 1361b",
+      "theme": "Friendship"
+    },
+    {
+      "text": "It is pleasant to bestow and to receive benefits; the latter is the attainment of what we desire, the former the possession of more than sufficient means, both of them things that men desire.",
+      "work": "rhetoric",
+      "ref": "I.11, 1371a",
+      "theme": "Joy"
+    },
+    {
+      "text": "Every man ought to be at once passionate and gentle in the highest degree.",
+      "work": "laws",
+      "ref": "731b",
+      "theme": "Balance",
+      "speaker": "Athenian"
+    },
+    {
+      "text": "The friendship which occurs between opposites is terrible and fierce and seldom reciprocal amongst men, while that based on similarity is gentle and reciprocal throughout life.",
+      "work": "laws",
+      "ref": "837b",
+      "theme": "Friendship",
+      "speaker": "Athenian"
+    },
+    {
+      "text": "The things which are familiar and to which we have become accustomed are among pleasant things; for men do with pleasure many things which are not naturally pleasant, when they have become accustomed to them.",
+      "work": "rhetoric",
+      "ref": "I.10, 1369b",
+      "theme": "Habit"
+    },
+    {
+      "text": "Since it is pleasant to do good, it must also be pleasant for men to set their neighbors on their feet, and to supply their deficiencies.",
+      "work": "rhetoric",
+      "ref": "I.11, 1371b",
+      "theme": "Joy"
+    },
+    {
+      "text": "Let every one of us be ambitious to gain excellence, but without jealousy.",
+      "work": "laws",
+      "ref": "731a",
+      "theme": "Practice",
+      "speaker": "Athenian"
+    },
+    {
+      "text": "Application, study, and intense effort are also painful, for these involve necessity and compulsion, if they have not become habitual; for then habit makes them pleasant.",
+      "work": "rhetoric",
+      "ref": "I.11, 1370a",
+      "theme": "Habit"
+    },
+    {
+      "text": "Things are the result of habit, when they are done because they have often been done.",
+      "work": "rhetoric",
+      "ref": "I.10, 1369b",
+      "theme": "Habit"
+    },
+    {
+      "text": "It is also pleasant to supply what is wanting, for then it becomes our work.",
+      "work": "rhetoric",
+      "ref": "I.11, 1371b",
+      "theme": "Joy"
+    },
+    {
+      "text": "Even the behavior of dogs proves that anger ceases towards those who humble themselves, for they do not bite those who sit down.",
+      "work": "rhetoric",
+      "ref": "II.3, 1380a",
+      "theme": "Balance"
+    },
+    {
+      "text": "Man has no possession better fitted by nature than the soul for the avoidance of evil and the tracking and taking of what is best of all, and living in fellowship therewith, when he has taken it, for all his life thereafter.",
+      "work": "laws",
+      "ref": "728c",
+      "theme": "Reflection",
+      "speaker": "Athenian"
+    },
+    {
+      "text": "It is the life of peace that everyone should live as much and as well as he can.",
+      "work": "laws",
+      "ref": "803d",
+      "theme": "Reflection",
+      "speaker": "Athenian"
+    },
+    {
+      "text": "The opposite course, of practicing courage from youth up, consists, we shall say, in the conquering of the frights and fears that assail us.",
+      "work": "laws",
+      "ref": "791c",
+      "theme": "Endurance",
+      "speaker": "Athenian"
+    },
+    {
+      "text": "The first beginnings come from nature, advancement from learning, the practical use from continued repetition, and the culmination from all combined; but so far as any one of these is wanting, the moral excellence must, to this extent, be crippled.",
+      "work": "children",
+      "ref": "4",
+      "theme": "Habit"
+    },
+    {
+      "text": "A piece of land is good by nature, but without care it grows waste, and the better it is by nature, so much the more is it spoiled by neglect if it be not worked.",
+      "work": "children",
+      "ref": "4",
+      "theme": "Habit"
+    },
+    {
+      "text": "Good birth is a fine thing, but it is an advantage which must be credited to one's ancestors.",
+      "work": "children",
+      "ref": "8",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Wealth is held in esteem, but it is a chattel of fortune, since oftentime she takes it away from those who possess it, and brings and presents it to those who do not expect it.",
+      "work": "children",
+      "ref": "8",
+      "theme": "Balance"
+    },
+    {
+      "text": "Strength is much admired, but it falls an easy prey to disease and old age.",
+      "work": "children",
+      "ref": "8",
+      "theme": "Balance"
+    },
+    {
+      "text": "War, again, like a torrent, sweeps everything away and carries everything along in its current, but learning alone it cannot take away.",
+      "work": "children",
+      "ref": "8",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Always to pursue the middle course in everything is artistic and in good taste.",
+      "work": "children",
+      "ref": "9",
+      "theme": "Balance"
+    },
+    {
+      "text": "Just as in fair weather, then, one ought to prepare for storm, so also in youth one should store up discipline and self-restraint as a provision for old age.",
+      "work": "children",
+      "ref": "11",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Children must be given some breathing-space from continued tasks, for we must bear in mind that our whole life is divided between relaxation and application.",
+      "work": "children",
+      "ref": "13",
+      "theme": "Balance"
+    },
+    {
+      "text": "The body, generally speaking, is maintained by hunger and its satisfaction, and the mind by relaxation and labour.",
+      "work": "children",
+      "ref": "13",
+      "theme": "Balance"
+    },
+    {
+      "text": "It should be the general rule to keep the young away from any association with base men; for they carry away something of their badness.",
+      "work": "children",
+      "ref": "17",
+      "theme": "Friendship"
+    },
+    {
+      "text": "You were niggardly once; well, now be liberal.",
+      "work": "children",
+      "ref": "18",
+      "theme": "Choice"
+    },
+    {
+      "text": "You were indignant once; well, pardon now.",
+      "work": "children",
+      "ref": "18",
+      "theme": "Choice"
+    },
+    {
+      "text": "The proprieties in regard to bestowing commendation also require some caution and moderation, for the reason that neither deficiency nor excess therein befits the free man.",
+      "work": "listening",
+      "ref": "13",
+      "theme": "Balance"
+    },
+    {
+      "text": "It is because of this self-love that everybody is himself his own foremost and greatest flatterer, and hence finds no difficulty in admitting the outsider to witness with him and to confirm his own conceits and desires.",
+      "work": "flatterer",
+      "ref": "1",
+      "theme": "Reflection"
+    },
+    {
+      "text": "The great difference between flatterer and friend may be most clearly perceived by his disposition towards one's other friends.",
+      "work": "flatterer",
+      "ref": "24",
+      "theme": "Friendship"
+    },
+    {
+      "text": "We must therefore believe we are making but little progress so long as the admiration which we feel for successful men remains inert within us and does not of its own self stir us to imitation.",
+      "work": "progress",
+      "ref": "14",
+      "theme": "Practice"
+    },
+    {
+      "text": "The man who is going to indulge in reviling need not be smart and loud-voiced and aggressive, but he must be irreproachable and unimpeachable.",
+      "work": "enemies",
+      "ref": "5",
+      "theme": "Reflection"
+    },
+    {
+      "text": "We ought therefore not to accept readily chance acquaintances, or attach ourselves to them, nor ought we to make friends of those who seek after us, but rather we should seek after those who are worthy of friendship.",
+      "work": "manyfriends",
+      "ref": "4",
+      "theme": "Friendship"
+    },
+    {
+      "text": "You will be contented with your lot if you learn what the honourable and good is.",
+      "work": "virtuevice",
+      "ref": "4",
+      "theme": "Joy"
+    },
+    {
+      "text": "You will be luxurious in poverty, and live like a king, and you will find no less satisfaction in the care-free life of a private citizen than in the life connected with high military or civic office.",
+      "work": "virtuevice",
+      "ref": "4",
+      "theme": "Joy"
+    },
+    {
+      "text": "If you become a philosopher, you will live not unpleasantly, but you will learn to subsist pleasantly anywhere and with any resources.",
+      "work": "virtuevice",
+      "ref": "4",
+      "theme": "Joy"
+    },
+    {
+      "text": "Wealth will give you gladness for the good you will do to many, poverty for your freedom from many cares, repute for the honours you will enjoy, and obscurity for the certainty that you shall not be envied.",
+      "work": "virtuevice",
+      "ref": "4",
+      "theme": "Balance"
+    },
+    {
+      "text": "The pain and pang felt at the death of a son has in itself good cause to awaken grief, which is only natural, and over it we have no control.",
+      "work": "apollonius",
+      "ref": "3",
+      "theme": "Endurance"
+    },
+    {
+      "text": "It is the mark of educated and disciplined men to keep the same habit of mind toward seeming prosperity, and nobly to maintain a becoming attitude toward adversity.",
+      "work": "apollonius",
+      "ref": "4",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Reason is the best remedy for the cure of grief, reason and the preparedness through reason for all the changes of life.",
+      "work": "apollonius",
+      "ref": "6",
+      "theme": "Endurance"
+    },
+    {
+      "text": "It is that we may know that misfortune is nothing novel for man, but that we all have had the same experience of it.",
+      "work": "apollonius",
+      "ref": "6",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Socrates said that death resembles either a very deep sleep or a long and distant journey, or, thirdly, a sort of destruction and extinction of both the body and the soul, but that by no one of these possibilities is it an evil.",
+      "work": "apollonius",
+      "ref": "12",
+      "theme": "Reflection"
+    },
+    {
+      "text": "If death indeed resembles a journey, even so it is not an evil.",
+      "work": "apollonius",
+      "ref": "13",
+      "theme": "Reflection"
+    },
+    {
+      "text": "The terms long and short obviously appear to lose their difference if we fix our gaze on eternity.",
+      "work": "apollonius",
+      "ref": "17",
+      "theme": "Reflection"
+    },
+    {
+      "text": "The measure of life is its excellence, not its length in years.",
+      "work": "apollonius",
+      "ref": "17",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Many other things, of which one may say they ought not to have been done, have been done, and are done, and will be done over and over again.",
+      "work": "apollonius",
+      "ref": "18",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Crantor says that not being to blame for one's unhappy state is no small alleviation for misfortunes; but I should say that it surpasses all others as a remedy for the cure of grief.",
+      "work": "apollonius",
+      "ref": "25",
+      "theme": "Endurance"
+    },
+    {
+      "text": "We ought not, therefore, to bear it with bad grace if the gods make demand upon us for what they have loaned us for a short time.",
+      "work": "apollonius",
+      "ref": "28",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Most people grumble about everything, and have a feeling that everything which happens to them contrary to their expectations is brought about through the spite of Fortune and the divine powers.",
+      "work": "apollonius",
+      "ref": "30",
+      "theme": "Reflection"
+    },
+    {
+      "text": "It is the mark of educated men to take it for granted that those who seem to have been deprived of life untimely have but forestalled us for a brief time; for the longest life is short and momentary in comparison with eternity.",
+      "work": "apollonius",
+      "ref": "31",
+      "theme": "Reflection"
+    },
+    {
+      "text": "It is indeed a hard task, in the midst of company and good cheer, to keep to moderation and one's habits and at the same time to avoid the extreme disagreeableness which makes one appear offensive and tiresome to the whole company.",
+      "work": "keepingwell",
+      "ref": "4",
+      "theme": "Balance",
+      "speaker": "Zeuxippus"
+    },
+    {
+      "text": "Prodicus seems to have put the matter very neatly in saying that fire is the best of sauces ; but one might more truly speak of health as being the most divine and agreeable sauce.",
+      "work": "keepingwell",
+      "ref": "8",
+      "theme": "Joy",
+      "speaker": "Zeuxippus"
+    },
+    {
+      "text": "It is best, therefore, by moderate and temperate living to make the body constantly selfsufficient and well adjusted as regards filling the stomach and emptying it.",
+      "work": "keepingwell",
+      "ref": "22",
+      "theme": "Balance",
+      "speaker": "Zeuxippus"
+    },
+    {
+      "text": "The base honor their friends only when they are present; the good cherish theirs even when they are far away; and while it takes only a short time to break up the intimacies of the base, not all eternity can blot out the friendships of good men.",
+      "work": "demonicus",
+      "ref": "1",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Conduct yourself toward your parents as you would have your children conduct themselves toward you.",
+      "work": "demonicus",
+      "ref": "14",
+      "theme": "Choice"
+    },
+    {
+      "text": "Train your body, not by the exercises which conduce to strength, but by those which conduce to health.",
+      "work": "demonicus",
+      "ref": "14",
+      "theme": "Practice"
+    },
+    {
+      "text": "Be not fond of violent mirth, nor harbor presumption of speech; for the one is folly, the other madness.",
+      "work": "demonicus",
+      "ref": "15",
+      "theme": "Balance"
+    },
+    {
+      "text": "Accustom yourself to be, not of a stern, but of a thoughtful, mien; for through the former you will be thought self-willed, through the latter, intelligent.",
+      "work": "demonicus",
+      "ref": "15",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Never hope to conceal any shameful thing which you have done; for even if you do conceal it from others, your own heart will know.",
+      "work": "demonicus",
+      "ref": "16",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Fear the gods, honor your parents, respect your friends, obey the laws.",
+      "work": "demonicus",
+      "ref": "16",
+      "theme": "Choice"
+    },
+    {
+      "text": "Pursue the enjoyments which are of good repute; for pleasure attended by honor is the best thing in the world, but pleasure without honor is the worst.",
+      "work": "demonicus",
+      "ref": "16",
+      "theme": "Joy"
+    },
+    {
+      "text": "Guard yourself against accusations, even if they are false; for the multitude are ignorant of the truth and look only to reputation.",
+      "work": "demonicus",
+      "ref": "17",
+      "theme": "Reflection"
+    },
+    {
+      "text": "If you love knowledge, you will be a master of knowledge.",
+      "work": "demonicus",
+      "ref": "18",
+      "theme": "Practice"
+    },
+    {
+      "text": "Spend your leisure time in cultivating an ear attentive to discourse, for in this way you will find that you learn with ease what others have found out with difficulty.",
+      "work": "demonicus",
+      "ref": "18",
+      "theme": "Habit"
+    },
+    {
+      "text": "Believe that many precepts are better than much wealth; for wealth quickly fails us, but precepts abide through all time; for wisdom alone of all possessions is imperishable.",
+      "work": "demonicus",
+      "ref": "19",
+      "theme": "Practice"
+    },
+    {
+      "text": "Be courteous in your manner, and cordial in your address.",
+      "work": "demonicus",
+      "ref": "20",
+      "theme": "Friendship"
+    },
+    {
+      "text": "It is the part of courtesy to greet those whom you meet; and of cordiality to enter into friendly talk with them.",
+      "work": "demonicus",
+      "ref": "20",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Be pleasant to all, but cultivate the best; thus you will avoid the dislike of the former and have the friendship of the latter.",
+      "work": "demonicus",
+      "ref": "20",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Train yourself in self-imposed toils, that you may be able to endure those which others impose upon you.",
+      "work": "demonicus",
+      "ref": "21",
+      "theme": "Habit"
+    },
+    {
+      "text": "Practice self-control in all the things by which it is shameful for the soul to be controlled, namely, gain, temper, pleasure, and pain.",
+      "work": "demonicus",
+      "ref": "21",
+      "theme": "Practice"
+    },
+    {
+      "text": "Guard more faithfully the secret which is confided to you than the money which is entrusted to your care; for good men ought to show that they hold their honor more trustworthy than an oath.",
+      "work": "demonicus",
+      "ref": "22",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Consider that you owe it to yourself no less to mistrust bad men than to put your trust in the good.",
+      "work": "demonicus",
+      "ref": "22",
+      "theme": "Choice"
+    },
+    {
+      "text": "Make no man your friend before inquiring how he has used his former friends; for you must expect him to treat you as he has treated them.",
+      "work": "demonicus",
+      "ref": "24",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Be slow to give your friendship, but when you have given it, strive to make it lasting; for it is as reprehensible to make many changes in one's associates as to have no friend at all.",
+      "work": "demonicus",
+      "ref": "24",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Prove your friends by means of the misfortunes of life and of their fellowship in your perils; for as we try gold in the fire, so we come to know our friends when we are in misfortune.",
+      "work": "demonicus",
+      "ref": "25",
+      "theme": "Friendship"
+    },
+    {
+      "text": "You will best serve your friends if you do not wait for them to ask your help, but go of your own accord at the crucial moment to lend them aid.",
+      "work": "demonicus",
+      "ref": "25",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Consider it equally disgraceful to be outdone by your enemies in doing injury and to be surpassed by your friends in doing kindness.",
+      "work": "demonicus",
+      "ref": "26",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Admit to your companionship, not those alone who show distress at your reverses, but those also who show no envy at your good fortune; for there are many who sympathize with their friends in adversity, but envy them in prosperity.",
+      "work": "demonicus",
+      "ref": "26",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Mention your absent friends to those who are with you, so that they may think you do not forget them, in their turn, when they are absent.",
+      "work": "demonicus",
+      "ref": "26",
+      "theme": "Friendship"
+    },
+    {
+      "text": "The man of taste is marked by elegance, the fop by excess.",
+      "work": "demonicus",
+      "ref": "27",
+      "theme": "Balance"
+    },
+    {
+      "text": "Set not your heart on the excessive acquisition of goods, but on a moderate enjoyment of what you have.",
+      "work": "demonicus",
+      "ref": "27",
+      "theme": "Balance"
+    },
+    {
+      "text": "Despise those who strain after riches, but are not able to use what they have; they are in like case with a man who, being but a wretched horseman, gets him a fine mount.",
+      "work": "demonicus",
+      "ref": "27",
+      "theme": "Balance"
+    },
+    {
+      "text": "Be content with your present lot, but seek a better one.",
+      "work": "demonicus",
+      "ref": "29",
+      "theme": "Balance"
+    },
+    {
+      "text": "Taunt no man with his misfortune for fate is common to all and the future is a thing unseen.",
+      "work": "demonicus",
+      "ref": "29",
+      "theme": "Choice"
+    },
+    {
+      "text": "Bestow your favors on the good; for a goodly treasury is a store of gratitude laid up in the heart of an honest man.",
+      "work": "demonicus",
+      "ref": "29",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Abhor flatterers as you would deceivers; for both, if trusted, injure those who trust them.",
+      "work": "demonicus",
+      "ref": "30",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Be affable in your relations with those who approach you, and never haughty; for the pride of the arrogant even slaves can hardly endure, whereas when men are affable all are glad to bear with their ways.",
+      "work": "demonicus",
+      "ref": "30",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Cultivate the thoughts of an immortal by being lofty of soul, but of a mortal by enjoying in due measure the good things which you possess.",
+      "work": "demonicus",
+      "ref": "32",
+      "theme": "Balance"
+    },
+    {
+      "text": "Be slow in deliberation, but be prompt to carry out your resolves.",
+      "work": "demonicus",
+      "ref": "34",
+      "theme": "Choice"
+    },
+    {
+      "text": "Consider that as the best thing which we have from the gods is good fortune, so the best thing which we have in ourselves is good judgement.",
+      "work": "demonicus",
+      "ref": "34",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Whenever you purpose to consult with anyone about your affairs, first observe how he has managed his own; for he who has shown poor judgement in conducting his own business will never give wise counsel about the business of others.",
+      "work": "demonicus",
+      "ref": "35",
+      "theme": "Choice"
+    },
+    {
+      "text": "The greatest incentive you can have to deliberation is to observe the misfortunes which spring from the lack of it; for we pay the closest attention to our health when we recall the pains which spring from disease.",
+      "work": "demonicus",
+      "ref": "35",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Retire from your public trusts, not more wealthy, but more highly esteemed; for the praise of a people is better than many possessions.",
+      "work": "demonicus",
+      "ref": "37",
+      "theme": "Choice"
+    },
+    {
+      "text": "Put yourself in a position in which you have the power to take advantage, but refrain when you have your fair share, so that men may think that you strive for justice, not from weakness, but from a sense of equity.",
+      "work": "demonicus",
+      "ref": "38",
+      "theme": "Choice"
+    },
+    {
+      "text": "Never emulate those who seek to gain by injustice, but cleave rather to those who have suffered loss in the cause of justice; for if the just have no other advantage over the unjust, at any rate they surpass them in their high hopes.",
+      "work": "demonicus",
+      "ref": "39",
+      "theme": "Choice"
+    },
+    {
+      "text": "Strive with your body to be a lover of toil, and with your soul to be a lover of wisdom, in order that with the one you may have the strength to carry out your resolves, and with the other the intelligence to foresee what is for your good.",
+      "work": "demonicus",
+      "ref": "40",
+      "theme": "Practice"
+    },
+    {
+      "text": "Always when you are about to say anything, first weigh it in your mind; for with many the tongue outruns the thought.",
+      "work": "demonicus",
+      "ref": "41",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Consider that nothing in human life is stable; for then you will not exult overmuch in prosperity, nor grieve overmuch in adversity.",
+      "work": "demonicus",
+      "ref": "42",
+      "theme": "Balance"
+    },
+    {
+      "text": "Be more careful in guarding against censure than against danger; for the wicked may well dread the end of life, but good men should dread ignominy during life.",
+      "work": "demonicus",
+      "ref": "43",
+      "theme": "Choice"
+    },
+    {
+      "text": "Throughout all your life show that you value truth so highly that your word is more to be trusted than the oaths of other men.",
+      "work": "nicocles",
+      "ref": "22",
+      "theme": "Choice"
+    },
+    {
+      "text": "Do nothing in anger, but simulate anger when the occasion demands it.",
+      "work": "nicocles",
+      "ref": "23",
+      "theme": "Balance"
+    },
+    {
+      "text": "Do not be contentious in all things, but only where it will profit you to have your own way.",
+      "work": "nicocles",
+      "ref": "25",
+      "theme": "Choice"
+    },
+    {
+      "text": "Do not think men weak who yield a point to their own advantage, but rather those who prevail to their own injury.",
+      "work": "nicocles",
+      "ref": "25",
+      "theme": "Choice"
+    },
+    {
+      "text": "Regard as your most faithful friends, not those who praise everything you say or do, but those who criticize your mistakes.",
+      "work": "nicocles",
+      "ref": "28",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Listen to what men say about each other and try to discern at the same time the character of those who speak and of those about whom they speak.",
+      "work": "nicocles",
+      "ref": "28",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Govern yourself no less than your subjects, and consider that you are in the highest sense a king when you are a slave to no pleasure but rule over your desires more firmly than over your people.",
+      "work": "nicocles",
+      "ref": "29",
+      "theme": "Balance"
+    },
+    {
+      "text": "Keep watch always on your words and actions, that you may fall into as few mistakes as possible.",
+      "work": "nicocles",
+      "ref": "33",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Reflect on the fortunes and accidents which befall both common men and kings, for if you are mindful of the past you will plan better for the future.",
+      "work": "nicocles",
+      "ref": "35",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Prefer to leave behind you as a memorial images of your character rather than of your body.",
+      "work": "nicocles",
+      "ref": "36",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Make it your practice to talk of things that are good and honorable, that your thoughts may through habit come to be like your words.",
+      "work": "nicocles",
+      "ref": "38",
+      "theme": "Habit"
+    },
+    {
+      "text": "Whatever seems to you upon careful thought to be the best course, put this into effect.",
+      "work": "nicocles",
+      "ref": "38",
+      "theme": "Choice"
+    },
+    {
+      "text": "If there are men whose reputations you envy, imitate their deeds.",
+      "work": "nicocles",
+      "ref": "38",
+      "theme": "Practice"
+    },
+    {
+      "text": "Whatever advice you would give to your children, consent to follow it yourself.",
+      "work": "nicocles",
+      "ref": "38",
+      "theme": "Practice"
+    },
+    {
+      "text": "Make use of the precepts which I have given you or else seek better counsel.",
+      "work": "nicocles",
+      "ref": "38",
+      "theme": "Practice"
+    },
+    {
+      "text": "The onlookers cry out; it is the man who is struck who says nothing.",
+      "work": "poetry",
+      "ref": "10",
+      "theme": "Practice"
+    },
+    {
+      "text": "Some indeed of the barbarians poison their swords; but true valor has no need of choler, as being dipped in reason; but anger and fury are weak and easily broken.",
+      "work": "anger",
+      "ref": "10",
+      "theme": "Balance",
+      "speaker": "Fundanus"
+    },
+    {
+      "text": "Be not hasty, neither speak too loud, nor be too urgent, and so what you desire will be sooner and better accomplished.",
+      "work": "anger",
+      "ref": "10",
+      "theme": "Choice",
+      "speaker": "Fundanus"
+    },
+    {
+      "text": "We cannot make what chances we please turn up, if we play fair; this lies out of our power.",
+      "work": "tranquillity",
+      "ref": "5",
+      "theme": "Choice"
+    },
+    {
+      "text": "Happiness having only a few coy minutes to be courted in, the man that hath no intellect neglects this opportunity, and so it slides away from his sense and no more belongs to him.",
+      "work": "tranquillity",
+      "ref": "14",
+      "theme": "Joy"
+    },
+    {
+      "text": "Brothers should not be like the scales of a balance, the one rising upon the other's sinking; but rather like numbers in arithmetic, the lesser and greater mutually helping and improving each other.",
+      "work": "brotherly",
+      "ref": "15",
+      "theme": "Friendship"
+    },
+    {
+      "text": "A horse naturally loves a man, and a dog his master; but, if they are neglected in what is fitting and necessary for them, they will grow strange and unmanageable.",
+      "work": "brotherly",
+      "ref": "20",
+      "theme": "Friendship"
+    },
+    {
+      "text": "It is a greater pleasure to converse with vicious men, so they be discreet in their language, than with twaddlers, though never so honest.",
+      "work": "talkativeness",
+      "ref": "4",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Do not belittle nor despise a single one of your appointed tasks, thinking that nothing depends upon it; but, knowing that the whole depends for its success or failure on each of the parts, be careful in everything.",
+      "work": "cyprians",
+      "ref": "48",
+      "theme": "Practice"
+    },
+    {
+      "text": "Consider that the making of money unjustly will produce, not wealth, but danger.",
+      "work": "cyprians",
+      "ref": "50",
+      "theme": "Choice"
+    },
+    {
+      "text": "Do not think that getting is gain or spending is loss; for neither the one nor the other has the same significance at all times, but either, when done in season and with honor, benefits the doer.",
+      "work": "cyprians",
+      "ref": "50",
+      "theme": "Balance"
+    },
+    {
+      "text": "Seek not to be artful nor underhand in your public life, but to be so honest and open that, even if anyone wants to slander you, it will not be easy to do so.",
+      "work": "cyprians",
+      "ref": "52",
+      "theme": "Choice"
+    },
+    {
+      "text": "Exhort the young to virtue not only by your precepts but by exemplifying in your conduct what good men ought to be.",
+      "work": "cyprians",
+      "ref": "57",
+      "theme": "Practice"
+    },
+    {
+      "text": "Emulate, not those who have most possessions, but those who in their hearts know no evil; for with such a conscience one can live out his life most happily.",
+      "work": "cyprians",
+      "ref": "59",
+      "theme": "Joy"
+    },
+    {
+      "text": "Do not do to others that which angers you when they do it to you.",
+      "work": "cyprians",
+      "ref": "61",
+      "theme": "Choice"
+    },
+    {
+      "text": "Practice nothing in your deeds for which you condemn others in your words.",
+      "work": "cyprians",
+      "ref": "61",
+      "theme": "Practice"
+    },
+    {
+      "text": "Be not satisfied with praising good men, but imitate them as well.",
+      "work": "cyprians",
+      "ref": "61",
+      "theme": "Practice"
+    },
+    {
+      "text": "If anyone, ignoring the other arts, were to ask me which of these factors has the greatest power in the education of an orator I should answer that natural ability is paramount and comes before all else.",
+      "work": "antidosis",
+      "ref": "189",
+      "theme": "Practice"
+    },
+    {
+      "text": "One who delighted to give away his own for the good of others could not possibly be minded to defraud others at the price of disgrace.",
+      "work": "agesilaus",
+      "ref": "4.1",
+      "theme": "Choice"
+    },
+    {
+      "text": "A man who would not leave unpaid debts of gratitude, which are not recoverable in the courts, cannot have been minded to commit thefts that are forbidden by law.",
+      "work": "agesilaus",
+      "ref": "4.2",
+      "theme": "Friendship"
+    },
+    {
+      "text": "It is the recipient of unbought, gratuitous benefits who is always glad to oblige his benefactor in return for the kindness he has received and in acknowledgment of the trust reposed in him as a worthy and faithful guardian of a favour.",
+      "work": "agesilaus",
+      "ref": "4.4",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Drunkenness, he thought, should be avoided like madness, overeating like idleness.",
+      "work": "agesilaus",
+      "ref": "5.1",
+      "theme": "Balance"
+    },
+    {
+      "text": "Thanks to his optimism, good humour, and cheerfulness he was a centre of attraction to many, who came not merely for purposes of business, but to pass the day more pleasantly.",
+      "work": "agesilaus",
+      "ref": "8.2",
+      "theme": "Joy"
+    },
+    {
+      "text": "Little inclined to boastfulness himself, he heard without annoyance the self-praise of others, thinking that, by indulging in it, they did no harm and gave earnest of high endeavour.",
+      "work": "agesilaus",
+      "ref": "8.2",
+      "theme": "Balance"
+    },
+    {
+      "text": "Doubtless it is thought noble to build oneself fortresses impregnable to an enemy: but in my judgment it is far nobler to fortify one's own soul against all the assaults of lucre, of pleasure, and of fear.",
+      "work": "agesilaus",
+      "ref": "8.8",
+      "theme": "Endurance"
+    },
+    {
+      "text": "It was his habit to associate with all sorts and conditions of men, but to be intimate with the good.",
+      "work": "agesilaus",
+      "ref": "11.4",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Whenever he heard men praise or blame others, he thought that he gained as much insight into the character of the critics as of the persons they criticized.",
+      "work": "agesilaus",
+      "ref": "11.4",
+      "theme": "Reflection"
+    },
+    {
+      "text": "The praise of those who were prepared to censure faults they disapproved was pleasing to him, and he never resented candour, but avoided dissimulation like a snare.",
+      "work": "agesilaus",
+      "ref": "11.5",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Slanderers he hated more than thieves, deeming loss of friends graver than loss of money.",
+      "work": "agesilaus",
+      "ref": "11.5",
+      "theme": "Friendship"
+    },
+    {
+      "text": "No fame attracted him unless he did the right work to achieve it.",
+      "work": "agesilaus",
+      "ref": "11.9",
+      "theme": "Practice"
+    },
+    {
+      "text": "Courage, as he displayed it, was joined with prudence rather than boldness, and wisdom he cultivated more by action than in words.",
+      "work": "agesilaus",
+      "ref": "11.9",
+      "theme": "Practice"
+    },
+    {
+      "text": "I do not know what better reason any one could assign for this attitude toward him on the part of people generally than that it was his policy to do large favours in return for small ones.",
+      "work": "cyropaedia",
+      "ref": "VIII.2.12",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Justice combined with practical wisdom will command all the confidence we can desire; justice without wisdom will be able to do much; wisdom without justice will be of no avail at all.",
+      "work": "duties",
+      "ref": "II.34",
+      "theme": "Choice"
+    },
+    {
+      "text": "Do you part with your desires: do not desire many things and you will have what you want.",
+      "work": "discourses",
+      "ref": "III.9",
+      "theme": "Balance"
+    },
+    {
+      "text": "Think of both times, of the time when you will enjoy the pleasure, and of the time after the enjoyment of the pleasure when you will repent and will reproach yourself.",
+      "work": "enchiridion",
+      "ref": "34",
+      "theme": "Choice"
+    },
+    {
+      "text": "A man of defective self-restraint acts from desire but not from choice; and on the contrary a self-restrained man acts from choice and not from desire.",
+      "work": "ne",
+      "ref": "III.2, 1111b",
+      "theme": "Choice"
+    },
+    {
+      "text": "Death or pain is not formidable, but the fear of pain or death.",
+      "work": "discourses",
+      "ref": "II.1",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Some thinkers hold that virtue is a gift of nature; others think we become good by habit, others that we can be taught to be good.",
+      "work": "ne",
+      "ref": "X.9, 1179b",
+      "theme": "Habit"
+    },
+    {
+      "text": "If you once gain time and delay, you will more easily master yourself.",
+      "work": "enchiridion",
+      "ref": "20",
+      "theme": "Practice"
+    },
+    {
+      "text": "Character is habit long continued, and if one were to call the virtues of character the virtues of habit, he would not seem to go far astray.",
+      "work": "children",
+      "ref": "4",
+      "theme": "Habit"
+    },
+    {
+      "text": "Since pleasure is our first and native good, for that reason we do not choose every pleasure whatsoever, but ofttimes pass over many pleasures when a greater annoyance ensues from them.",
+      "work": "lives",
+      "ref": "X.129",
+      "theme": "Joy",
+      "speaker": "Epicurus"
+    },
+    {
+      "text": "Continually from time to time you drive away by deferring it the happiness of life, proper behaviour, the being and living conformably to nature.",
+      "work": "discourses",
+      "ref": "IV.12",
+      "theme": "Practice"
+    },
+    {
+      "text": "We admit that one should love one's best friend most; but the best friend is he that, when he wishes a person's good, wishes it for that person's own sake, even though nobody will ever know of it.",
+      "work": "ne",
+      "ref": "IX.8, 1168b",
+      "theme": "Friendship"
+    },
+    {
+      "text": "It surely will be granted as a fact that good men love and join to themselves other good men, in a union which is almost that of relationship and nature.",
+      "work": "friendship",
+      "ref": "50",
+      "theme": "Friendship",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "It seems strange that if we attribute all good things to the happy man we should not assign him friends, which we consider the greatest of external goods.",
+      "work": "ne",
+      "ref": "IX.9, 1169b",
+      "theme": "Friendship"
+    },
+    {
+      "text": "It is no justification whatever of your sin to have sinned in behalf of a friend; for, since his belief in your virtue induced the friendship, it is hard for that friendship to remain if you have forsaken virtue.",
+      "work": "friendship",
+      "ref": "37",
+      "theme": "Friendship",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "Concede now to reason and education what you surely will later concede to time, and release yourself from your troubles.",
+      "work": "apollonius",
+      "ref": "20",
+      "theme": "Endurance"
+    },
+    {
+      "text": "If you wish for your son or friend when it is not allowed to you, you must know that you are wishing for a fig in winter.",
+      "work": "discourses",
+      "ref": "III.24",
+      "theme": "Balance"
+    },
+    {
+      "text": "Inasmuch as things human are frail and fleeting, we must be ever on the search for some persons whom we shall love and who will love us in return; for if goodwill and affection are taken away, every joy is taken from life.",
+      "work": "friendship",
+      "ref": "102",
+      "theme": "Friendship",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "When we have once changed our calling in life, we must take all possible care to make it clear that we have done so with good reason.",
+      "work": "duties",
+      "ref": "I.121",
+      "theme": "Choice"
+    },
+    {
+      "text": "The men we live with are not perfect and ideally wise, but men who do very well, if there be found in them but the semblance of virtue.",
+      "work": "duties",
+      "ref": "I.46",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Every thing that we do, if we refer it to no end, we shall do it to no purpose; and if we refer it to the wrong end, we shall miss the mark.",
+      "work": "discourses",
+      "ref": "III.23",
+      "theme": "Choice"
+    },
+    {
+      "text": "It is good for you to know your own preparation and power, that in those matters where you have not been prepared, you may keep quiet, and not be vexed, if others have the advantage over you.",
+      "work": "discourses",
+      "ref": "II.6",
+      "theme": "Balance"
+    },
+    {
+      "text": "We choose to practise and study any thing rather than the means by which we shall be unimpeded and free.",
+      "work": "discourses",
+      "ref": "I.25",
+      "theme": "Practice"
+    },
+    {
+      "text": "It is with respect to the affections of the soul: when you have been angry, you must know that not only has this evil befallen you, but that you have also increased the habit, and in a manner thrown fuel upon fire.",
+      "work": "discourses",
+      "ref": "II.18",
+      "theme": "Habit"
+    },
+    {
+      "text": "Friendship is a virtue, or involves virtue; and also it is one of the most indispensable requirements of life.",
+      "work": "ne",
+      "ref": "VIII.1, 1155a",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Nature, loving nothing solitary, always strives for some sort of support, and man's best support is a very dear friend.",
+      "work": "friendship",
+      "ref": "88",
+      "theme": "Friendship",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "Most of all will you have the respect of men, if you are seen to avoid doing things which you would blame others for doing.",
+      "work": "demonicus",
+      "ref": "17",
+      "theme": "Choice"
+    },
+    {
+      "text": "It takes a brave and resolute spirit not to be disconcerted in times of difficulty or ruffled and thrown off one's feet, as the saying is, but to keep one's presence of mind and one's self-possession and not to swerve from the path of reason.",
+      "work": "duties",
+      "ref": "I.80",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Suppose a wise man had just such a ring, he would not imagine that he was free to do wrong any more than if he did not have it; for good men aim to secure not secrecy but the right.",
+      "work": "duties",
+      "ref": "I.38",
+      "theme": "Choice"
+    },
+    {
+      "text": "A tranquil and happy life contains nothing so sure as continuity and freedom from obstacle.",
+      "work": "discourses",
+      "ref": "IV.4",
+      "theme": "Balance"
+    },
+    {
+      "text": "Nature without learning is a blind thing, and learning without nature is an imperfect thing, and practice without both is an ineffective thing.",
+      "work": "children",
+      "ref": "4",
+      "theme": "Practice"
+    },
+    {
+      "text": "Happiness is thought to involve leisure; for we do business in order that we may have leisure, and carry on war in order that we may have peace.",
+      "work": "ne",
+      "ref": "X.7, 1177b",
+      "theme": "Balance"
+    },
+    {
+      "text": "If the nature of the good is in our power, neither envy nor jealousy will have a place in us.",
+      "work": "enchiridion",
+      "ref": "19",
+      "theme": "Balance"
+    },
+    {
+      "text": "If virtue promises good fortune and tranquillity and happiness, certainly also the progress towards virtue is progress towards each of these things.",
+      "work": "discourses",
+      "ref": "I.4",
+      "theme": "Practice"
+    },
+    {
+      "text": "The fair thing is, first of all, to be a good man yourself and then to seek another like yourself.",
+      "work": "friendship",
+      "ref": "82",
+      "theme": "Friendship",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "You really see nothing resembling death so much as sleep; and yet it is when the body sleeps that the soul most clearly manifests its divine nature; for when it is unfettered and free it sees many things that are to come.",
+      "work": "oldage",
+      "ref": "80",
+      "theme": "Reflection",
+      "speaker": "Cato"
+    },
+    {
+      "text": "The virtues have grown into one with a pleasant life, and a pleasant life is inseparable from them.",
+      "work": "lives",
+      "ref": "X.132",
+      "theme": "Joy",
+      "speaker": "Epicurus"
+    },
+    {
+      "text": "It is our choice of good or evil that determines our character, not our opinion about good or evil.",
+      "work": "ne",
+      "ref": "III.2, 1112a",
+      "theme": "Choice"
+    },
+    {
+      "text": "Old age has no certain term, and there is good cause for an old man living so long as he can fulfil and support his proper duties and hold death of no account.",
+      "work": "oldage",
+      "ref": "72",
+      "theme": "Reflection",
+      "speaker": "Cato"
+    },
+    {
+      "text": "It is the part of wisdom to check the headlong rush of goodwill as we would that of a chariot, and thereby so manage friendship that we may in some degree put the dispositions of friends, as we do those of horses, to a preliminary test.",
+      "work": "friendship",
+      "ref": "63",
+      "theme": "Friendship",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "It is friends that love each other as each deserves who continue friends and whose friendship is lasting.",
+      "work": "ne",
+      "ref": "VIII.8, 1159a",
+      "theme": "Friendship"
+    },
+    {
+      "text": "It is not so much the material gain procured through a friend, as it is his love, and his love alone, that gives us delight; and that advantage which we derive from him becomes a pleasure only when his service is inspired by an ardent zeal.",
+      "work": "friendship",
+      "ref": "51",
+      "theme": "Friendship",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "If we have only made some real progress in the study of philosophy, we ought to be quite convinced that, even though we may escape the eyes of gods and men, we must still do nothing that savours of greed or of injustice, of lust or of intemperance.",
+      "work": "duties",
+      "ref": "I.37",
+      "theme": "Choice"
+    },
+    {
+      "text": "The courageous man is proof against fear so far as man may be.",
+      "work": "ne",
+      "ref": "III.7, 1115b",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Reason makes all sorts of life easy, and every change pleasant.",
+      "work": "tranquillity",
+      "ref": "4",
+      "theme": "Balance"
+    },
+    {
+      "text": "Drag us to practice, and you will find us miserably shipwrecked.",
+      "work": "discourses",
+      "ref": "II.16",
+      "theme": "Practice"
+    },
+    {
+      "text": "Habit is strong in the case not only of animate, but also of inanimate things, since we delight even in places, though rugged and wild, in which we have lived for a fairly long time.",
+      "work": "friendship",
+      "ref": "68",
+      "theme": "Habit",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "We everywhere observe that it is a happy use of opportunity, rather than a happy old age, that wins the highest place.",
+      "work": "apollonius",
+      "ref": "17",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Nothing which is independent of the will can hinder or damage the will, and the will can only hinder or damage itself.",
+      "work": "discourses",
+      "ref": "III.19",
+      "theme": "Choice"
+    },
+    {
+      "text": "Old men of self-control, who are neither churlish nor ungracious, find old age endurable; while on the other hand perversity and an unkindly disposition render irksome every period of life.",
+      "work": "oldage",
+      "ref": "7",
+      "theme": "Balance",
+      "speaker": "Cato"
+    },
+    {
+      "text": "The mind alone grows young with increase of years, and time, which takes away all things else, but adds wisdom to old age.",
+      "work": "children",
+      "ref": "8",
+      "theme": "Joy"
+    },
+    {
+      "text": "We must despair of the safety of the man whose ears are so closed to truth that he cannot hear what is true from a friend.",
+      "work": "friendship",
+      "ref": "90",
+      "theme": "Friendship",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "The friendship of the good is good, and grows with their intercourse.",
+      "work": "ne",
+      "ref": "IX.12, 1172a",
+      "theme": "Friendship"
+    },
+    {
+      "text": "If you ever wish to exercise yourself in labour and endurance, do it for yourself, and not for others: do not embrace statues.",
+      "work": "enchiridion",
+      "ref": "47",
+      "theme": "Practice"
+    },
+    {
+      "text": "It is cruel to discover friends that are no friends at a crucial time which calls for friends, since there is then no exchanging one that is untrustworthy and spurious for the true and trustworthy.",
+      "work": "flatterer",
+      "ref": "2",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Just as all events before our lifetime were nothing to us, even so will all events subsequent to our lifetime be nothing to us.",
+      "work": "apollonius",
+      "ref": "15",
+      "theme": "Reflection"
+    },
+    {
+      "text": "One's friend, like a coin, should have been examined and approved before the time of need, not proved by the need to be no friend.",
+      "work": "flatterer",
+      "ref": "2",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Every action ought to be free from undue haste or carelessness; neither ought we to do anything for which we cannot assign a reasonable motive; for in these words we have practically a definition of duty.",
+      "work": "duties",
+      "ref": "I.101",
+      "theme": "Choice"
+    },
+    {
+      "text": "Because a man is alone, he is not for that reason also solitary; just as though a man is among numbers, he is not therefore not solitary.",
+      "work": "discourses",
+      "ref": "III.13",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Ofttimes we consider pains superior to pleasures when submission to the pains for a long time brings us as a consequence a greater pleasure.",
+      "work": "lives",
+      "ref": "X.129",
+      "theme": "Endurance",
+      "speaker": "Epicurus"
+    },
+    {
+      "text": "The affections of the mind in a wise man procure tranquillity even to the body.",
+      "work": "tranquillity",
+      "ref": "17",
+      "theme": "Balance"
+    },
+    {
+      "text": "Just as I approve of the young man in whom there is a touch of age, so I approve of the old man in whom there is some of the flavour of youth.",
+      "work": "oldage",
+      "ref": "38",
+      "theme": "Balance",
+      "speaker": "Cato"
+    },
+    {
+      "text": "We are all attracted and drawn to a zeal for learning and knowing; and we think it glorious to excel therein, while we count it base and immoral to fall into error, to wander from the truth, to be ignorant, to be led astray.",
+      "work": "duties",
+      "ref": "I.18",
+      "theme": "Joy"
+    },
+    {
+      "text": "Remember this general truth, that it is we who squeeze ourselves, who put ourselves in straits; that is our opinions squeeze us and put us in straits.",
+      "work": "discourses",
+      "ref": "I.25",
+      "theme": "Reflection"
+    },
+    {
+      "text": "We do not use the proverbial fire and water on more occasions than we use friendship.",
+      "work": "friendship",
+      "ref": "22",
+      "theme": "Friendship",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "It is not possible for the mind to be so disposed unless one is fraught with many noble maxims; for, as it is the nature of the body to be developed by appropriate exercises, it is the nature of the soul to be developed by moral precepts.",
+      "work": "demonicus",
+      "ref": "12",
+      "theme": "Practice"
+    },
+    {
+      "text": "It is never possible for happiness and desire of what is not present to come together.",
+      "work": "discourses",
+      "ref": "III.24",
+      "theme": "Balance"
+    },
+    {
+      "text": "Troubles and anxieties and feelings of anger and partiality do not accord with bliss, but always imply weakness and fear and dependence upon one's neighbours.",
+      "work": "lives",
+      "ref": "X.77",
+      "theme": "Balance",
+      "speaker": "Epicurus"
+    },
+    {
+      "text": "We may often turn the direction of what Fortune obtrudes upon us contrary to our desires.",
+      "work": "tranquillity",
+      "ref": "6",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Adorn your will, take away bad opinions.",
+      "work": "discourses",
+      "ref": "III.1",
+      "theme": "Practice"
+    },
+    {
+      "text": "We must not shrink when we are engaged in the greatest combat, but we must even take blows.",
+      "work": "discourses",
+      "ref": "III.25",
+      "theme": "Endurance"
+    },
+    {
+      "text": "We must be content if by never remitting this attention we shall escape at least a few errors.",
+      "work": "discourses",
+      "ref": "IV.12",
+      "theme": "Practice"
+    },
+    {
+      "text": "A bull is not made suddenly, nor a brave man; but we must discipline ourselves in the winter for the summer campaign, and not rashly run upon that which does not concern us.",
+      "work": "discourses",
+      "ref": "I.2",
+      "theme": "Practice"
+    },
+    {
+      "text": "One ought to realize, not merely that he himself is mortal by nature, but also that he is allotted to a life that is mortal and to conditions which readily reverse themselves.",
+      "work": "apollonius",
+      "ref": "6",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Nothing is more discreditable than to be at war with one with whom you have lived on intimate terms.",
+      "work": "friendship",
+      "ref": "77",
+      "theme": "Friendship",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "We come to understand that what is true, simple, and genuine appeals most strongly to a man's nature.",
+      "work": "duties",
+      "ref": "I.13",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Do you, until you know the opinion from which a man does each thing, neither praise nor blame the act.",
+      "work": "discourses",
+      "ref": "IV.8",
+      "theme": "Reflection"
+    },
+    {
+      "text": "We must exercise ourselves in the things which bring happiness, since, if that be present, we have everything, and, if that be absent, all our actions are directed toward attaining it.",
+      "work": "lives",
+      "ref": "X.122",
+      "theme": "Joy",
+      "speaker": "Epicurus"
+    },
+    {
+      "text": "Even as men choose of food not merely and simply the larger portion, but the more pleasant, so the wise seek to enjoy the time which is most pleasant and not merely that which is longest.",
+      "work": "lives",
+      "ref": "X.126",
+      "theme": "Joy",
+      "speaker": "Epicurus"
+    },
+    {
+      "text": "If a man accustoms himself to write ungrammatically, of necessity his art will be corrupted and destroyed.",
+      "work": "discourses",
+      "ref": "II.9",
+      "theme": "Habit"
+    },
+    {
+      "text": "Nothing else makes the frank person give so little pain and do so much good by his words, as to refrain from all show of temper, and to approach the erring good-humouredly and with kindliness.",
+      "work": "flatterer",
+      "ref": "36",
+      "theme": "Friendship"
+    },
+    {
+      "text": "The mind, grasping in thought what the end and limit of the flesh is, and banishing the terrors of futurity, procures a complete and perfect life, and has no longer any need of unlimited time.",
+      "work": "lives",
+      "ref": "X.145",
+      "theme": "Reflection",
+      "speaker": "Epicurus"
+    },
+    {
+      "text": "Nothing is more commendable, nothing more becoming in a pre-eminently great man than courtesy and forbearance.",
+      "work": "duties",
+      "ref": "I.88",
+      "theme": "Balance"
+    },
+    {
+      "text": "When a difficulty falls upon you, remember that God, like a trainer of wrestlers, has matched you with a rough young man.",
+      "work": "discourses",
+      "ref": "I.24",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Affection and love for the departed does not consist in distressing ourselves, but in benefiting the beloved one; and a benefit for those who have been taken away is the honour paid to them through keeping their memory green.",
+      "work": "apollonius",
+      "ref": "25",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Straightway make a distinction in your own mind, and be in readiness to say, it is not that which has happened that afflicts this man, for it does not afflict another, but it is the opinion about this thing which afflicts the man.",
+      "work": "enchiridion",
+      "ref": "16",
+      "theme": "Reflection"
+    },
+    {
+      "text": "If any thing that is said be contrary to your wish, this reflection first will immediately relieve you, that it is not unexpected.",
+      "work": "discourses",
+      "ref": "III.24",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Just as we see the bee settling on all the flowers, and sipping the best from each, so also those who aspire to culture ought not to leave anything untasted, but should gather useful knowledge from every source.",
+      "work": "demonicus",
+      "ref": "52",
+      "theme": "Practice"
+    },
+    {
+      "text": "The foundation of enduring reputation and fame is justice, and without justice there can be nothing worthy of praise.",
+      "work": "duties",
+      "ref": "II.71",
+      "theme": "Choice"
+    },
+    {
+      "text": "It is a common saying that nature has given to each of us two ears and one tongue, because we ought to do less talking than listening.",
+      "work": "listening",
+      "ref": "3",
+      "theme": "Practice"
+    },
+    {
+      "text": "When we enjoy something very much, we can hardly do anything else; and when we find a thing only mildly agreeable, we turn to some other occupation; for instance, people who eat sweets at the theater do so especially when the acting is bad.",
+      "work": "ne",
+      "ref": "X.5, 1175b",
+      "theme": "Joy"
+    },
+    {
+      "text": "An unruffled temper is certainly the mark of a wise man.",
+      "work": "children",
+      "ref": "14",
+      "theme": "Balance"
+    },
+    {
+      "text": "Different men are formed by nature for different things.",
+      "work": "enchiridion",
+      "ref": "29",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Self-control is the foe of the passions, and the passions are the handmaids of pleasure.",
+      "work": "duties",
+      "ref": "I.117",
+      "theme": "Balance"
+    },
+    {
+      "text": "Varied and complex are the experiences of friendship, and they afford many causes for suspicion and offence, which it is wise sometimes to ignore, sometimes to make light of, and sometimes to endure.",
+      "work": "friendship",
+      "ref": "88",
+      "theme": "Friendship",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "Whatever any man shall say about you, do not attend to it: for this is no affair of yours.",
+      "work": "enchiridion",
+      "ref": "50",
+      "theme": "Reflection"
+    },
+    {
+      "text": "One ought to hurt a friend only to help him; and ought not by hurting him to kill friendship, but to use the stinging word as a medicine which restores and preserves health in that to which it is applied.",
+      "work": "flatterer",
+      "ref": "11",
+      "theme": "Friendship"
+    },
+    {
+      "text": "The inexperience of youth requires the practical wisdom of age to strengthen and direct it.",
+      "work": "duties",
+      "ref": "I.122",
+      "theme": "Practice"
+    },
+    {
+      "text": "It is of no avail to fight against one's nature or to aim at what is impossible of attainment.",
+      "work": "duties",
+      "ref": "I.110",
+      "theme": "Balance"
+    },
+    {
+      "text": "Nothing gives more pleasure than the return of goodwill and the interchange of zealous service.",
+      "work": "friendship",
+      "ref": "49",
+      "theme": "Friendship",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "We ought to exercise ourselves in small things, and beginning with them to proceed to the greater.",
+      "work": "discourses",
+      "ref": "I.18",
+      "theme": "Practice"
+    },
+    {
+      "text": "Consider here what precedes and what follows; and then, if it is for your good, undertake the thing.",
+      "work": "discourses",
+      "ref": "III.15",
+      "theme": "Choice"
+    },
+    {
+      "text": "It happens somehow or other that we detect another's failings more readily than we do our own; and so in the school-room those pupils learn most easily to do better whose faults the masters mimic for the sake of correcting them.",
+      "work": "duties",
+      "ref": "I.146",
+      "theme": "Reflection"
+    },
+    {
+      "text": "Life has no terrors for him who has thoroughly apprehended that there are no terrors for him in ceasing to live.",
+      "work": "lives",
+      "ref": "X.125",
+      "theme": "Endurance",
+      "speaker": "Epicurus"
+    },
+    {
+      "text": "It is not shameful to be without something to eat, but not to have reason sufficient for keeping away fear and sorrow.",
+      "work": "discourses",
+      "ref": "III.24",
+      "theme": "Endurance"
+    },
+    {
+      "text": "It is not reasonable to be mean-spirited nor to lament yourself, nor to depend on another, nor ever to blame God or man.",
+      "work": "discourses",
+      "ref": "III.24",
+      "theme": "Endurance"
+    },
+    {
+      "text": "When fortune smiles and the stream of life flows according to our wishes, let us diligently avoid all arrogance, haughtiness, and pride.",
+      "work": "duties",
+      "ref": "I.90",
+      "theme": "Balance"
+    },
+    {
+      "text": "The fruit of genius, of virtue, and, indeed, of every excellence, imparts its sweetest flavour when bestowed on those who are nearest and dearest to us.",
+      "work": "friendship",
+      "ref": "70",
+      "theme": "Friendship",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "Modest actions preserve the modest man, and immodest actions destroy him: and actions of fidelity preserve the faithful man, and the contrary actions destroy him.",
+      "work": "discourses",
+      "ref": "II.9",
+      "theme": "Habit"
+    },
+    {
+      "text": "The truth is that a field is not made any the worse by being praised, whereas a man is puffed up and ruined by those who praise him falsely and beyond his deserts.",
+      "work": "flatterer",
+      "ref": "16",
+      "theme": "Reflection"
+    },
+    {
+      "text": "A solitary man has a hard life, for it is not easy to keep up continuous activity by oneself; it is easier to do so with the aid of and in relation to other people.",
+      "work": "ne",
+      "ref": "IX.9, 1170a",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Indifference ruins a good natural endowment, but instruction amends a poor one; easy things escape the careless, but difficult things are conquered by careful application.",
+      "work": "children",
+      "ref": "4",
+      "theme": "Practice"
+    },
+    {
+      "text": "One should assist a friend in doing, not in misdoing, in advising, not in ill-devising, in supporting his conclusions, not his delusions, in sharing his mishaps, not his misdeeds.",
+      "work": "flatterer",
+      "ref": "23",
+      "theme": "Friendship"
+    },
+    {
+      "text": "The young make friends quickly, but the old do not, since they do not make friends with people if they do not enjoy their company; and the same applies to persons of a morose temper.",
+      "work": "ne",
+      "ref": "VIII.6, 1158a",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Life is indifferent: the use is not indifferent.",
+      "work": "discourses",
+      "ref": "II.6",
+      "theme": "Choice"
+    },
+    {
+      "text": "Just as plants are nourished by moderate applications of water, but are drowned by many in succession, in the same fashion the mind is made to grow by properly adapted tasks, but is submerged by those which are excessive.",
+      "work": "children",
+      "ref": "13",
+      "theme": "Balance"
+    },
+    {
+      "text": "It is the task of rational prudence, either to be on guard against evil as it approaches, or, if it have already happened, to rectify it or to minimize it or to provide oneself with a virile and noble patience to endure it.",
+      "work": "apollonius",
+      "ref": "4",
+      "theme": "Endurance"
+    },
+    {
+      "text": "The tranquillity and perturbation of the mind are not to be measured by the fewness or multitude of our actions, but by their beauty or turpitude; since the omission of what is good is no less troublesome than the commission of evil.",
+      "work": "tranquillity",
+      "ref": "2",
+      "theme": "Balance"
+    },
+    {
+      "text": "No age is too early or too late for the health of the soul.",
+      "work": "lives",
+      "ref": "X.122",
+      "theme": "Reflection",
+      "speaker": "Epicurus"
+    },
+    {
+      "text": "Timely silence is a wise thing, and better than any speech.",
+      "work": "children",
+      "ref": "14",
+      "theme": "Balance"
+    },
+    {
+      "text": "New friendships are not to be scorned if they offer hope of bearing fruit, like green shoots of corn that do not disappoint us at harvest-time; yet the old friendships must preserve their own place, for the force of age and habit is very great.",
+      "work": "friendship",
+      "ref": "68",
+      "theme": "Friendship",
+      "speaker": "Laelius"
+    },
+    {
+      "text": "Everybody loves a thing more if it has cost him trouble: for instance those who have made money love money more than those who have inherited it.",
+      "work": "ne",
+      "ref": "IX.7, 1168a",
+      "theme": "Practice"
+    },
+    {
+      "text": "A friend is not unpleasant or absolute, nor is it bitterness and sternness that give dignity to friendship, but this very nobility and dignity in it is sweet and desirable.",
+      "work": "flatterer",
+      "ref": "2",
+      "theme": "Friendship"
+    },
+    {
+      "text": "Frankness, like any other medicine, if it be not applied at the proper time, does but cause useless suffering and disturbance, and it accomplishes, one may say, painfully what flattery accomplishes pleasantly.",
+      "work": "flatterer",
+      "ref": "25",
+      "theme": "Friendship"
+    },
+    {
+      "text": "The corresponding tool of education is the use of books, and by their means it has come to pass that we are able to study knowledge at its source.",
+      "work": "children",
+      "ref": "10",
+      "theme": "Practice"
+    },
+    {
+      "text": "No cruelty can be expedient; for cruelty is most abhorrent to human nature, whose lead we ought to follow.",
+      "work": "duties",
+      "ref": "I.46",
+      "theme": "Choice"
+    },
+    {
+      "text": "The man who lives always amid such studies and pursuits as mine is not aware of the stealthy approach of age.",
+      "work": "oldage",
+      "ref": "38",
+      "theme": "Joy",
+      "speaker": "Cato"
+    },
+    {
+      "text": "It follows that old men ought neither to cling too fondly to their little remnant of life, nor give it up without a cause.",
+      "work": "oldage",
+      "ref": "72",
+      "theme": "Reflection",
+      "speaker": "Cato"
+    },
+    {
+      "text": "It is no doubt right not to fear poverty, disease, or in general any evil not caused by vice and not due to ourselves.",
+      "work": "ne",
+      "ref": "III.6, 1115a",
+      "theme": "Endurance"
+    },
+    {
+      "text": "Since life is the introduction and the most perfect initiation into these mysteries, it is but just that it should be full of cheerfulness and tranquillity.",
+      "work": "tranquillity",
+      "ref": "20",
+      "theme": "Joy"
+    },
+    {
+      "text": "A proneness to speak evil of another, anger, envy, ill-nature, a jealous and perverse temper, are the pests of those who are infected with them.",
+      "work": "tranquillity",
+      "ref": "7",
+      "theme": "Balance"
+    },
+    {
+      "text": "Too, certain bounds must be observed in our amusements and we must be careful not to carry things too far and, swept away by our passions, lapse into some shameful excess.",
+      "work": "duties",
+      "ref": "I.104",
+      "theme": "Balance"
     }
   ]
 }
