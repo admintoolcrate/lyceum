@@ -7,7 +7,7 @@ branch → `main`, `/docs`; domain in `docs/CNAME`). It is live only once the wo
 
 | URL | Source | Holds |
 |---|---|---|
-| `/` | `index.html` | Journal page, phone slideshow, How it works, a passage (a plain section with a passage line), What it does, Privacy, Questions, The family |
+| `/` | `index.html` | Journal page, phone slideshow, How it works, What it does, Privacy, Questions, The family |
 | `/support/` | `support.html` | Optional donation (Ko-fi), other ways to help, a passage |
 | `/privacy/` | `play-store/privacy-policy.md` | The privacy policy Play links to |
 | `/delete-data/` | `delete-data.md` | How to delete your data, for Play's data-deletion requirement |
@@ -30,6 +30,11 @@ light or dark), and `family` (name, URL, mark and one line for each ToolCrate ap
 
 `assets/site.css`, `assets/site.js` and `_layouts/default.html` are identical in Stagira, Lyceum,
 Telos, Kairos and Galene: they come from `admintoolcrate/toolcrate-family`, never edited here. The look and voice are `docs/family-look.md`.
+
+## The passage section
+
+The home page no longer has a "From the book" passage section; the owner asked for it to go.
+The support page keeps its passage.
 
 ## The journal page
 
