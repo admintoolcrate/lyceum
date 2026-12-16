@@ -8,7 +8,8 @@ What a person sees, screen by screen. Defaults are the values a fresh install st
 - **The cover.** Opened from the launcher, Lyceum shows its cover for 1.4 s: true black, the
   open-book mark and the name in white, "One quiet page a day." and "ToolCrate" in mono. A tap lifts it at once. It
   never shows on rotation, on returning to the app, or when opened from the widget, a shortcut or a
-  notification. Settings → Appearance → *Cover on opening* (default **on**). `ui/components/Cover.kt`.
+  notification. Settings → Appearance → *Cover on opening* (default **off**, so
+  the app opens straight to the page; the family look's default is on, with Kairos and Lyceum off). `ui/components/Cover.kt`.
 - **The lock**, if turned on, comes next (see Privacy).
 
 ## The four tabs
@@ -84,7 +85,7 @@ In the family's section order:
 |---|---|---|
 | Appearance | Theme: Light · Dark (follows the phone until chosen) | follows the phone |
 | | Accent: Mono · Slate · Sage · Dusk · Tide, each a swatch beside its name | Mono (Lyceum's home accent) |
-| | Cover on opening | on |
+| | Cover on opening | off |
 | | Widget transparency, 0–100 % with a live preview | 0 % |
 | Journal | Prompts: edit, reorder, switch off, add your own, restore the built-in twelve | twelve built-in, all on |
 | Reminders | Evening reminder, with a time | off, 21:00 |
