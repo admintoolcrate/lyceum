@@ -46,10 +46,10 @@ enum class Accent(val label: String, val day: Long, val night: Long, val tintDay
         fun of(name: String?): Accent = entries.firstOrNull { it.name == name } ?: Home
 
         /**
-         * Lyceum's home accent: the one it starts on until the person picks another
+         * Lyceum's home accent, Mono (the ink itself): the one it starts on until the person picks another
          * (docs/family-look.md, "Each app's own"). Appearance still offers all five.
          */
-        val Home = Sage
+        val Home = Mono
     }
 }
 

@@ -14,19 +14,19 @@ class AccentTest {
         PreferenceDataStoreFactory.create { File.createTempFile("settings", ".preferences_pb").also { it.delete() } },
     )
 
-    @Test fun sageUntilChosen() = runBlocking {
-        assertEquals(Accent.Sage, store().current().accent)
+    @Test fun monoUntilChosen() = runBlocking {
+        assertEquals(Accent.Mono, store().current().accent)
     }
 
     @Test fun keepsTheChoice() = runBlocking {
         val s = store()
-        s.setAccent(Accent.Mono)
-        assertEquals(Accent.Mono, s.current().accent)
+        s.setAccent(Accent.Sage)
+        assertEquals(Accent.Sage, s.current().accent)
     }
 
     @Test fun unknownNameIsTheHomeAccent() {
-        assertEquals(Accent.Sage, Accent.of("Cloth"))
-        assertEquals(Accent.Sage, Accent.of(null))
+        assertEquals(Accent.Mono, Accent.of("Cloth"))
+        assertEquals(Accent.Mono, Accent.of(null))
     }
 
     @Test fun monoIsTheInk() {

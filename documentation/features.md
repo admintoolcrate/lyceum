@@ -83,7 +83,7 @@ In the family's section order:
 | Section | Setting | Default |
 |---|---|---|
 | Appearance | Theme: Light · Dark (follows the phone until chosen) | follows the phone |
-| | Accent: Mono · Slate · Sage · Dusk · Tide, each a swatch beside its name | Sage (Lyceum's home accent) |
+| | Accent: Mono · Slate · Sage · Dusk · Tide, each a swatch beside its name | Mono (Lyceum's home accent) |
 | | Cover on opening | on |
 | | Widget transparency, 0–100 % with a live preview | 0 % |
 | Journal | Prompts: edit, reorder, switch off, add your own, restore the built-in twelve | twelve built-in, all on |
@@ -150,4 +150,4 @@ social features, AI analysis. See `CLAUDE.md`.
 - The lock screen and the PIN dialog scroll when large text or landscape doesn't fit, so Enter
   is always reachable (`ui/AccessibilityTest`).
 
-_Last checked against the code: 16 December 2026 (keeping a page, the week in the margin, Sage)._
+_Last checked against the code: 16 December 2026 (Mono as the home accent)._

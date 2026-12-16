@@ -28,7 +28,7 @@ enum class LockAfter(val label: String, val millis: Long) {
 
 data class Settings(
     val theme: ThemeMode = ThemeMode.System,
-    /** The accent theme; the home accent (Sage) until chosen. The widget follows it. */
+    /** The accent theme; the home accent (Mono) until chosen. The widget follows it. */
     val accent: Accent = Accent.Home,
     val reminderEnabled: Boolean = false,
     val reminderTime: LocalTime = LocalTime.of(21, 0),

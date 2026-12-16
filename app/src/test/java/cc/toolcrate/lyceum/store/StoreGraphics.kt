@@ -162,7 +162,7 @@ class StoreGraphics : DbTest() {
     fun s3_journal() {
         val (entries, _) = seed()
         val vm = JournalViewModel(entries, clock)
-        shoot("3-journal", accent = Accent.Sage) { JournalScreen(onOpen = {}, onWrite = {}, onOpenSettings = {}, viewModel = vm) }
+        shoot("3-journal") { JournalScreen(onOpen = {}, onWrite = {}, onOpenSettings = {}, viewModel = vm) }
     }
 
     @Test
