@@ -147,6 +147,8 @@ social features, AI analysis. See `CLAUDE.md`.
   the action. The PIN keys read as "Delete", "Enter" and the digits; the number of digits entered
   and a wrong PIN are announced.
 - A setting with a switch is one control, read with its title and detail.
+- Text fields, chips and the accent choices have an outline of at least 3:1 against the page
+  (`outline` in `ui/theme/Color.kt`), so a field can be seen as a field; `ContrastTest` holds it.
 - The page, "One thing I learned" and the tag field keep their names after the hint disappears.
 - The lock screen and the PIN dialog scroll when large text or landscape doesn't fit, so Enter
   is always reachable (`ui/AccessibilityTest`).

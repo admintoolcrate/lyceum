@@ -31,6 +31,7 @@ class ContrastTest {
                 check("$name: ink on $bgName", p.ink, bg, 4.5)
                 check("$name: muted on $bgName", p.muted, bg, 4.5)
                 check("$name: accent on $bgName", p.accent, bg, 3.0)
+                check("$name: control outline on $bgName", p.outline, bg, 3.0)
             }
             check("$name: ink on the tint", p.ink, p.accentSoft, 4.5)
             check("$name: text on the accent", p.onAccent, p.accent, 4.5)

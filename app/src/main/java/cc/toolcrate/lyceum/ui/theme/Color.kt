@@ -28,6 +28,11 @@ data class Paper(
     /** Text and icons on the accent: the page colour. */
     val onAccent: Color,
     val isDark: Boolean,
+    /**
+     * The edge of a control you can type in or choose (fields, chips, choices): at least 3:1 against
+     * the page and card, as WCAG asks of component boundaries. [line] stays for quiet rules.
+     */
+    val outline: Color = line,
 )
 
 /** The five accent themes, the same in every ToolCrate app (docs/family-look.md, "Accent themes"). */
@@ -60,7 +65,7 @@ fun paper(dark: Boolean, accent: Accent = Accent.Mono): Paper =
             ink = Color(0xFFEDEDED), muted = Color(0xFF8E8E8E), line = Color(0xFF363636),
             hairline = Color(0xFF1C1C1C), off = Color(0xFF1E1E1E),
             accent = accent.accent(true), accentSoft = accent.tint(true), onAccent = Color(0xFF000000),
-            isDark = true,
+            isDark = true, outline = Color(0xFF636363),
         )
     } else {
         Paper(
@@ -68,7 +73,7 @@ fun paper(dark: Boolean, accent: Accent = Accent.Mono): Paper =
             ink = Color(0xFF111111), muted = Color(0xFF6E6E6E), line = Color(0xFFD0D0D0),
             hairline = Color(0xFFEAEAEA), off = Color(0xFFEBEBEB),
             accent = accent.accent(false), accentSoft = accent.tint(false), onAccent = Color(0xFFFFFFFF),
-            isDark = false,
+            isDark = false, outline = Color(0xFF8E8E8E),
         )
     }
 

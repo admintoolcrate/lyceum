@@ -154,7 +154,7 @@ fun PaperChip(label: String, selected: Boolean, onClick: () -> Unit, modifier: M
         ),
         border = FilterChipDefaults.filterChipBorder(
             enabled = true, selected = selected,
-            borderColor = paper.line, selectedBorderColor = paper.line,
+            borderColor = paper.outline, selectedBorderColor = paper.outline,
         ),
     )
 }
