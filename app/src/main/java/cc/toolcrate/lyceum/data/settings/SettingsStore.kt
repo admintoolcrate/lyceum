@@ -46,8 +46,11 @@ data class Settings(
     val hideWidgetWhenLocked: Boolean = false,
     /** How see-through the widget's background is, 0 to 100 percent, in steps of 10. */
     val widgetTransparency: Int = 0,
-    /** Open on Lyceum's cover for a moment when started from the launcher. */
-    val coverAtStart: Boolean = true,
+    /**
+     * Open on Lyceum's cover for a moment when started from the launcher. Off until chosen, so the
+     * app opens straight to the page (as in Kairos).
+     */
+    val coverAtStart: Boolean = false,
 ) {
     val secureWindow: Boolean get() = hideInRecents || lockEnabled
     val widgetHidden: Boolean get() = lockEnabled && hideWidgetWhenLocked
@@ -72,7 +75,7 @@ class SettingsStore @Inject constructor(private val store: DataStore<Preferences
             hideInRecents = p[HIDE_RECENTS] ?: false,
             hideWidgetWhenLocked = p[HIDE_WIDGET] ?: false,
             widgetTransparency = (p[WIDGET_TRANSPARENCY] ?: 0).coerceIn(0, 100),
-            coverAtStart = p[COVER_AT_START] ?: true,
+            coverAtStart = p[COVER_AT_START] ?: false,
         )
     }
 
