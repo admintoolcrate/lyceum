@@ -1,5 +1,5 @@
 [versions]
-agp = "8.11.1"
+agp = "8.11.2"
 kotlin = "2.2.0"
 ksp = "2.2.0-2.0.2"
 hilt = "2.57"
@@ -19,8 +19,8 @@ glance = "1.1.1"
 fragment = "1.8.8"
 playServicesAuth = "21.3.0"
 junit = "4.13.2"
-robolectric = "4.16"
-androidxTestCore = "1.6.1"
+robolectric = "4.18.1"
+androidxTestCore = "1.7.0"
 workTesting = "2.10.2"
 
 [libraries]
