@@ -8,7 +8,7 @@ Play Console → Grow → Store presence → Main store listing.
 
 **Short description** (80 characters max)
 
-> One question a day, a few lines, then a passage from Aristotle or Plato.
+> One question a day, a few lines, then a short passage to end on.
 
 **Full description**
 
@@ -16,8 +16,7 @@ Play Console → Grow → Store presence → Main store listing.
 >
 > Each day brings one short prompt, such as "What went well? What slipped? Why?" Write as much or as
 > little as you like. Add a mood if you want to, as a word rather than a score, and one thing you
-> learned. When you save, Lyceum shows a short passage from Aristotle or Plato, chosen to suit what
-> you wrote.
+> learned. When you save, Lyceum shows a short passage, chosen to suit what you wrote.
 >
 > Nothing to keep up
 > • No streaks, no badges, no scores, no guilt
