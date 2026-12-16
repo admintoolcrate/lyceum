@@ -56,7 +56,7 @@ class MainActivity : FragmentActivity() {
                 else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
             }
 
-            LyceumTheme(s?.theme ?: ThemeMode.System, s?.accent ?: Accent.Mono) {
+            LyceumTheme(s?.theme ?: ThemeMode.System, s?.accent ?: Accent.Home) {
                 CoverGate(LyceumIdentity, launched, s?.coverAtStart, LyceumTheme.paper.page) {
                 when {
                     // Settings not read yet: show only the page colour, never a flash of the journal.

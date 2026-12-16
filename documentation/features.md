@@ -29,7 +29,7 @@ What a person sees, screen by screen. Defaults are the values a fresh install st
 - *Tags · optional*: typed tags plus the ones used before. Tags are trimmed, lose a leading `#`, and
   are matched ignoring case (`domain/Tags.kt`).
 - *Goal* (only when Stagira is installed and the link is on): link the page to a Stagira goal.
-- Saving shows a short passage (see Quotations). After a short pause, the editor keeps a private draft.
+- *Keep this page* saves it (see "Keeping a page" below). After a short pause, the editor keeps a private draft.
   Reopening a day after a restart restores the last complete draft. If storage remains
   unavailable, recent edits may survive only in memory or Android saved state. A page still
   being written at midnight stays on its own day until it is saved or left. "Leave" without saving lets it go.
@@ -49,19 +49,32 @@ What a person sees, screen by screen. Defaults are the values a fresh install st
   word or a tag."
 
 ### Week
-- Monday to Sunday, with arrows for earlier weeks. Gathers *What you learned*, *How the days felt*
-  (mood words by day), *Threads* (tags of the week) and the week's *Pages*. No totals or scores
-  (`domain/WeekReview.kt`).
+- Monday to Sunday, with arrows for earlier weeks. The week lives in the margin: each day in mono
+  in the 44 dp margin column, the first eight words of its page beside it (or its learned line,
+  if that is all it has) and the page's word count on the right. A tap opens the page. A past day
+  without one says "No page."; today without one says "Nothing yet today."; days still to come
+  are blank. Below 320 dp or above 110 % text, the day sits above its words instead. TalkBack
+  reads each day as one line ("Monday 16 November: A long walk…, 12 words").
+- Under the days: *What you learned*, *How the days felt* (mood words by day) and *Threads* (tags
+  of the week). No totals or scores (`domain/WeekReview.kt`).
+- A week with no pages at all says "No pages this week. Whenever you like, there's room for a few
+  lines." instead of seven empty days.
 
 ## A page (Entry)
 
 Read-only view of one day, with Edit and Delete. Delete asks first.
 
-## After saving: the passage
+## Keeping a page: the passage
 
-A sheet over the page: "Saved.", the passage in inverted commas, one attribution line, *Close*.
-The passage suits the page's theme and is the same each time that day is saved. See
-[quotations.md](quotations.md).
+Lyceum's signature (`ui/editor/KeptPassage.kt`). *Keep this page* saves the page; then the words
+(page and learned line) step back from ink to muted, a hairline draws across under the button, and
+the passage appears below it in inverted commas beside its accent line, with one attribution
+line. It takes 200 ms with no bounce, and happens at once when the phone's animations are off
+(Remove animations, or the animator scale at 0). The screen scrolls to the passage, and TalkBack
+reads it as it appears. "Kept." sits beside the button. Writing again brings the words back to
+ink and hides the passage until the page is kept again. On Today the passage stays; a past day's
+page shows *Done* under it, which goes back. The passage suits the page's theme and is the same
+each time that day is kept. See [quotations.md](quotations.md).
 
 ## Settings
 
@@ -70,7 +83,7 @@ In the family's section order:
 | Section | Setting | Default |
 |---|---|---|
 | Appearance | Theme: Light · Dark (follows the phone until chosen) | follows the phone |
-| | Accent: Mono · Slate · Sage · Dusk · Tide, each a swatch beside its name | Mono |
+| | Accent: Mono · Slate · Sage · Dusk · Tide, each a swatch beside its name | Sage (Lyceum's home accent) |
 | | Cover on opening | on |
 | | Widget transparency, 0–100 % with a live preview | 0 % |
 | Journal | Prompts: edit, reorder, switch off, add your own, restore the built-in twelve | twelve built-in, all on |
@@ -137,4 +150,4 @@ social features, AI analysis. See `CLAUDE.md`.
 - The lock screen and the PIN dialog scroll when large text or landscape doesn't fit, so Enter
   is always reachable (`ui/AccessibilityTest`).
 
-_Last checked against the code: 15 December 2026._
+_Last checked against the code: 16 December 2026 (keeping a page, the week in the margin, Sage)._

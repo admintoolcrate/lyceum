@@ -53,7 +53,7 @@ val LyceumShapes = Shapes(
 )
 
 @Composable
-fun LyceumTheme(mode: ThemeMode = ThemeMode.System, accent: Accent = Accent.Mono, content: @Composable () -> Unit) {
+fun LyceumTheme(mode: ThemeMode = ThemeMode.System, accent: Accent = Accent.Home, content: @Composable () -> Unit) {
     val dark = when (mode) {
         ThemeMode.System -> isSystemInDarkTheme()
         ThemeMode.Light -> false

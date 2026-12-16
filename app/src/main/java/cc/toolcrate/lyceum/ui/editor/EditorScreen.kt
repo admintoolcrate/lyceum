@@ -1,5 +1,10 @@
 package cc.toolcrate.lyceum.ui.editor
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import cc.toolcrate.lyceum.ui.components.animationsOff
 import cc.toolcrate.lyceum.ui.components.PassageLine
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -101,6 +106,16 @@ fun EditorScreen(
                 Text(state.date.long(state.today), style = MaterialTheme.typography.headlineSmall, color = paper.ink)
             }
             Gap(16)
+            // Kept: the page has just been kept and not touched since. The words step back to
+            // muted, a hairline draws and the passage answers below (docs/family-look.md,
+            // "Each app's own"): 200 ms, no bounce, at once when the phone's animations are off.
+            val kept = state.quote != null && !state.dirty
+            val still = animationsOff()
+            val words by animateColorAsState(
+                if (kept) paper.muted else paper.ink,
+                if (still) snap() else tween(KEEP_MILLIS, easing = FastOutSlowInEasing),
+                label = "words",
+            )
             val pageField: @Composable () -> Unit = {
                 Gap(16)
                 OutlinedTextField(
@@ -109,7 +124,7 @@ fun EditorScreen(
                     modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp).semantics { contentDescription = "The page" },
                     shape = MaterialTheme.shapes.medium,
                     placeholder = { Text("A few lines are plenty.", style = PageStyle, color = paper.muted) },
-                    textStyle = PageStyle.copy(color = paper.ink),
+                    textStyle = PageStyle.copy(color = words),
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                     colors = paperFieldColors(),
                 )
@@ -138,7 +153,7 @@ fun EditorScreen(
                 modifier = Modifier.fillMaxWidth().semantics { contentDescription = "One thing I learned" },
                 singleLine = true,
                 placeholder = { Text("In a line", color = paper.muted) },
-                textStyle = MaterialTheme.typography.bodyLarge,
+                textStyle = MaterialTheme.typography.bodyLarge.copy(color = words),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
                 colors = paperFieldColors(),
             )
@@ -165,11 +180,19 @@ fun EditorScreen(
                     enabled = state.canSave && (state.dirty || !state.existing),
                     modifier = Modifier.heightIn(min = 48.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = paper.accent, contentColor = paper.onAccent),
-                ) { Text(if (state.existing) "Save changes" else "Save", style = ButtonLabel) }
+                ) { Text("Keep this page", style = ButtonLabel) }
                 if (state.existing && !state.dirty) {
-                    Text("Saved.", Modifier.padding(start = 16.dp), style = MaterialTheme.typography.bodyMedium, color = paper.muted)
+                    Text("Kept.", Modifier.padding(start = 16.dp), style = MaterialTheme.typography.bodyMedium, color = paper.muted)
                 }
             }
+            Gap(24)
+            KeptPassage(
+                quote = state.quote,
+                shown = kept,
+                motion = if (still) snap() else tween(KEEP_MILLIS, easing = FastOutSlowInEasing),
+                // A past day's page closes once its passage is read; Today's passage stays.
+                onDone = onBack?.let { leave -> { viewModel.dismissQuote(); leave() } },
+            )
             Gap(40)
         }
     }
@@ -184,14 +207,10 @@ fun EditorScreen(
             containerColor = paper.card,
         )
     }
-
-    state.quote?.let { quote ->
-        QuoteSheet(quote) {
-            viewModel.dismissQuote()
-            onBack?.invoke()
-        }
-    }
 }
+
+/** How long keeping a page takes to settle: 200 ms, no bounce. */
+const val KEEP_MILLIS = 200
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
