@@ -325,11 +325,13 @@ them. `play_url`, when set, adds the "Get it on Google Play" button to the heade
 
 Stagira and Lyceum quote the Greek philosophers; any app may, under these rules.
 
-- **Who:** Aristotle and Plato. Socrates wrote nothing: quote him only as he speaks in Plato's
-  dialogues, and cite the dialogue ("Socrates, in Plato's *Apology* 38a"). Name another speaker
+- **Who:** Aristotle and Plato; and, in Lyceum, the Stoic Epictetus, Epicurus (through Diogenes
+  Laertius), Cicero, Plutarch, Isocrates and Xenophon. Socrates wrote nothing: quote him only as
+  he speaks in Plato's dialogues, and cite the dialogue ("Socrates, in Plato's *Apology* 38a"). Name another speaker
   the same way ("Clinias, in Plato's *Laws* 626e").
 - **Which translations:** only public-domain English translations, checked against the Perseus
-  Digital Library's TEI text (`PerseusDL/canonical-greekLit`, CC BY-SA 4.0):
+  Digital Library's TEI text (`PerseusDL/canonical-greekLit` and `canonical-latinLit`, CC BY-SA
+  4.0). The year must be the one the Perseus file gives for its own edition:
 
   | Work | Translator (year) | Perseus file |
   |---|---|---|
@@ -340,13 +342,26 @@ Stagira and Lyceum quote the Greek philosophers; any app may, under these rules.
   | Plato, *Gorgias* | W. R. M. Lamb (1925) | `tlg0059.tlg023.perseus-eng2.xml` |
   | Plato, *Laws* | R. G. Bury (1926) | `tlg0059.tlg034.perseus-eng2.xml` |
   | Plato, *Republic*, Books I–V only | P. Shorey (1930) | `tlg0059.tlg030.perseus-eng2.xml` |
+  | Plato, *Philebus* | H. N. Fowler (1925) | `tlg0059.tlg010.perseus-eng2.xml` |
+  | Plato, *Symposium*, *Laches*, *Euthydemus* | W. R. M. Lamb (1925, 1924, 1924) | `tlg0059.tlg011` / `tlg019` / `tlg021`, `perseus-eng2` |
+  | Epictetus, *Discourses*, *Enchiridion* | G. Long (1890) | `tlg0557.tlg001` / `tlg002`, `perseus-eng3` |
+  | Diogenes Laertius, *Lives* X (Epicurus's own words only) | R. D. Hicks (1925) | `tlg0004.tlg001.perseus-eng2.xml` |
+  | Cicero, *On Duties* | W. Miller (1913) | `phi0474.phi055.perseus-eng1.xml` (canonical-latinLit) |
+  | Cicero, *On Old Age*, *On Friendship* | W. A. Falconer (1923) | `phi0474.phi051` / `phi052`, `perseus-eng2` (canonical-latinLit) |
+  | Plutarch, *Moralia* (moral essays, vols. 1–2) | F. C. Babbitt (1927–28) | `tlg0007.tlg067`–`tlg077`, `perseus-eng3` |
+  | Plutarch, *Morals* (Anger, Tranquillity, Brotherly Love, Talkativeness) | several hands, rev. W. W. Goodwin (1874) | `tlg0007.tlg095`–`tlg101`, `perseus-eng4` (not `eng3`: Helmbold, 1939) |
+  | Isocrates, *To Demonicus*, *To Nicocles*, *Nicocles*, *Antidosis* | G. Norlin (1928) | `tlg0010.tlg007` / `tlg013` / `tlg014` / `tlg019`, `perseus-eng2` |
+  | Xenophon, *Memorabilia* | E. C. Marchant (1923) | `tlg0032.tlg002.perseus-eng2.xml` |
+  | Xenophon, *Agesilaus* / *Cyropaedia* (narration only) | E. C. Marchant (1925) / W. Miller (1914) | `tlg0032.tlg009` / `tlg007`, `perseus-eng2` |
 
   Not yet: Rackham's *Politics* and Fyfe's *Poetics* (1932, public domain in the US from 2028),
   Tredennick's *Metaphysics* (1933, from 2029), Shorey's *Republic* VI–X (1935, from 2031).
+  Marcus Aurelius and Seneca have no English text on Perseus, so they can't be checked yet.
 - **The translator's words.** Every quotation is found in that text at the place it cites: work,
-  book and chapter where there are any, and the Bekker page (Aristotle, e.g. 1106b) or Stephanus
-  section (Plato, e.g. 38a), spoken by the speaker it names. No paraphrase; the only changes are
-  the ones below.
+  book and chapter where there are any, and the Bekker page (Aristotle, e.g. 1106b), Stephanus
+  section (Plato, e.g. 38a) or the work's own book, chapter and section (Epictetus I.2,
+  Isocrates 14), spoken by the speaker it names. No paraphrase; the only changes are the ones
+  below.
 - **A whole sentence.** Always in inverted commas (“ ”), in the apps, on the sites, in store text
   and READMEs. Each reads as a whole sentence on its own: it starts with a capital and ends with a
   full stop (or the source's own question mark). Leave off a leading connective that points back
