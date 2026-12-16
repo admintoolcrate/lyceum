@@ -60,6 +60,9 @@ import cc.toolcrate.lyceum.ui.settings.SettingsScreen
 import cc.toolcrate.lyceum.ui.settings.SettingsViewModel
 import cc.toolcrate.lyceum.ui.settings.AboutScreen
 import androidx.compose.material3.Text
+import androidx.compose.ui.test.performClick
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -106,7 +109,7 @@ class RenderTest : DbTest() {
         }
     }
 
-    private fun shoot(name: String, mode: ThemeMode, accent: cc.toolcrate.lyceum.ui.theme.Accent = cc.toolcrate.lyceum.ui.theme.Accent.Mono, content: @Composable () -> Unit) {
+    private fun shoot(name: String, mode: ThemeMode, accent: cc.toolcrate.lyceum.ui.theme.Accent = cc.toolcrate.lyceum.ui.theme.Accent.Home, content: @Composable () -> Unit) {
         // The same approach as Stagira's screenshots: advance the clock by hand, then draw the window.
         compose.mainClock.autoAdvance = false
         compose.setContent {
@@ -164,7 +167,7 @@ class RenderTest : DbTest() {
         compose.onNodeWithText("Thursday 19 November 2026 · 0 words").assertIsDisplayed()
         compose.onNodeWithContentDescription("The page").performScrollTo().assertIsDisplayed().performTextInput("Still writing")
         compose.onNodeWithText("Thursday 19 November 2026 · 2 words").assertExists()
-        compose.onNodeWithText("Save").performScrollTo().assertIsDisplayed().assertIsEnabled()
+        compose.onNodeWithText("Keep this page").performScrollTo().assertIsDisplayed().assertIsEnabled()
     }
 
     @Test
@@ -173,6 +176,58 @@ class RenderTest : DbTest() {
         val vm = EditorViewModel(SavedStateHandle(), entries, prompts, PendingGoal(), TodayWidgets(ApplicationProvider.getApplicationContext()), cc.toolcrate.lyceum.data.drafts.DraftStore(java.nio.file.Files.createTempDirectory("drafts").toFile()), clock)
         pumpUntil { vm.state.value.loaded }
         shoot("today-dark", ThemeMode.Dark) { EditorScreen(onBack = null, onOpenSettings = {}, viewModel = vm) }
+    }
+
+    @Test
+    fun keepingAPageAnswersWithThePassageBelow() {
+        val (entries, prompts) = seed()
+        val vm = EditorViewModel(SavedStateHandle(), entries, prompts, PendingGoal(), TodayWidgets(ApplicationProvider.getApplicationContext()), cc.toolcrate.lyceum.data.drafts.DraftStore(java.nio.file.Files.createTempDirectory("drafts").toFile()), clock)
+        pumpUntil { vm.state.value.loaded }
+        compose.setContent { LyceumTheme(ThemeMode.Light) { EditorScreen(onBack = null, onOpenSettings = {}, viewModel = vm) } }
+        compose.onNodeWithContentDescription("The page").performTextInput("Finished the hard conversation I had been putting off.")
+        compose.onNodeWithText("Keep this page").performScrollTo().performClick()
+        pumpUntil { vm.state.value.quote != null }
+        compose.waitForIdle()
+        val quote = vm.state.value.quote!!
+        // The page is kept, and the passage answers below it with its one attribution line.
+        compose.onNodeWithText("Kept.").assertExists()
+        compose.onNodeWithText("“${quote.text}”").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(quote.attribution).assertExists()
+        runBlocking { check(entries.get(today)?.body == "Finished the hard conversation I had been putting off.") }
+        // Writing again brings the words back and hides the passage until the page is kept again.
+        compose.onNodeWithContentDescription("The page").performTextInput(" More.")
+        compose.waitForIdle()
+        compose.onNodeWithText("“${quote.text}”").assertDoesNotExist()
+        compose.onNodeWithText("Keep this page").assertIsEnabled()
+    }
+
+    @Test
+    fun todayKeptLight() {
+        val (entries, prompts) = seed()
+        val vm = EditorViewModel(SavedStateHandle(), entries, prompts, PendingGoal(), TodayWidgets(ApplicationProvider.getApplicationContext()), cc.toolcrate.lyceum.data.drafts.DraftStore(java.nio.file.Files.createTempDirectory("drafts").toFile()), clock)
+        pumpUntil { vm.state.value.loaded }
+        vm.setBody("Finished the hard conversation I had been putting off. My voice shook, but I said what I meant.")
+        vm.save()
+        pumpUntil { vm.state.value.quote != null }
+        shoot("today-kept-light", ThemeMode.Light) { EditorScreen(onBack = null, onOpenSettings = {}, viewModel = vm) }
+    }
+
+    @Test
+    fun weekLivesInTheMargin() {
+        val entries = EntryRepository(db, clock)
+        runBlocking {
+            entries.save(Entry(LocalDate.of(2026, 11, 16), "", "A long walk by the river before work, then rain all afternoon.", null, null, emptyList()))
+            entries.save(Entry(LocalDate.of(2026, 11, 18), "", "Short.", null, null, emptyList()))
+        }
+        val vm = WeekViewModel(entries, clock)
+        shoot("week-light", ThemeMode.Light) { WeekScreen(onOpen = {}, viewModel = vm) }
+        compose.mainClock.autoAdvance = true
+        compose.onNodeWithContentDescription("Monday 16 November: A long walk by the river before work…, 12 words").assertIsDisplayed()
+        // A past day without a page says so plainly; today says nothing more; days to come are blank.
+        compose.onNodeWithContentDescription("Tuesday 17 November. No page.").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Thursday 19 November. Nothing yet today.").assertExists()
+        compose.onNodeWithContentDescription("Friday 20 November.").assertExists()
+        compose.onNodeWithContentDescription("Wednesday 18 November: Short., 1 word").assertExists()
     }
 
     @Test
@@ -213,12 +268,11 @@ class RenderTest : DbTest() {
     }
 
     @Test
-    fun quoteSheetLight() {
-        // A passage Socrates speaks, so the sheet shows Plato as author and Socrates as speaker.
+    fun quoteLight() {
+        // A passage Socrates speaks, so it shows Plato as author and Socrates as speaker.
         val quote = cc.toolcrate.lyceum.quotes.Quotes.all.first { it.title == "Apology" && it.ref == "38a" }
-        // The sheet is its own window; its content is drawn here on a card, as the sheet shows it.
         shoot("quote-light", ThemeMode.Light) {
-            Box(Modifier.fillMaxSize().background(LyceumTheme.paper.card)) { QuoteContent(quote) {} }
+            Box(Modifier.fillMaxSize().background(LyceumTheme.paper.page).padding(20.dp)) { QuoteContent(quote) }
         }
     }
 

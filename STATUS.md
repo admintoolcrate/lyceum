@@ -4,9 +4,16 @@ The handover note between sessions. **Read this first; update it in the same com
 milestone** (what's done, what's next, anything a new session must know). Keep it short and true:
 facts that can be checked, not plans that already happened.
 
-_Last updated: 15 December 2026_
+_Last updated: 16 December 2026_
 
 ## Where the work is
+
+- **Lyceum's identity** (`claude/lyceum-keep-page`, in a pull request): "Keep this page" (the
+  words step back, a hairline draws, the passage answers below; 200 ms, instant with animations
+  off) replaces the bottom sheet; the week lives in the margin (each day in mono, the first words
+  of its page and its word count); Sage is the home accent; the store screenshots lead with
+  light. `RenderTest` covers keeping a page (the passage appears, writing again hides it) and the
+  week's days for TalkBack.
 
 - Today margin in #26 on `android/today-margin` from `main` at `cd05e89` (#25). The date
   and live body word count move above the prompt for narrow layouts and larger text.
@@ -60,13 +67,15 @@ _Last updated: 15 December 2026_
 
 ## Next, in order
 
-1. **Android identity** next. Implement “Keep this page” with the passage below the
-   writing and reduced motion support. Refresh Play screenshots after that change.
-   Check TalkBack and the soft keyboard on a physical phone when available.
-2. **Owner's Play steps** (`docs/play-store/RELEASE.md`, a table at the top says what's left):
+1. **On a phone, when one is available:** keeping a page with TalkBack and the soft keyboard
+   up (the passage should scroll into view above the keyboard), and the week at 200 % text.
+2. **Moods:** the identity brief says "mood as three quiet chips"; the app keeps its five words
+   (Heavy to Bright), as the approved site copy lists them. Changing to three would change stored
+   data and needs the owner's decision.
+3. **Owner's Play steps** (`docs/play-store/RELEASE.md`, a table at the top says what's left):
    `tools/upload_key.sh ~/keys`, create the app and upload the first bundle by hand, App content
    and listing, Drive OAuth clients, internal testers and the on-device checklist.
-3. Upload the redrawn store screenshots and graphics with the first listing.
+4. Upload the redrawn store screenshots and graphics with the first listing.
 
 ## Good to know
 

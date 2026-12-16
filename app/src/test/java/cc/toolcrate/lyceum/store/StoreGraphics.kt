@@ -106,7 +106,7 @@ class StoreGraphics : DbTest() {
         entries to prompts
     }
 
-    private fun shoot(name: String, mode: ThemeMode = ThemeMode.Light, accent: Accent = Accent.Mono, content: @Composable () -> Unit) {
+    private fun shoot(name: String, mode: ThemeMode = ThemeMode.Light, accent: Accent = Accent.Home, content: @Composable () -> Unit) {
         compose.mainClock.autoAdvance = false
         compose.setContent {
             LyceumTheme(mode, accent) { Box(Modifier.fillMaxSize().background(LyceumTheme.paper.page)) { content() } }
@@ -123,6 +123,16 @@ class StoreGraphics : DbTest() {
         File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
+    /** Lets the main looper (where viewModelScope runs) and Room's threads work until [done]. */
+    private fun waitFor(done: () -> Boolean) {
+        val deadline = System.currentTimeMillis() + 5_000
+        while (!done()) {
+            check(System.currentTimeMillis() < deadline) { "Timed out waiting for the page" }
+            shadowOf(Looper.getMainLooper()).idle()
+            Thread.sleep(10)
+        }
+    }
+
     @Test
     fun s1_today() {
         val (entries, prompts) = seed()
@@ -130,29 +140,22 @@ class StoreGraphics : DbTest() {
         vm.setBody("Finished the hard conversation I had been putting off. My voice shook, but I said what I meant.")
         vm.toggleMood(Mood.Good)
         vm.setLearned("The dread is bigger than the thing")
-        shoot("1-today", ThemeMode.Dark) { EditorScreen(onBack = null, onOpenSettings = {}, viewModel = vm) }
+        // Lyceum leads with light (docs/family-look.md, "Each app's own").
+        shoot("1-today") { EditorScreen(onBack = null, onOpenSettings = {}, viewModel = vm) }
     }
 
     @Test
     fun s2_quote() {
-        // The sheet as it appears after saving: over the saved page, dimmed. (A real sheet is its own
-        // window, which this capture can't see, so it is laid out by hand here.)
-        val (entries, _) = seed()
-        val date = today.minusDays(2)
-        val saved = runBlocking { entries.get(date)!! }
-        val vm = EntryViewModel(SavedStateHandle(mapOf("date" to date.toString())), entries, clock)
-        shoot("2-quote") {
-            Box(Modifier.fillMaxSize()) {
-                EntryScreen(onBack = {}, onEdit = {}, viewModel = vm)
-                Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.32f)))
-                Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Bottom) {
-                    Box(
-                        Modifier.background(LyceumTheme.paper.card, RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
-                            .padding(top = 36.dp, bottom = 24.dp),
-                    ) { QuoteContent(QuoteChooser.choose(saved)) {} }
-                }
-            }
-        }
+        // Lyceum's signature: the page kept, the words stepped back, and the passage answering
+        // below it (the screen scrolls to it, as on a phone).
+        val (entries, prompts) = seed()
+        val vm = EditorViewModel(SavedStateHandle(), entries, prompts, PendingGoal(), cc.toolcrate.lyceum.widget.TodayWidgets(androidx.test.core.app.ApplicationProvider.getApplicationContext()), cc.toolcrate.lyceum.data.drafts.DraftStore(java.nio.file.Files.createTempDirectory("drafts").toFile()), clock)
+        waitFor { vm.state.value.loaded }
+        vm.setBody("Said no to the extra project. It felt awkward for an hour, then like relief.")
+        vm.toggleMood(Mood.Good)
+        vm.save()
+        waitFor { vm.state.value.quote != null }
+        shoot("2-quote") { EditorScreen(onBack = null, onOpenSettings = {}, viewModel = vm) }
     }
 
     @Test
