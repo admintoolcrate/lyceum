@@ -57,9 +57,12 @@ _Last updated: 16 December 2026_
   left are dependency updates, worth one deliberate upgrade PR.
 - **15 December, later:** the weekly Drive backup tries again (up to three times, backoff from
   30 minutes) after no connection or a busy Google, instead of waiting a week; `ContrastTest`
-  holds every theme to WCAG AA for text. Not covered by it: field and chip outlines (`line`) are
-  about 1.5:1 against the page, below the 3:1 WCAG asks of component boundaries; a family-look
-  decision.
+  holds every theme to WCAG AA for text and control outlines.
+- **16 December:** Cover on opening is off until chosen (the app opens straight to the page);
+  fields, chips and choices have an `outline` at 3:1 contrast; AGP 8.11.2, Gradle 8.14.9,
+  Robolectric 4.18.1. The current AndroidX and kotlinx releases need Kotlin 2.4, AGP 9 and compile
+  SDK 37: one deliberate move when wanted. `docs/family-look.md` (toolcrate-family) should note the
+  Lyceum cover default and the outline value.
 - **Quotations:** 517 passages in `app/src/main/resources/quotes.json` (the owner asked for at
   least 500, Stoics included): Aristotle, Plato, Epictetus, Epicurus (via Diogenes Laertius),
   Cicero, Plutarch, Isocrates and Xenophon, all 1874–1930 translations on Perseus.
