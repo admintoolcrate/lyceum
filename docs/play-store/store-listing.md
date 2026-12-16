@@ -39,9 +39,9 @@ Play Console → Grow → Store presence → Main store listing.
 >
 > Works alongside Stagira: link a page to one of your Stagira goals.
 >
-> Quotations from Aristotle and Plato in classic translations (Rackham, Freese, Fowler, Lamb, Bury,
-> Shorey), each the translator's words, checked against its source, via the Perseus Digital Library
-> (CC BY-SA 4.0).
+> Quotations from Aristotle, Plato, Xenophon, Isocrates, Epictetus, Epicurus, Cicero and Plutarch in
+> classic public-domain translations, each the translator's words, checked against its source, via
+> the Perseus Digital Library (CC BY-SA 4.0).
 
 **Category:** Lifestyle (or Productivity, as Stagira uses).
 **Tags:** Journal, Self-improvement.
