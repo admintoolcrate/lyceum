@@ -199,7 +199,7 @@ fun AccentLine(accent: Accent, dark: Boolean, onSelect: (Accent) -> Unit) {
                     .heightIn(min = 48.dp)
                     .clip(shape)
                     .background(if (on) paper.accentSoft else paper.page)
-                    .border(1.dp, paper.line, shape)
+                    .border(1.dp, paper.outline, shape)
                     .selectable(selected = on, role = Role.RadioButton, onClick = { onSelect(a) })
                     .padding(horizontal = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,

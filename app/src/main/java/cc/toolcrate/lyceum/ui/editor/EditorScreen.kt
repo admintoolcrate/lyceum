@@ -292,7 +292,7 @@ fun GoalChip(goal: GoalRef?, onPick: (GoalRef?) -> Unit) {
 fun paperFieldColors() = LyceumTheme.paper.let { paper ->
     OutlinedTextFieldDefaults.colors(
         focusedBorderColor = paper.accent,
-        unfocusedBorderColor = paper.line,
+        unfocusedBorderColor = paper.outline,
         focusedContainerColor = Color.Transparent,
         unfocusedContainerColor = Color.Transparent,
         cursorColor = paper.accent,
