@@ -36,7 +36,7 @@ Telos, Kairos and Galene: they come from `admintoolcrate/toolcrate-family`, neve
 The opening is the family `journal-page` without its try-it field (removed at the owner's
 request): the margin holds the app's name and the local date in mono, beside the headline,
 one line and the Play button. It has no field, sends nothing and uses no browser storage;
-the shared script skips the demo when its elements are absent. The site uses Sage and follows
+the shared script skips the demo when its elements are absent. The site uses Mono and follows
 the system theme unless the visitor has chosen one.
 
 ## The phone slideshow

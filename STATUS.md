@@ -11,7 +11,7 @@ _Last updated: 16 December 2026_
 - **Lyceum's identity** (merged to `main` in #30): "Keep this page" (the
   words step back, a hairline draws, the passage answers below; 200 ms, instant with animations
   off) replaces the bottom sheet; the week lives in the margin (each day in mono, the first words
-  of its page and its word count); Sage is the home accent; the store screenshots lead with
+  of its page and its word count); Mono is the home accent (the owner preferred it to Sage); the store screenshots lead with
   light. `RenderTest` covers keeping a page (the passage appears, writing again hides it) and the
   week's days for TalkBack.
 
