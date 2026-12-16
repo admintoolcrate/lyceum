@@ -1,20 +1,18 @@
 ---
 title: Lyceum
 body_class: home
-description: Lyceum is a quiet daily reflection journal for Android. One short prompt a day, a few lines, and a passage from Aristotle or Plato when you save. No streaks, no ads, no account; your pages stay on your phone.
+description: A quiet daily journal for Android. One question, a few lines, and a passage from Aristotle or Plato when you keep the page. Free, no ads, no account.
 ---
 <style>
   .journal-entry { min-width: 0; overflow-wrap: anywhere; }
-  .journal-entry textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  #keep:disabled { opacity: .55; cursor: default; }
   #app-screens { grid-column: auto; max-width: 320px; }
 
-  /* Keep the date beside the question as the headline wraps. */
+  /* Keep the date beside the button as the headline wraps. */
   @media (min-width: 961px) {
     @supports (grid-template-rows: subgrid) {
-      .journal-page { row-gap: 56px; }
+      .journal-page { row-gap: 32px; }
       .journal-page > * { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: inherit; }
-      .journal-page .margin-today, .journal-entry .question { margin-top: 0; }
+      .journal-page .margin-today { margin-top: 0; }
     }
   }
 </style>
@@ -23,65 +21,25 @@ description: Lyceum is a quiet daily reflection journal for Android. One short p
     <div>Lyceum<br>A daily journal for Android</div>
     <div>
       <p class="margin-today"><time id="today"></time></p>
-      <p id="word-count"></p>
     </div>
   </aside>
   <div class="journal-entry">
     <div>
       <h1>One question. A few lines. A word from Aristotle.</h1>
-      <p class="lede">No blank page. Lyceum asks one short question, you write as much or as little as you like, and when you save, Aristotle or Plato has something to say about it.</p>
+      <p class="lede">Lyceum asks one short question a day. Keep the page, and Aristotle or Plato answers.</p>
     </div>
     <div>
-      <p class="question"><label for="try-page">What did you do today that took some courage?</label></p>
-      <p class="note-line" id="demo-note">Try a few lines here. This demo shows a passage without saving your words. Reload or close the tab to clear them.</p>
-      <div class="try" hidden>
-        <textarea id="try-page" rows="3" autocomplete="off" spellcheck="false" aria-describedby="demo-note"></textarea>
-        <button class="btn btn-solid" id="keep" type="button" aria-controls="answer">Keep this page</button>
-      </div>
-      <div class="kept" id="answer" hidden>
-        <p class="kept-words"></p>
-        <figure class="passage">
-          <blockquote aria-describedby="source">“We become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts.”</blockquote>
-          <figcaption id="source">Aristotle, <cite>Nicomachean Ethics</cite> II.1, 1103b, tr. H. Rackham</figcaption>
-        </figure>
-      </div>
-      <noscript>Turn on JavaScript to try the page.</noscript>
       <p class="get">
         <span class="btn btn-solid" aria-disabled="true">Coming soon to Google Play</span>
       </p>
-      <p class="facts">Free. No ads, no account, no streaks. Locks with your fingerprint. Android 8.0 and later.</p>
+      <p class="facts">Free. No ads, no account, no streaks. Android 8.0 and later.</p>
     </div>
   </div>
 </section>
 <script>
-  (function () {
-    const field = document.getElementById('try-page');
-    const count = document.getElementById('word-count');
-    const keep = document.getElementById('keep');
-    const today = document.getElementById('today');
-    today.textContent = new Date().toLocaleDateString('en-GB', {
-      weekday: 'short', day: 'numeric', month: 'short'
-    });
-
-    function updateCount() {
-      const n = (field.value.match(/\S+/g) || []).length;
-      count.textContent = n + (n === 1 ? ' word' : ' words');
-      keep.disabled = !n;
-    }
-
-    // Clear both copies before the browser can cache the page for Back.
-    function clearPage() {
-      field.value = '';
-      document.querySelector('.kept-words').textContent = '';
-      document.getElementById('answer').hidden = true;
-      field.closest('.try').hidden = false;
-      updateCount();
-    }
-
-    field.addEventListener('input', updateCount);
-    window.addEventListener('pagehide', clearPage);
-    window.addEventListener('pageshow', clearPage);
-  })();
+  document.getElementById('today').textContent = new Date().toLocaleDateString('en-GB', {
+    weekday: 'short', day: 'numeric', month: 'short'
+  });
 </script>
 
 <section class="part" aria-labelledby="screens">
@@ -90,16 +48,16 @@ description: Lyceum is a quiet daily reflection journal for Android. One short p
     <div class="phone">
       <div class="screen">
         <div class="slides" id="slides" tabindex="0" aria-live="polite">
-          <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 5" data-name="Today" data-desc="One question beside the margin: the date and the words you've written, in mono.">
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 5" data-name="Today" data-desc="One question, the date and your word count in the margin.">
             <img src="{{ '/play-store/screenshots/1-today.png' | relative_url }}" alt="Lyceum's Today page: the date and an 18-word count in the margin, the question What did you do today that took some courage?, a few lines in reply, and the mood Good." width="1080" height="1920">
           </figure>
-          <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5" data-name="Keep this page" data-desc="Your words step back, and a passage from Aristotle or Plato answers below.">
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5" data-name="Keep this page" data-desc="A passage answers below your words.">
             <img src="{{ '/play-store/screenshots/2-quote.png' | relative_url }}" alt="The page kept: under a hairline, a passage from Aristotle's Nicomachean Ethics, Where we are free to act we are also free to refrain from acting, with its attribution." width="1080" height="1920" loading="lazy">
           </figure>
-          <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5" data-name="Journal" data-desc="A calendar of the days you wrote, and the pages beneath it. Here with the Sage accent.">
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5" data-name="Journal" data-desc="A calendar of the days you wrote.">
             <img src="{{ '/play-store/screenshots/3-journal.png' | relative_url }}" alt="The Journal with the Sage accent: a month calendar with a dot under each day written, and recent pages below." width="1080" height="1920" loading="lazy">
           </figure>
-          <figure class="slide dark" role="group" aria-roledescription="slide" aria-label="4 of 5" data-name="Week" data-desc="Each day in the margin, the first words of its page beside it. Here in dark.">
+          <figure class="slide dark" role="group" aria-roledescription="slide" aria-label="4 of 5" data-name="Week" data-desc="Each day and its first words. Here in dark.">
             <img src="{{ '/play-store/screenshots/4-week-dark.png' | relative_url }}" alt="The week in dark mode: Monday to Sunday down the margin, the first words of each page beside its day and its word count on the right, then what you learned." width="1080" height="1920" loading="lazy">
           </figure>
           <figure class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5" data-name="Search" data-desc="Find any page by a word or a tag.">
@@ -119,17 +77,18 @@ description: Lyceum is a quiet daily reflection journal for Android. One short p
       </div>
       <button type="button" class="arrow" id="next" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <p class="caption"><em id="caption-name">Today</em><span id="caption-desc">One prompt, a few lines, a mood as a word and one thing you learned.</span></p>
+    <p class="caption"><em id="caption-name">Today</em><span id="caption-desc">One question, the date and your word count in the margin.</span></p>
   </div>
 </section>
+
 
 <section class="part" aria-labelledby="how">
   <h2 id="how">How it works</h2>
   <div class="part-body">
     <ol class="steps">
-      <li><b>Read the prompt.</b> <span>One short, open question a day, such as “What did you enjoy for its own sake?”</span></li>
-      <li><b>Write a few lines.</b> <span>Today shows the date and word count as you write. Add a mood as a word and one thing you learned if you like.</span></li>
-      <li><b>Close the book.</b> <span>A passage from Aristotle or Plato to end on. Tomorrow's page waits, whenever you like.</span></li>
+      <li><b>Read the question.</b> <span>One a day, such as “What did you enjoy for its own sake?”</span></li>
+      <li><b>Write a few lines.</b> <span>Add a mood or one thing you learned, if you like.</span></li>
+      <li><b>Keep the page.</b> <span>A passage answers. Tomorrow's page waits, whenever you like.</span></li>
     </ol>
   </div>
 </section>
@@ -145,27 +104,24 @@ description: Lyceum is a quiet daily reflection journal for Android. One short p
 <section id="features" class="part" aria-labelledby="features-h">
   <h2 id="features-h">What it does</h2>
   <dl class="list part-body">
-    <div><dt>A prompt a day</dt><dd>Twelve short questions in turn. Change them or write your own.</dd></div>
-    <div><dt>A word, not a score</dt><dd>Heavy, Low, Even, Good or Bright, if you want one. Never a number, never a chart.</dd></div>
-    <div><dt>One thing you learned</dt><dd>A single line, gathered in your weekly review.</dd></div>
-    <div><dt>The last word</dt><dd>43 passages from Aristotle and Plato, each a whole sentence checked word for word against its source, chosen to suit what you wrote.</dd></div>
-    <div><dt>No chain to break</dt><dd>A small dot under each day you wrote. Miss a week and nothing says so.</dd></div>
+    <div><dt>A question a day</dt><dd>Twelve in turn. Change them or write your own.</dd></div>
+    <div><dt>A mood as a word</dt><dd>Never a number, never a chart.</dd></div>
+    <div><dt>The last word</dt><dd>43 passages from Aristotle and Plato, each checked against its source.</dd></div>
+    <div><dt>Your week</dt><dd>Each day's first words, and what you learned.</dd></div>
     <div><dt>Search and tags</dt><dd>Find any page by a word or a tag.</dd></div>
-    <div><dt>A weekly review</dt><dd>Each day down the margin with the first words of its page, then what you learned and how the days felt.</dd></div>
-    <div><dt>A widget</dt><dd>Today's prompt on your home screen. Tap it to write.</dd></div>
-    <div><dt>A gentle evening reminder</dt><dd>Optional, and only on days you haven't written.</dd></div>
+    <div><dt>Widget and reminder</dt><dd>Today's question on your home screen, and an optional evening reminder.</dd></div>
   </dl>
 </section>
 
 <section id="private" class="part" aria-labelledby="private-h">
   <h2 id="private-h">Privacy</h2>
   <div class="part-body">
-    <p>No ads, no accounts. Everything stays on your phone, unless you export it or turn on a backup to your own Google Drive, encrypted with your passphrase. <a class="more" href="{{ '/privacy/' | relative_url }}">Read the privacy policy</a></p>
+    <p>Your pages stay on your phone. Lyceum connects to nothing unless you turn on backup. <a class="more" href="{{ '/privacy/' | relative_url }}">Read the privacy policy</a></p>
     <dl class="list">
       <div><dt>App lock</dt><dd>A PIN, or your fingerprint or face.</dd></div>
-      <div><dt>A plain export</dt><dd>Every page as plain JSON, to import again any time, or as plain text to read anywhere.</dd></div>
+      <div><dt>Export</dt><dd>Every page as JSON or plain text.</dd></div>
       <div><dt>Optional backup</dt><dd>To your own Google Drive, encrypted with your passphrase.</dd></div>
-      <div><dt>Nothing else leaves</dt><dd>Without the backup, Lyceum connects to nothing.</dd></div>
+      <div><dt>Nothing to sign up for</dt><dd>No account, no ads, no tracking.</dd></div>
     </dl>
   </div>
 </section>
@@ -175,27 +131,19 @@ description: Lyceum is a quiet daily reflection journal for Android. One short p
   <div class="faq part-body">
     <details>
       <summary>Is it really free?</summary>
-      <p>Yes, all of it. No ads and no in-app purchases. If you'd like to help, you can <a href="{{ '/support/' | relative_url }}">support it on Ko-fi</a>.</p>
-    </details>
-    <details>
-      <summary>What if I don't write for a while?</summary>
-      <p>Nothing happens. There are no streaks to break.</p>
-    </details>
-    <details>
-      <summary>Can I change the prompts?</summary>
-      <p>Yes. Edit, reorder or switch them off, or write your own.</p>
+      <p>Yes. No ads, no purchases. You can <a href="{{ '/support/' | relative_url }}">support it on Ko-fi</a>.</p>
     </details>
     <details>
       <summary>Does it work with Stagira?</summary>
-      <p>If you use <a href="https://stagira.toolcrate.cc">Stagira</a>, you can link a page to one of its goals.</p>
+      <p>Yes: link a page to a <a href="https://stagira.toolcrate.cc">Stagira</a> goal.</p>
     </details>
     <details>
       <summary>Do I need an account? What if I change phones?</summary>
-      <p>No account. Restore your backup from your own Google Drive, or export and import a file.</p>
+      <p>No account. Restore from your Drive backup, or import an export.</p>
     </details>
     <details>
       <summary>Is there an iPhone version?</summary>
-      <p>Not yet. Android only for now.</p>
+      <p>Not yet.</p>
     </details>
     <details>
       <summary>Why “Lyceum”?</summary>

@@ -31,18 +31,13 @@ light or dark), and `family` (name, URL, mark and one line for each ToolCrate ap
 `assets/site.css`, `assets/site.js` and `_layouts/default.html` are identical in Stagira, Lyceum,
 Telos, Kairos and Galene: they come from `admintoolcrate/toolcrate-family`, never edited here. The look and voice are `docs/family-look.md`.
 
-## Try the journal page
+## The journal page
 
-The opening pairs the built-in courage question with Aristotle, *Nicomachean Ethics* II.1,
-1103b. The demo always shows this passage. The Android app chooses among its own passages.
-The margin shows the local date and word count. The site uses Sage and follows the system
-theme unless the visitor has chosen one.
-
-Tab into the field, type a few lines, then Tab and Enter on “Keep this page”. The shared
-journal script shows the lines as text and focuses the quotation. The page clears the field
-and the displayed copy on pagehide and pageshow. Check reload before and after keeping,
-Back after navigating away, and a fresh tab after closing. All should start empty. The
-demo sends no writing and uses no browser storage. Android draft recovery is separate.
+The opening is the family `journal-page` without its try-it field (removed at the owner's
+request): the margin holds the app's name and the local date in mono, beside the headline,
+one line and the Play button. It has no field, sends nothing and uses no browser storage;
+the shared script skips the demo when its elements are absent. The site uses Sage and follows
+the system theme unless the visitor has chosen one.
 
 ## The phone slideshow
 
@@ -76,4 +71,4 @@ The words on the home page, the footer blurb, the family lines and the store lis
 approved ones in toolcrate-family's `design/copy.md` (section "Lyceum" and "The family row").
 Change them there first.
 
-_Last checked against the site: 15 December 2026._
+_Last checked against the site: 16 December 2026._
