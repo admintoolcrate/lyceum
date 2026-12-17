@@ -60,9 +60,12 @@ _Last updated: 16 December 2026_
   holds every theme to WCAG AA for text and control outlines.
 - **16 December:** Cover on opening is off until chosen (the app opens straight to the page);
   fields, chips and choices have an `outline` at 3:1 contrast; AGP 8.11.2, Gradle 8.14.9,
-  Robolectric 4.18.1. The current AndroidX and kotlinx releases need Kotlin 2.4, AGP 9 and compile
-  SDK 37: one deliberate move when wanted. `docs/family-look.md` (toolcrate-family) should note the
-  Lyceum cover default and the outline value.
+  Robolectric 4.18.1.
+- **17 December:** the library move: Kotlin 2.4.21 (AGP 9's built-in Kotlin; the separate Kotlin
+  Android plugin is gone), AGP 9.5.3, Gradle 9.9.4, compile SDK 37.2 (target stays 36), KSP
+  2.3.16, Hilt 2.61, Compose BOM 2026.12.00 and current AndroidX, kotlinx serialization 1.13 and
+  coroutines 1.11, Play services auth 22. One API rename (time picker colours). The Material
+  outline role is the 3:1 `outline` grey; the family guide says the same (toolcrate-family#17).
 - **Quotations:** 517 passages in `app/src/main/resources/quotes.json` (the owner asked for at
   least 500, Stoics included): Aristotle, Plato, Epictetus, Epicurus (via Diogenes Laertius),
   Cicero, Plutarch, Isocrates and Xenophon, all 1874–1930 translations on Perseus.

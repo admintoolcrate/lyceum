@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -44,7 +45,6 @@ import cc.toolcrate.lyceum.ui.theme.LyceumTheme
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
-import java.util.Locale
 
 private val MonthTitle = DateTimeFormatter.ofPattern("MMMM yyyy")
 private val DayLabel = DateTimeFormatter.ofPattern("EEEE d MMMM")
@@ -77,10 +77,11 @@ fun JournalScreen(
                 IconButton(onClick = { viewModel.shift(1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, "Next month") }
             }
             Gap(12)
+            val locale = LocalLocale.current.platformLocale
             Row(Modifier.fillMaxWidth()) {
                 MonthGrid.weekdays().forEach {
                     Text(
-                        it.getDisplayName(TextStyle.NARROW, Locale.getDefault()).lowercase(), Modifier.weight(1f),
+                        it.getDisplayName(TextStyle.NARROW, locale).lowercase(), Modifier.weight(1f),
                         textAlign = TextAlign.Center, style = cc.toolcrate.lyceum.ui.theme.Meta, color = paper.muted,
                     )
                 }

@@ -1,7 +1,7 @@
 # Architecture
 
-Kotlin, Jetpack Compose, Material 3, Room, Hilt, WorkManager, DataStore. Min SDK 26, target and
-compile SDK 36, JVM 17. Versions live only in `gradle/libs.versions.toml`. One module, `app`.
+Kotlin, Jetpack Compose, Material 3, Room, Hilt, WorkManager, DataStore. Min SDK 26, target SDK
+36, compile SDK 37.2 (Android 17), JVM 17. Kotlin 2.4, compiled by AGP 9's built-in Kotlin. Versions live only in `gradle/libs.versions.toml`. One module, `app`.
 
 ## Packages (`cc.toolcrate.lyceum`)
 
@@ -54,4 +54,4 @@ security, reminder scheduling, the Stagira contract, the editor draft, and `Rend
 draws real screens in light and dark to `app/build/screens/`. `StoreGraphics` draws the Play
 screenshots when run with `-Pstore=true`.
 
-_Last checked against the code: 14 December 2026._
+_Last checked against the code: 17 December 2026._
