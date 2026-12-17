@@ -80,7 +80,7 @@ fun ReminderSection(settings: Settings, onChange: (enabled: Boolean, time: Local
                         clockDialColor = paper.accentSoft,
                         selectorColor = paper.accent,
                         timeSelectorSelectedContainerColor = paper.accentSoft,
-                        timeSelectorUnselectedContainerColor = paper.page,
+                        timeSelectorContainerColor = paper.page,
                     ),
                 )
             },

@@ -2,7 +2,8 @@
 
 ## Set-up
 
-JDK 17+ and the Android SDK with `platforms;android-36` and `build-tools;36.0.0`.
+JDK 17+ and the Android SDK with `platforms;android-37.2` (Android Gradle plugin 9 fetches the
+build tools it needs). Gradle 9 comes from the wrapper.
 `local.properties` holds `sdk.dir` and is never committed. Builds fetch from Google's Maven
 Central mirror first (`settings.gradle.kts`); Robolectric uses it too. In a cloud session the SDK
 download host `dl.google.com` must be allowed (see `STATUS.md`).
@@ -52,4 +53,4 @@ and sets the four `UPLOAD_*` signing secrets with the GitHub CLI, in one step fo
 is `docs/play-store/RELEASE.md`. `app/debug.keystore` is committed on purpose (debug only), so the
 Drive OAuth client sees a stable SHA-1 (`docs/drive-setup.md`).
 
-_Last checked: 14 December 2026._
+_Last checked: 17 December 2026._

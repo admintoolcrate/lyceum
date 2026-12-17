@@ -60,7 +60,8 @@ Lyceum is a quiet daily reflection journal for Android. These rules hold for eve
 - Both light and dark must look right; check both when adding UI.
 
 ## Stack and layout
-Kotlin, Jetpack Compose, Material 3, Room, Hilt, WorkManager, DataStore. Min SDK 26, target/compile 36, JVM 17.
+Kotlin, Jetpack Compose, Material 3, Room, Hilt, WorkManager, DataStore. Min SDK 26, target 36, compile 37.2 (Android 17), JVM 17;
+Kotlin 2.4 with AGP 9's built-in Kotlin, Gradle 9.
 Versions live only in `gradle/libs.versions.toml`.
 
 ```
