@@ -22,13 +22,16 @@ change it. Mono, Stagira's, is the ink itself. No red, orange, yellow or gold an
 | ink | `#111111` | `#EDEDED` | text, marks |
 | ink-soft | `#3C3C3C` | `#C4C4C4` | body text on the websites |
 | muted | `#6E6E6E` | `#8E8E8E` | secondary text |
-| line | `#D0D0D0` | `#363636` | outlines |
+| line | `#D0D0D0` | `#363636` | a card's outline |
+| outline | `#8E8E8E` | `#636363` | the edge of a field, a chip, a choice or a secondary button (3:1 against the page) |
 | hairline | `#EAEAEA` | `#1C1C1C` | dividers |
 | off | `#EBEBEB` | `#1E1E1E` | the empty ticks of a tick bar, an empty progress bar |
 | accent | from the theme | from the theme | the main button, the adding button, the chosen tab, switches that are on, filled ticks, a milestone |
 | tint | accent at 10 % on page | accent at 16 % on page | soft fill for a chosen or kept thing |
 
 The greys are neutral, with no warm or cool cast. Text on the accent is the page colour.
+Text passes 4.5:1 against its page and card; `outline` passes 3:1, the minimum for the edge of
+something you can press or type into. `line` and `hairline` only divide and group, so they stay soft.
 
 ### Accent themes
 
@@ -45,7 +48,9 @@ The greys are neutral, with no warm or cool cast. Text on the accent is the page
 - Text stays ink. The accent is for things you can press or have chosen, and for a rare
   highlight; never for whole backgrounds, headings or body text.
 - Material roles: primary = accent, onPrimary = page, secondary = ink, secondaryContainer = tint,
-  tertiary = accent, outline = line, outlineVariant = hairline, surfaceContainerLow = card.
+  tertiary = accent, outline = outline, outlineVariant = hairline, surfaceContainerLow = card.
+  So fields, chips and outlined buttons take `outline` for their border; a choice swatch drawn by
+  hand takes it too.
 - **No alarm red.** Errors and warnings are said in words, in ink.
 - Dark mode is true black, with an off-white ink that doesn't glare.
 - The apps' old cover colours (each app's cloth and foil) are no longer used on screen, on the
@@ -97,8 +102,9 @@ retired.
 - **Cover on opening:** if it is on (Appearance), a full screen of true black for 1.4 s when the
   app is started from the launcher: the mark and name in white, the tagline in Geist and
   "ToolCrate" in mono meta. A tap lifts it; it never shows for a widget, shortcut, notification
-  or rotation. On by default, except in Kairos, where nothing may stand between a person and help
-  (and never in its panic screens).
+  or rotation. Off by default in every app, so the app opens straight to its page; a person can
+  turn it on. Kairos never shows it in its panic screens, where nothing may stand between a person
+  and help.
 - There is no cloth, cover colour or woven texture anywhere.
 
 ## Tally ticks, not accent lines
@@ -117,14 +123,14 @@ retired.
 ## Components
 
 - **Buttons:** primary is filled with the accent, text in `onPrimary`, 48 dp tall, 10 dp corners,
-  Geist 500 15 sp. Secondary is a 1 dp `line` outline with ink text. One primary per screen.
+  Geist 500 15 sp. Secondary is a 1 dp `outline` border with ink text. One primary per screen.
 - **Adding:** a full-width primary button at the foot of a list ("New goal") instead of a floating
   button where the screen has room; otherwise a 56 dp square button with 14 dp corners.
 - **Navigation bar:** labels in Geist 500 13 sp under a line icon. The chosen item is ink with a
   2 dp accent bar under its label; the others are muted. No pill indicator.
 - **List row:** title on the left, mono meta under it, a mono figure on the right, and a tick bar
   across the foot if the item has progress. A hairline below.
-- **Chips:** 4 dp corners, 1 dp `line` outline; when chosen, the tint fill with ink text.
+- **Chips:** 4 dp corners, 1 dp `outline` border; when chosen, the tint fill with ink text.
 - **Icons:** line icons at 1.5 dp stroke, never filled, always beside a word.
 
 ## Motion
@@ -199,7 +205,7 @@ Galene's Sound) goes after Appearance.
    - Theme: `Light · Dark`. Until you choose, the app follows the phone. Dark is true black.
    - Accent: `Mono · Slate · Sage · Dusk · Tide`, each shown as a small swatch beside its name;
      the app's home accent until you choose. See "Accent themes". Widgets follow it.
-   - Cover on opening: a switch, on by default (off in Kairos). See "The header and the opening".
+   - Cover on opening: a switch, off by default. See "The header and the opening".
    - Widget transparency: a slider from 0 % to 100 %, in steps of 10 %, with a small preview
      (apps with widgets). The widget's background is the theme's page colour at that opacity;
      text stays ink.
