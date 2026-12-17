@@ -38,7 +38,7 @@ private fun Paper.scheme(): ColorScheme {
         surfaceContainerLowest = page, surfaceContainerLow = card,
         surfaceContainer = card, surfaceContainerHigh = raised, surfaceContainerHighest = raised,
         surfaceTint = page,
-        outline = line, outlineVariant = hairline,
+        outline = outline, outlineVariant = hairline,
         inverseSurface = ink, inverseOnSurface = page,
     )
 }
